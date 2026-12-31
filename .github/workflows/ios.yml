@@ -15,12 +15,12 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - name: Download build91 source package
+      - name: Download build94 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-build91 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-build94 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
@@ -58,12 +58,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Download build91 source package
+      - name: Download build94 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-build91 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-build94 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
@@ -90,4 +90,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$SRC"
-          gh release create ios-build91-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 91 · 表情小气泡与换装全场景跟随" --notes "GitHub Actions build of v2.3 build91: sticker small bubbles in every sticker-capable scene; outfit (incl. New Year limited) follows across all scenes incl. home for all three characters; includes build90 audit fixes and native Swift fixes compiled by Actions. TrollStore install on physical iPhone remains separate verification."
+          gh release create ios-build94-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 91 · 表情小气泡与换装全场景跟随" --notes "GitHub Actions build of v2.3 build94: sticker small bubbles in every sticker-capable scene; outfit (incl. New Year limited) follows across all scenes incl. home for all three characters; includes build90 audit fixes and native Swift fixes compiled by Actions. TrollStore install on physical iPhone remains separate verification."
