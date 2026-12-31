@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p /tmp/srcpkg
           gh release download source-build91 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
-          cd /tmp/srcpkg && unzip -q -- *.zip
+          cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
           ls "$SRC"
@@ -64,7 +64,7 @@ jobs:
         run: |
           mkdir -p /tmp/srcpkg
           gh release download source-build91 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
-          cd /tmp/srcpkg && unzip -q -- *.zip
+          cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
           ls "$SRC"
