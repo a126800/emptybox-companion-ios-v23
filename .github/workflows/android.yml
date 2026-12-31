@@ -9,21 +9,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Download android v2.0.0 source package
+      - name: Download android v2.1.0 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-android-v2.0.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-android-v2.1.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           ls /tmp/srcpkg/app
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install Android SDK 36 and NDK r27c
+      - name: Install Android SDK 34 and NDK r27c
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || yes | sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;36.0.0" || yes | sdkmanager "platforms;android-34" "build-tools;36.0.0"
           curl -fsSL -o /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
           unzip -q /tmp/ndk.zip -d /tmp
           echo "ANDROID_NDK_HOME=/tmp/android-ndk-r27c" >> "$GITHUB_ENV"
@@ -66,11 +66,24 @@ jobs:
           "$NSH" package App.tsx --target android -o /tmp/out
           find /tmp/out -type f -ls
           APK=$(find /tmp/out -name '*.apk' | head -1)
-          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.0.0.apk
-          ls -l /tmp/EmptyBox-Android-NSH-v2.0.0.apk
-          sha256sum /tmp/EmptyBox-Android-NSH-v2.0.0.apk | tee /tmp/SHA256SUMS.txt
+          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.1.0.apk
+          ls -l /tmp/EmptyBox-Android-NSH-v2.1.0.apk
+      - name: Zipalign re-sign verify icon
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/zipalign" -f -p 4 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/aligned.apk
+          if [ -f "$HOME/.android/debug.keystore" ]; then
+            "$BT/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/aligned.apk
+          else
+            cp /tmp/aligned.apk /tmp/EmptyBox-Android-NSH-v2.1.0.apk
+          fi
+          "$BT/apksigner" verify --verbose /tmp/EmptyBox-Android-NSH-v2.1.0.apk | head -8
+          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.1.0.apk | grep -E 'package:|targetSdkVersion|application:' || true
+          ls -l /tmp/EmptyBox-Android-NSH-v2.1.0.apk
+          sha256sum /tmp/EmptyBox-Android-NSH-v2.1.0.apk | tee /tmp/SHA256SUMS.txt
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v2.0.0 /tmp/EmptyBox-Android-NSH-v2.0.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.0.0" --notes "GitHub Actions build of EmptyBox Android NSH v2.0.0 (sync iOS build91-94). Debug signed, min Android 8. Physical Android device verification pending." || gh release upload android-v2.0.0 /tmp/EmptyBox-Android-NSH-v2.0.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create android-v2.1.0 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.1.0" --notes "GitHub Actions build of EmptyBox Android NSH v2.1.0. Debug signed, min Android 8. Physical Android device verification pending." || gh release upload android-v2.1.0 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
