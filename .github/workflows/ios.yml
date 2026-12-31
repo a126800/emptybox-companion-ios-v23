@@ -90,4 +90,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$SRC"
-          gh release create ios-build94-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 91 · 表情小气泡与换装全场景跟随" --notes "GitHub Actions build of v2.3 build94: sticker small bubbles in every sticker-capable scene; outfit (incl. New Year limited) follows across all scenes incl. home for all three characters; includes build90 audit fixes and native Swift fixes compiled by Actions. TrollStore install on physical iPhone remains separate verification."
+          gh release create ios-build94-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 94 · 约会百分百对版与主页/嘴巴/头像修复" --notes "GitHub Actions build of v2.3 build94: sticker small bubbles in every sticker-capable scene; outfit (incl. New Year limited) follows across all scenes incl. home for all three characters; includes build90 audit fixes and native Swift fixes compiled by Actions. TrollStore install on physical iPhone remains separate verification."
