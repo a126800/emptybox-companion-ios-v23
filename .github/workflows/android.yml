@@ -9,12 +9,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Download android v2.3.0 source package
+      - name: Download android v2.4.0 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-android-v2.3.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-android-v2.4.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           ls /tmp/srcpkg/app
       - uses: actions/setup-java@v4
@@ -67,26 +67,32 @@ jobs:
           "$NSH" package App.tsx --target android -o /tmp/out 2>&1 | tee /tmp/package.log
           find /tmp/out -type f -ls
           APK=$(find /tmp/out -name '*.apk' | head -1); echo "APK=$APK"
-          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.3.0.apk
-          ls -lh /tmp/EmptyBox-Android-NSH-v2.3.0.apk
+          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.4.0.apk
+          ls -lh /tmp/EmptyBox-Android-NSH-v2.4.0.apk
       - name: Upload APK log on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: android-package-log
           path: /tmp/package.log
-      - name: Zipalign, re-sign, verify icon
+      - name: Strip 32-bit libs, zipalign, re-sign, verify icon
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); echo "build-tools=$BT"
-          "$BT/zipalign" -f -P 16 4 /tmp/EmptyBox-Android-NSH-v2.3.0.apk /tmp/aligned.apk
+          echo "Native lib ABIs before strip:"
+          unzip -l /tmp/EmptyBox-Android-NSH-v2.4.0.apk | grep -E 'lib/[^/]+/' | awk '{print $4}' | cut -d/ -f2 | sort -u || true
+          zip -d /tmp/EmptyBox-Android-NSH-v2.4.0.apk 'lib/armeabi-v7a/*' || true
+          if unzip -l /tmp/EmptyBox-Android-NSH-v2.4.0.apk | grep -q 'lib/armeabi-v7a/'; then echo 'ERROR: 32-bit lib/armeabi-v7a still present'; exit 1; fi
+          echo "Native lib ABIs after strip (armeabi-v7a removed):"
+          unzip -l /tmp/EmptyBox-Android-NSH-v2.4.0.apk | grep -E 'lib/[^/]+/' | awk '{print $4}' | cut -d/ -f2 | sort -u || true
+          "$BT/zipalign" -f -P 16 4 /tmp/EmptyBox-Android-NSH-v2.4.0.apk /tmp/aligned.apk
           keytool -genkeypair -v -keystore /tmp/emptybox-release.keystore -alias emptybox -keyalg RSA -keysize 2048 -validity 10000 -storepass emptybox123 -keypass emptybox123 -dname "CN=EmptyBox"
-          "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-key-alias emptybox --ks-pass pass:emptybox123 --key-pass pass:emptybox123 --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.3.0.apk /tmp/aligned.apk
-          "$BT/apksigner" verify --min-sdk-version 21 --verbose /tmp/EmptyBox-Android-NSH-v2.3.0.apk | head -8
-          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.3.0.apk | grep -E "package:|sdkVersion|targetSdkVersion|application-label:|icon" || true
-          ls -lh /tmp/EmptyBox-Android-NSH-v2.3.0.apk
-          sha256sum /tmp/EmptyBox-Android-NSH-v2.3.0.apk | tee /tmp/SHA256SUMS.txt
+          "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-key-alias emptybox --ks-pass pass:emptybox123 --key-pass pass:emptybox123 --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.4.0.apk /tmp/aligned.apk
+          "$BT/apksigner" verify --min-sdk-version 21 --verbose /tmp/EmptyBox-Android-NSH-v2.4.0.apk | head -8
+          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.4.0.apk | grep -E "package:|sdkVersion|targetSdkVersion|application-label:|icon|native-code" || true
+          ls -lh /tmp/EmptyBox-Android-NSH-v2.4.0.apk
+          sha256sum /tmp/EmptyBox-Android-NSH-v2.4.0.apk | tee /tmp/SHA256SUMS.txt
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v2.3.0 /tmp/EmptyBox-Android-NSH-v2.3.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.3.0" --notes "EmptyBox Android v2.3.0, arm64+armv7. Zipaligned (16K page), signed CN=EmptyBox with v1+v2+v3, icon verified." --latest=false || gh release upload android-v2.3.0 /tmp/EmptyBox-Android-NSH-v2.3.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create android-v2.4.0 /tmp/EmptyBox-Android-NSH-v2.4.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.4.0" --notes "EmptyBox Android v2.4.0, arm64 only (32-bit lib/armeabi-v7a removed). Zipaligned (16K page, zipalign -f -P 16 4), re-signed CN=EmptyBox with v1+v2+v3, icon verified." --latest=false || gh release upload android-v2.4.0 /tmp/EmptyBox-Android-NSH-v2.4.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
