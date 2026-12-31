@@ -2,7 +2,7 @@ name: Build TrollStore IPA
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ios.yml
+    paths: ['.github/workflows/ios.yml']
   workflow_dispatch:
 permissions:
   contents: write
