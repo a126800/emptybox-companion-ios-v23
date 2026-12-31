@@ -15,12 +15,12 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - name: Download build94 source package
+      - name: Download build95 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-build94 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-build95 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
@@ -58,12 +58,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Download build94 source package
+      - name: Download build95 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-build94 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-build95 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           SRC=$(dirname "$(find /tmp/srcpkg -maxdepth 3 -name project.yml | head -1)")
           echo "SRC=$SRC" >> "$GITHUB_ENV"
@@ -90,4 +90,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$SRC"
-          gh release create ios-build94-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 94 · 约会百分百对版与主页/嘴巴/头像修复" --notes "空盒子.伴侣 2.3 build 94：约会百分百对版与主页/嘴巴/头像修复。TrollStore IPA（未签名）。"
+          gh release create ios-build95-actions dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --repo "$GITHUB_REPOSITORY" --title "空盒子.伴侣 2.3 build 95 · 扬声器/字幕/听歌串人/新头像/记忆隐藏修复" --notes "空盒子.伴侣 2.3 build 95：扬声器/字幕/听歌串人/新头像/记忆隐藏修复。TrollStore IPA（未签名）。"
