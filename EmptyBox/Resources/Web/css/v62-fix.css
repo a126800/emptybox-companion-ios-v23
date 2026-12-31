@@ -1,0 +1,25 @@
+/* build62: 全屏立绘重新设计（三人通用，含 build61 双返回/气泡修复在 v61-fix.css）
+   沉浸式：立绘铺满、顶部只留单个返回键(左)+退出全屏胶囊(右)、
+   隐藏舞台标签/工具排/重复聊天头、消息透明渐变浮层、输入栏悬浮。 */
+body.v23-companion.art-full #screen-chat,body.v23-companion.sprite-full #screen-chat{padding:0!important}
+body.v23-companion.art-full #screen-chat .chat-layout,body.v23-companion.sprite-full #screen-chat .chat-layout{display:block!important;position:relative!important;height:100dvh!important}
+body.v23-companion.art-full #screen-chat .stage.v36-stage,body.v23-companion.sprite-full #screen-chat .stage.v36-stage{position:absolute!important;inset:0!important;margin:0!important;height:100dvh!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+body.v23-companion.art-full #screen-chat .sprite,body.v23-companion.sprite-full #screen-chat .sprite{height:88dvh!important;width:auto!important;max-width:94vw!important;max-height:88dvh!important;object-fit:contain!important;object-position:center top!important;margin:calc(env(safe-area-inset-top) + 44px) auto 0!important;display:block!important;transform:none!important}
+body.v23-companion.art-full .stage-name,body.v23-companion.sprite-full .stage-name,
+body.v23-companion.art-full .v36-stage-hint,body.v23-companion.sprite-full .v36-stage-hint,
+body.v23-companion.art-full .v23-tools,body.v23-companion.sprite-full .v23-tools{display:none!important}
+/* 退出全屏：右上玻璃胶囊，不与左上返回键重叠 */
+body.v23-companion.art-full #artExit,body.v23-companion.sprite-full #artExit{position:fixed!important;top:max(calc(env(safe-area-inset-top) + 13px),57px)!important;right:16px!important;left:auto!important;z-index:80!important;height:38px!important;padding:0 16px!important;border-radius:999px!important;background:rgba(10,8,24,.55)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font-size:13px!important;backdrop-filter:blur(14px);display:flex!important;align-items:center}
+body.v23-companion.art-full #artExit[hidden],body.v23-companion.sprite-full #artExit[hidden]{display:none!important}
+/* 单个返回键：左上正圆，箭头只一个 */
+body.v23-companion.art-full #ios-return-daily,body.v23-companion.sprite-full #ios-return-daily{position:fixed!important;top:calc(env(safe-area-inset-top) + 8px)!important;left:14px!important;margin:0!important;transform:none!important;z-index:80!important;width:44px!important;height:44px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;line-height:1!important;background:rgba(10,8,24,.55)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;backdrop-filter:blur(14px)}
+html body .ios-return-daily::before{content:none!important;display:none!important}
+/* 对话浮层：透明渐变，不再整块黑底；隐藏重复聊天头 */
+body.v23-companion.art-full #screen-chat .conversation,body.v23-companion.sprite-full #screen-chat .conversation{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:5!important;height:auto!important;max-height:52dvh!important;padding:44px 12px calc(env(safe-area-inset-bottom) + 10px)!important;background:linear-gradient(transparent,rgba(5,4,14,.72) 38%,rgba(5,4,14,.92))!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important}
+body.v23-companion.art-full .chat-head,body.v23-companion.sprite-full .chat-head{display:none!important}
+body.v23-companion.art-full .messages,body.v23-companion.sprite-full .messages{max-height:30dvh!important;overflow-y:auto!important;padding:6px 4px 10px!important;scrollbar-width:none}
+body.v23-companion.art-full .messages::-webkit-scrollbar,body.v23-companion.sprite-full .messages::-webkit-scrollbar{display:none}
+body.v23-companion.art-full .composer,body.v23-companion.sprite-full .composer{flex:none!important;margin:0!important}
+body.v23-companion.art-full .msg.player,body.v23-companion.sprite-full .msg.player{flex-direction:row!important;justify-content:flex-end!important}
+body.v23-companion.art-full .msg.player .bubble,body.v23-companion.sprite-full .msg.player .bubble{margin-left:auto!important;margin-right:0!important}
+body.v23-companion.art-full #tabbar,body.v23-companion.sprite-full #tabbar{display:none!important}

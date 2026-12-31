@@ -1,0 +1,188 @@
+/* Three-person scene reuses the existing daily chat primitives and unified theme tokens. */
+body.three-person-open{overflow:hidden!important}
+#three-person-scene{--tp-height:100vh;--tp-visible:var(--tp-height);--tp-name-color:var(--accent-2);--tp-glow:var(--accent-2);--tp-switch-duration:420ms;--tp-switch-ease:cubic-bezier(.22,.68,.2,1);position:fixed;inset:0;z-index:300;width:100%;height:var(--tp-height);background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font);isolation:isolate;overflow:hidden}
+#tp-background{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.62);transition:opacity 240ms ease}
+#three-person-scene::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,7,13,.35),transparent 30%,transparent 62%,rgba(8,7,13,.8))}
+/* Three predecoded layers, bottom-anchored GPU transforms; no frame-by-frame image work. */
+.tp-cast{position:absolute;z-index:1;pointer-events:none}
+.tp-character{position:absolute;inset:auto 0 0;width:100%;height:100%;margin:0;opacity:1;visibility:visible;transform-origin:center bottom;transition:transform var(--tp-switch-duration) var(--tp-switch-ease),opacity var(--tp-switch-duration) ease}
+.tp-character[data-stage-position=front]{z-index:3;opacity:1;transform:translateX(0) scale(1)}
+.tp-character[data-stage-position=back-left]{z-index:1;opacity:.85;transform:translateX(-35%) scale(.52)}
+.tp-character[data-stage-position=back-right]{z-index:1;opacity:.85;transform:translateX(35%) scale(.52)}
+.tp-character img{position:absolute;z-index:1;bottom:0;left:50%;display:block;width:auto;height:100%;max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:none;user-select:none}
+/* Reuse the decoded transparent sprite below the unchanged artwork: only opacity animates. */
+.tp-character::before{content:'';position:absolute;z-index:0;bottom:0;left:50%;width:var(--tp-actor-width,0px);height:100%;transform:translateX(-50%);background:var(--tp-actor-image) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 5px var(--tp-glow)) drop-shadow(0 0 2px var(--tp-glow));pointer-events:none;opacity:0;transition:opacity 240ms ease}
+.tp-character.speaking::before{opacity:.32}
+.tp-character.speaking.tp-glow-pulse::before{animation:tp-speaking-arrival 2400ms ease-in-out 1}
+@keyframes tp-speaking-arrival{0%{opacity:0}12%{opacity:.68}38%{opacity:.28}65%{opacity:.6}100%{opacity:.32}}
+.tp-character figcaption{display:none}
+#three-person-scene .tp-top{z-index:4;inset:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px}
+#three-person-scene .tp-top .who{min-width:0}
+#three-person-scene #tp-portrait-name{display:block;letter-spacing:2px;font-size:calc(15px * var(--text-scale));line-height:1.3;font-weight:600;color:var(--ui-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#three-person-scene #tp-title{display:block;font-size:calc(10px * var(--text-scale));font-weight:400;color:var(--ui-muted);letter-spacing:1px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#three-person-scene .tp-top .icon-btn{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:17px;border-radius:13px;border:1px solid var(--ui-line);background:rgba(255,255,255,.05);color:var(--ui-text)}
+#three-person-scene #tp-close{font-size:24px}
+#three-person-scene #tp-auto,#three-person-scene #tp-mode,#three-person-scene #tp-backgrounds,#tp-status{display:none!important}
+.tp-bottom{position:absolute;z-index:3;display:flex;flex-direction:column;min-height:0;gap:6px}
+#three-person-scene .tp-subtitle{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:0 1 auto;overflow:auto;min-height:0;max-height:none;margin:0 4px 8px!important;padding:22px 14px 14px!important;background:rgba(10,8,16,.58)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);gap:12px}
+#three-person-scene #tp-name{display:block;flex:none;margin:0;text-align:center;font-weight:400;font-size:calc(12px * var(--text-scale));letter-spacing:5px;line-height:1.5;color:var(--tp-name-color);opacity:.95;text-shadow:0 0 14px #000,0 2px 6px #000}
+#three-person-scene #tp-line{margin:0;padding:0 2px;flex:1 1 auto;min-height:0;max-height:none;max-width:95%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(16px * var(--text-scale));line-height:1.9;text-align:center;color:var(--ui-text);text-shadow:0 0 18px #000,0 2px 10px #000}
+.tp-line-hint{position:absolute;right:16px;bottom:5px;color:rgba(255,255,255,.45);font-size:12px;line-height:1;pointer-events:none}
+#tp-form{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;border:0;margin:0;padding:0;background:none}
+.tp-target-row{display:flex;align-items:center;gap:6px;min-width:0}
+#three-person-scene #tp-targets{display:flex;flex:1;gap:8px;padding:0 2px 6px;margin:0;overflow:auto;justify-content:flex-start;scrollbar-width:none}
+#three-person-scene #tp-targets button{flex:1 0 auto;min-width:44px;min-height:36px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:var(--ui-text);font-size:calc(12.5px * var(--text-scale));white-space:nowrap;line-height:1.25;font-weight:400}
+#three-person-scene #tp-targets button[aria-pressed=true]{border-color:var(--accent-2);color:var(--accent-2);background:rgba(123,92,255,.16)}
+#three-person-scene .tp-compose{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:4px 2px 2px;min-width:0}
+#three-person-scene #tp-more{flex:0 0 36px;width:36px;height:36px;min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ui-muted);font-size:16px;padding:0;display:grid;place-items:center}
+#three-person-scene #tp-input{display:block;flex:1;resize:none;margin:0;min-width:0;min-height:40px;height:40px;max-height:90px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.38);color:var(--ui-text);padding:8px 16px;font-family:var(--ui-font);font-size:16px;line-height:1.4;outline:none;overflow:auto}
+#three-person-scene #tp-input::placeholder{color:rgba(157,149,181,.7)}
+#three-person-scene #tp-input:focus{border-color:rgba(182,166,255,.45)}
+#three-person-scene #tp-send{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:0;padding:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#14101f}
+#three-person-scene #tp-portrait-status{display:block;text-align:center;flex:0 0 auto;min-height:24px;max-height:38px;margin:0;padding:2px 0 4px;border:0;background:none;border-radius:0;font:calc(10px * var(--text-scale))/1.4 var(--ui-font);color:var(--ui-muted);overflow:auto}
+#tp-keyboard{display:none}
+#tp-error{flex:0 1 auto;overflow:auto;max-height:140px;margin:0 4px;padding:9px;border:1px solid var(--ui-danger);border-radius:12px;background:var(--ui-surface);font-size:calc(12px * var(--text-scale));line-height:1.5}
+#tp-error-text{display:block;color:var(--ui-danger);margin-bottom:5px}
+#tp-panel{position:fixed;inset:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);margin:auto;width:calc(100% - 24px);max-width:700px;max-height:calc(var(--tp-visible) - 40px);padding:18px;border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:var(--ui-surface);color:var(--ui-text);box-sizing:border-box;overflow:hidden}
+#tp-panel::backdrop{background:rgba(4,3,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tp-panel header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tp-panel h2{font-size:calc(17px * var(--text-scale));margin:0}
+#tp-panel-body{overflow:auto;overscroll-behavior:contain;max-height:calc(var(--tp-visible) - 125px)}
+#tp-panel-body>button{display:block;width:100%;margin:10px 0;padding:12px 14px;text-align:left}
+#tp-panel-body article{padding:12px 0;border-bottom:1px solid var(--ui-line)}
+#tp-panel-body article strong{color:var(--ui-accent)}
+#tp-panel-body p{font-size:calc(14px * var(--text-scale));line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#tp-panel button,#tp-error button,#tp-keyboard{min-width:44px;min-height:44px;border:1px solid var(--ui-line);border-radius:12px;padding:8px 12px;background:var(--ui-raised);color:var(--ui-text);font-size:calc(13px * var(--text-scale))}
+.tp-background-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tp-background-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tp-background-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.tp-background-grid button[aria-pressed=true]{border-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
+/* Portrait inherits the same 88%-height actor and bottom dialogue rhythm as the existing scene. */
+#three-person-scene[data-mode=portrait] .tp-cast{left:0;right:0;top:calc(var(--tp-height) * .12);height:calc(var(--tp-height) * .88);bottom:auto}
+#three-person-scene[data-mode=portrait] .tp-character img{max-width:none;margin:0}
+#three-person-scene[data-mode=portrait] .tp-bottom{left:14px;right:14px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 26px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 90px)}
+#three-person-scene[data-mode=portrait] .tp-subtitle{height:clamp(132px,16.5vh,166px);min-height:132px}
+#three-person-scene[data-mode=portrait] .tp-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Landscape adapts the same controls to a side panel while keeping the actor clear. */
+#three-person-scene[data-mode=landscape] .tp-cast{left:calc(env(safe-area-inset-left) + 12px);right:calc(50% + 6px);top:76px;bottom:0}
+#three-person-scene[data-mode=landscape] .tp-bottom{left:calc(50% + 14px);right:calc(env(safe-area-inset-right) + 14px);top:88px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 10px);max-height:none}
+#three-person-scene[data-mode=landscape] .tp-subtitle{height:auto;flex:1 1 auto;min-height:40px}
+#three-person-scene[data-mode=landscape] #tp-portrait-status{display:block;max-height:28px}
+/* Keyboard moves only the conversation layer, never rescales or pans the character. */
+#three-person-scene.tp-keyboard .tp-bottom{overflow:auto;gap:3px}
+#three-person-scene.tp-keyboard #tp-keyboard{display:block;flex:none}
+#three-person-scene.tp-keyboard #tp-input{min-height:40px;height:40px!important;max-height:40px}
+#three-person-scene.tp-keyboard #tp-portrait-status{display:none}
+#three-person-scene.tp-keyboard #tp-targets{padding-bottom:0}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-bottom{bottom:calc(var(--tp-height) - var(--tp-visible) + 4px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 90px)}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-subtitle{flex:0 1 auto;height:clamp(64px,17vh,140px);min-height:64px;padding:10px 12px!important;margin-bottom:3px!important;gap:5px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-bottom{top:auto;bottom:calc(var(--tp-height) - var(--tp-visible) + 4px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 66px);overflow:visible;gap:5px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-subtitle{flex:0 1 auto;height:clamp(30px,calc(var(--tp-visible) - 124px),62px);min-height:30px;max-height:62px;padding:4px 9px!important;margin:0!important;gap:5px;flex-direction:row;align-items:center}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-name{font-size:11px;letter-spacing:0;white-space:nowrap}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-line{font-size:12px;max-width:none;line-height:1.4;text-align:left}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-form{gap:2px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-target-row{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-targets{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-keyboard{position:static;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;z-index:8}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-compose{padding:0;gap:6px}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-more{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-input{min-height:44px;height:44px!important;max-height:44px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-line-hint{display:none}
+:root[data-theme=light] #tp-background{filter:saturate(.9) brightness(.85)}
+:root[data-theme=light] #three-person-scene::before{background:linear-gradient(180deg,rgba(246,243,250,.25),transparent 45%,rgba(246,243,250,.5))}
+:root[data-theme=light] #three-person-scene .tp-subtitle{background:rgba(255,252,255,.78)!important;border-color:var(--ui-line)!important;box-shadow:0 10px 30px rgba(36,24,52,.12)!important}
+:root[data-theme=light] #three-person-scene #tp-name,:root[data-theme=light] #three-person-scene #tp-line{text-shadow:none}
+:root[data-theme=light] #three-person-scene #tp-input{background:rgba(255,255,255,.72);border-color:var(--ui-line)}
+:root[data-theme=light] #three-person-scene #tp-targets button{background:var(--ui-raised);border-color:var(--ui-line)}
+@media(max-height:720px){#three-person-scene[data-mode=portrait] .tp-cast{top:calc(var(--tp-height) * .14);height:calc(var(--tp-height) * .86)}#three-person-scene[data-mode=portrait] .tp-bottom{bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 14px)}#three-person-scene[data-mode=portrait] .tp-subtitle{min-height:112px;height:132px}}
+@media(prefers-reduced-motion:reduce){#three-person-scene *,#three-person-scene *::before,#three-person-scene *::after{transition:none!important;animation:none!important}.tp-character.speaking img{filter:none!important}.tp-character.speaking .tp-speaking-label{display:inline}#three-person-scene #tp-name{font-weight:600}}
+
+/* All actors share one physical floor; keyboard and safe-area offsets affect controls only. */
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-left]{transform:translateX(-33%) scale(.58)}
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-right]{transform:translateX(33%) scale(.58)}
+#three-person-scene.tp-switching .tp-character{will-change:transform,opacity}
+#three-person-scene:not(.tp-ready) .tp-character{transition:none!important}
+
+#three-person-scene[data-mode=portrait] .tp-character[data-stage-position=front]{transform:translateX(0) scale(.86)}
+
+#three-person-scene[data-mode=portrait] .tp-cast{top:calc(env(safe-area-inset-top) + 76px);height:calc(var(--tp-height) - env(safe-area-inset-top) - 76px);bottom:0}
+#three-person-scene[data-mode=portrait] .tp-character[data-stage-position=front]{transform:translateX(0) scale(.9)}
+
+/* Reference layout: full-height cast and one bounded conversation panel. */
+#three-person-scene{--tp-panel:rgba(16,13,25,.90);--tp-panel-line:rgba(182,166,255,.17);--tp-bubble:rgba(255,255,255,.055)}
+.tp-chat-panel{display:contents}
+#tp-transcript,#tp-target-select{display:none}
+#three-person-scene .tp-character img{image-rendering:auto;backface-visibility:visible}
+#three-person-scene[data-mode=landscape] .tp-cast{left:calc(env(safe-area-inset-left) + 4px);right:calc(53% + 2px);top:36px;bottom:0;overflow:visible}
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-left]{transform:translateX(-31%) scale(.66);opacity:.94}
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-right]{transform:translateX(31%) scale(.66);opacity:.94}
+#three-person-scene[data-mode=landscape] .tp-chat-panel{position:absolute;display:flex;flex-direction:column;left:47%;right:calc(env(safe-area-inset-right) + 12px);top:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:4;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--tp-panel-line);border-radius:20px;background:var(--tp-panel);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+#three-person-scene[data-mode=landscape] .tp-top{position:relative;inset:auto;flex:0 0 auto;min-height:60px;padding:8px 10px;gap:7px;background:none;border-bottom:1px solid var(--ui-line)}
+#three-person-scene[data-mode=landscape] .tp-top .who{text-align:left;flex:1}
+#three-person-scene[data-mode=landscape] #tp-portrait-name{font-size:calc(15px * var(--text-scale));letter-spacing:1px}
+#three-person-scene[data-mode=landscape] #tp-title{font-size:calc(10px * var(--text-scale));letter-spacing:0}
+#three-person-scene[data-mode=landscape] .tp-top .icon-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+#three-person-scene[data-mode=landscape] .tp-bottom{position:relative;inset:auto;flex:1 1 0;min-height:0;max-height:none;gap:0;overflow:hidden}
+#three-person-scene[data-mode=landscape] .tp-subtitle{flex:1 1 auto;justify-content:center;min-height:0;height:auto;margin:0!important;padding:16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+#three-person-scene[data-mode=landscape] #tp-name{letter-spacing:2px}
+#three-person-scene[data-mode=landscape] #tp-line{text-align:left;font-size:calc(14px * var(--text-scale));line-height:1.65;text-shadow:none}
+#three-person-scene[data-mode=landscape] .tp-line-hint{display:none}
+#three-person-scene[data-mode=landscape].tp-has-messages .tp-subtitle{display:none}
+#three-person-scene[data-mode=landscape].tp-has-messages #tp-transcript{display:flex;flex:1 1 0;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px 8px;gap:10px;-webkit-overflow-scrolling:touch}
+.tp-message{flex:0 0 auto;align-self:flex-start;max-width:94%;min-width:0;padding:0;margin:0}
+.tp-message:first-child{margin-top:auto}
+.tp-message strong{display:block;font-size:calc(11px * var(--text-scale));line-height:1.4;font-weight:500;color:var(--tp-message-color,var(--ui-muted));margin:0 0 4px 3px}
+.tp-message p{margin:0;border:1px solid var(--ui-line);border-left:2px solid var(--tp-message-color,var(--accent-2));border-radius:12px 12px 12px 4px;padding:8px 11px;background:var(--tp-bubble);color:var(--ui-text);font-size:calc(14px * var(--text-scale));line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.tp-message-user{align-self:flex-end}
+.tp-message-user strong{text-align:right}
+.tp-message-user p{border:1px solid rgba(182,166,255,.28);border-radius:12px 12px 4px 12px;background:rgba(123,92,255,.14)}
+#three-person-scene[data-mode=landscape] #tp-form{gap:2px;padding:6px 10px 8px;border-top:1px solid var(--ui-line);background:rgba(0,0,0,.08)}
+#three-person-scene[data-mode=landscape] #tp-targets{gap:5px;padding:0 0 5px}
+#three-person-scene[data-mode=landscape] #tp-targets button{padding:5px 9px;font-size:calc(11px * var(--text-scale));min-height:32px}
+#three-person-scene[data-mode=landscape] .tp-compose{padding:0;gap:7px;align-items:flex-end}
+#three-person-scene[data-mode=landscape] #tp-input{height:44px;min-height:44px;max-height:76px;border-radius:12px;background:rgba(255,255,255,.04);padding:10px 11px}
+#three-person-scene[data-mode=landscape] #tp-send{border-radius:12px}
+#three-person-scene[data-mode=landscape] #tp-more{display:none}
+#three-person-scene[data-mode=landscape] #tp-portrait-status{padding:3px 8px 5px;min-height:25px;max-height:32px;font-size:calc(10px * var(--text-scale))}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-chat-panel{bottom:calc(var(--tp-height) - var(--tp-visible) + 4px);top:6px;border-radius:16px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-top{min-height:44px;padding:0 8px;border-bottom:0}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-title{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-bottom{position:relative;inset:auto;min-height:0;max-height:none;overflow:hidden;gap:0}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-subtitle{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-transcript{padding:3px 8px;gap:5px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-message strong{font-size:10px;margin:0 0 2px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-message p{padding:5px 8px;font-size:12px;line-height:1.4}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-form{margin-top:auto;padding:3px 7px 4px;border-top:0}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-input{height:44px!important;min-height:44px;max-height:72px!important}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-target-select{display:block;flex:0 0 65px;width:65px;min-width:0;height:44px;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-bg);color:var(--ui-text);font:12px var(--ui-font);padding:0 3px}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-keyboard{display:block}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-portrait-status{display:none}
+:root[data-theme=light] #three-person-scene{--tp-panel:rgba(249,246,253,.96);--tp-bubble:rgba(45,30,65,.04);--tp-panel-line:var(--ui-line)}
+@media(max-height:360px){#three-person-scene[data-mode=landscape] .tp-top{min-height:52px;padding:4px 8px}#three-person-scene[data-mode=landscape] #tp-targets button{min-height:30px;padding:4px 6px}#three-person-scene[data-mode=landscape] .tp-cast{top:28px}}
+
+/* Never let a stale orientation snapshot expose the underlying home surface. */
+#three-person-scene[hidden]{display:none!important}
+body.three-person-open>#app{visibility:hidden;pointer-events:none}
+#three-person-scene{min-height:100%;height:var(--tp-height);max-height:none;transform:none!important}
+.tp-mouth{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translateX(-50%);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;opacity:0}
+#tp-next-line{display:block;min-height:36px;min-width:90px;padding:6px 15px;border:1px solid var(--ui-line);border-radius:12px;color:var(--ui-text);background:var(--ui-raised);font:13px var(--ui-font);flex:none;align-self:center}
+#tp-next-line[hidden]{display:none}
+#three-person-scene[data-mode=landscape].tp-has-messages:has(#tp-next-line:not([hidden])) .tp-subtitle{display:flex;flex:0 0 auto;max-height:92px;padding:5px 10px!important}
+#three-person-scene[data-mode=landscape].tp-has-messages:has(#tp-next-line:not([hidden])) #tp-line,#three-person-scene[data-mode=landscape].tp-has-messages:has(#tp-next-line:not([hidden])) #tp-name{display:none}
+#tp-panel-body label,#tp-panel-body .tp-field{display:block;margin:12px 0;font-size:14px;color:var(--ui-text)}
+#tp-panel-body select{display:block;width:100%;height:44px;margin:7px 0;border:1px solid var(--ui-line);border-radius:10px;padding:0 10px;background:var(--ui-bg);color:var(--ui-text);font:16px var(--ui-font)}
+#tp-public-memory{display:block;box-sizing:border-box;width:100%;min-height:150px;max-height:38vh;resize:vertical;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-bg);color:var(--ui-text);font:16px/1.6 var(--ui-font);padding:12px}
+.tp-outfit-options{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.tp-outfit-options button{flex:0 0 105px;padding:8px!important;min-height:145px!important;font-size:12px!important}
+.tp-outfit-options img{display:block;width:84px;height:105px;object-fit:contain;object-position:center bottom;margin:auto auto 8px}
+.tp-outfit-options button[aria-pressed=true]{border-color:var(--accent-2)!important;color:var(--accent-2)!important}
+.tp-wardrobe-section{padding:8px 0;border-bottom:1px solid var(--ui-line)}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-subtitle{min-height:55px;height:auto;max-height:100px}
+
+/* Independent painted mouth layer with explicit layout size, including older WebKit. */
+.tp-mouth{display:block;z-index:2;box-sizing:content-box;max-width:none;max-height:none;transition:none!important;filter:none!important}
+
+/* Keyboard must never move/resize actors: no transform transition while typing. */
+#three-person-scene.tp-keyboard .tp-character{transition:none!important;animation:none!important}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-chat-panel{bottom:calc(var(--tp-height) - var(--tp-visible))}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-form{padding-bottom:2px}

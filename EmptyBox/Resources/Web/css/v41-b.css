@@ -1,0 +1,84 @@
+/* build41 子任务B：约会/记忆/换装/人设 预览对齐（最后加载，配合 js/v41-b.js） */
+:root{--v41-ink:#f2eefc;--v41-sub:rgba(226,218,250,.62);--v41-faint:rgba(226,218,250,.42);
+  --v41-stroke:rgba(255,255,255,.11);--v41-stroke2:rgba(255,255,255,.2);
+  --v41-grad:linear-gradient(120deg,#7b5cff,#a04dff);
+  --v41-chip-on:linear-gradient(120deg,rgba(123,92,255,.85),rgba(229,72,120,.55))}
+
+/* ---------- 约会：选人只留头像+名字（预览） ---------- */
+body.v23-companion #dateChars .date-char small{display:none}
+body.v23-companion #dateChars .date-char{min-height:104px;justify-content:center}
+
+/* ---------- 约会：五地点 chips ---------- */
+body.v23-companion #datePlaces{gap:10px}
+body.v23-companion #datePlaces .v41-place{min-height:48px;padding:10px 20px;font-size:15.5px;
+  border-radius:999px;color:var(--v41-sub);background:rgba(255,255,255,.045);
+  border:1px solid var(--v41-stroke)}
+body.v23-companion #datePlaces .v41-place svg{width:19px;height:19px;flex:none;fill:none;
+  stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.v23-companion #datePlaces .v41-place b{font-weight:600}
+body.v23-companion #datePlaces .v41-place.on{color:#fff;background:var(--v41-chip-on);
+  border-color:rgba(255,170,210,.55);box-shadow:0 12px 28px rgba(150,80,255,.4)}
+
+/* ---------- 约会：单屏场景卡（占位与真实房间同构） ---------- */
+#v41-scene-ph{position:relative;margin:16px 20px 0;height:min(360px,44dvh);border-radius:26px;
+  overflow:hidden;border:1px solid var(--v41-stroke2);isolation:isolate;
+  background:radial-gradient(110% 85% at 84% 0%,rgba(123,92,255,.44) 0%,transparent 58%),
+    linear-gradient(165deg,#221a46,#14102c 55%,#0c091b)}
+#v41-scene-ph[hidden]{display:none!important}
+#v41-scene-ph::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px);background-size:17px 17px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%);
+  mask-image:linear-gradient(to bottom,#000,transparent 70%)}
+#v41-scene-ph img{position:absolute;z-index:2;right:10px;bottom:0;height:96%;max-width:58%;
+  object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+.v41-ph-caption{position:absolute;z-index:3;left:0;right:42%;bottom:0;padding:18px;color:#fff}
+.v41-ph-caption strong{display:block;font-size:21px;margin-bottom:6px}
+.v41-ph-caption span{font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.88)}
+.v41-badge{position:absolute;z-index:4;top:14px;left:14px;padding:8px 14px;border-radius:999px;
+  background:rgba(10,8,24,.55);border:1px solid rgba(255,255,255,.22);color:#fff;
+  font-size:14px;font-weight:600;backdrop-filter:blur(10px)}
+.v41-badge[hidden]{display:none!important}
+
+/* 房间并入 gate 后：与占位卡同宽同边距，剧情/选项/自由输入同屏续排 */
+body.v23-companion #dateGate #dateRoom{height:auto;padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
+body.v23-companion #dateGate .date-stage{margin-top:0}
+body.v23-companion #dateGate #dateBack{display:block;left:auto;right:14px;top:14px;
+  width:auto;height:auto;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(10,8,24,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+body.v23-companion #dateGate #dateLines{flex:none;max-height:190px;overflow-y:auto;margin-top:14px}
+/* 旁白已镜像进场景卡文案，列表里不再重复一遍 */
+body.v23-companion #dateGate #dateLines .date-line.narrate{display:none}
+body.v23-companion #dateGate #dateChoices{margin-top:12px}
+body.v23-companion #dateGate .date-input{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5}
+
+/* ---------- 长期记忆：卡片来源行 + 双按钮（预览） ---------- */
+.v40-mem-card small{color:var(--v41-faint)}
+body.v23-companion #memoryPanel .memory-actions #saveMemory{background:var(--v41-grad);
+  box-shadow:0 14px 32px rgba(123,92,255,.45)}
+body.v23-companion #memoryPanel .memory-actions #clearMemory{color:#ff9a9d;
+  border:1px solid rgba(229,72,77,.55);background:rgba(120,20,35,.28)}
+
+/* ---------- 换装：分段/服装 chips/无素材说明 ---------- */
+body.v23-companion #lookPanel .v36-seg label:has(input:checked){background:var(--v41-chip-on);color:#fff}
+body.v23-companion #lookBody .chip.active{background:var(--v41-chip-on);color:#fff;
+  border-color:rgba(255,170,210,.55);box-shadow:0 10px 24px rgba(150,80,255,.38)}
+body.v23-companion #lookBody .v41-look-note{padding:16px 18px;border:1.5px dashed rgba(255,255,255,.2);
+  border-radius:18px;color:var(--v41-sub);font-size:14px;letter-spacing:0;text-align:center}
+body.v40-look-open #artLook{padding:9px 16px}
+
+/* ---------- 人设广场：副标题/标签/详情+编辑双按钮（预览） ---------- */
+#persona-square .ps-header{position:relative;padding-bottom:32px}
+#persona-square .ps-header h2::after{content:none}
+#v41-ps-sub{position:absolute;left:76px;top:calc(env(safe-area-inset-top) + 40px);
+  margin:0;font-size:13px;color:var(--v41-sub);pointer-events:none}
+#v41-ps-sub[hidden]{display:none!important}
+#persona-square .v36-pc-tag.custom{background:var(--v41-grad);color:#fff;border-color:transparent}
+#persona-square .v36-persona-meta span{border-radius:999px}
+#persona-square .v36-persona-foot.v41-ps-foot{display:flex;gap:12px;padding:0;border:0;
+  background:none;min-height:0}
+#persona-square .v41-ps-btn{flex:1;display:grid;place-items:center;min-height:52px;
+  border-radius:16px;font-size:15.5px;font-weight:600;color:var(--v41-ink);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);cursor:pointer}
+#persona-square .v41-ps-btn.primary{background:var(--v41-grad);color:#fff;border-color:transparent;
+  box-shadow:0 12px 28px rgba(123,92,255,.45)}
+#persona-square .v41-ps-btn:active{transform:scale(.97)}

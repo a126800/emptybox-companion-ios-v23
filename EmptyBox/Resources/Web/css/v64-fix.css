@@ -1,0 +1,12 @@
+/* build64: 「只属于你的 X」标签三人换新鲜不同文案
+   Load「今晚，只等你一个人」/ 左见「副歌，只唱给你听」/ 林创「最后一笔，只为你留」
+   文案由 app.js stageTag 写入 stageName；去掉 v23.css 的 ::before 前缀，
+   标签完整显示且不与右侧「点立绘全屏」重叠。 */
+body.v23-companion .stage-name::before{content:none!important;display:none!important}
+body.v23-companion .stage.v36-stage .stage-name{
+  max-width:calc(100% - 148px)!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  letter-spacing:.02em!important;
+}

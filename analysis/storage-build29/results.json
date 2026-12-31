@@ -1,0 +1,4 @@
+{
+  "fixture": "Native persistence responses are test fixtures; actual file IO and WKWebView are separately tested on macOS",
+  "cases": []
+}

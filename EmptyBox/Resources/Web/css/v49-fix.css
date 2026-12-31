@@ -1,0 +1,37 @@
+/* build49: 全部返回键空间同款44px正圆（最后加载，根治旧CSS椭圆）+ 换装顶栏不压状态栏 */
+html body #ios-return-daily,html body .ios-return-daily,html body #backBtn,html body .group-back,
+html body .v40-back,html body #gateBack,html body .room-head .back,html body #tp-close,
+html body .v36-back,html body [data-back]{
+width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+max-width:44px!important;max-height:44px!important;aspect-ratio:1/1!important;border-radius:50%!important;
+padding:0!important;margin:0!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;
+background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;
+font-size:22px!important;line-height:1!important;box-sizing:border-box!important;overflow:hidden!important;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html body #ios-return-daily{position:fixed!important;top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;left:16px!important;z-index:9999!important}
+/* 换装整屏：舞台下移避开状态栏，左右胶囊不压状态栏 */
+body.v40-look-open #screen-chat .stage.v36-stage{margin-top:max(calc(env(safe-area-inset-top) + 14px),58px)!important}
+body.v40-look-open .stage-name,body.v40-look-open .v36-stage-hint,body.v40-look-open #artLook{top:14px!important}
+body.v40-look-open #ios-return-daily{display:none!important}
+body.v40-look-open .v40-back{display:grid!important}
+/* 设置:顶栏安全区+保存贴Dock上方不挡内容 */
+body.v23-main .settings-head{padding-top:max(calc(env(safe-area-inset-top) + 14px),58px)!important}
+body.v23-main #screen-settings .settings-body{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)!important}
+body.v23-main #screen-settings .settings-save.v36-save-bar{bottom:calc(env(safe-area-inset-bottom) + 88px)!important;border-radius:24px;margin-left:0;margin-right:0}
+body.v23-main #screen-settings .v36-row{min-height:72px}
+body.v23-main #screen-settings .v36-sic{width:40px;height:40px;border-radius:13px}
+/* 人设广场:顶栏安全区,说明卡不被遮,返回小圆,创建钮预览尺寸 */
+#persona-square .ps-header{padding-top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;padding-left:18px;padding-right:18px;align-items:center}
+#persona-square .ps-nav-back{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;aspect-ratio:1;border-radius:50%!important;padding:0!important;display:grid;place-items:center;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;font-size:0!important;box-sizing:border-box}
+#persona-square .ps-nav-back::before{content:"‹";font-size:24px;margin:0;line-height:1}
+#persona-square .ps-nav-create{min-height:44px!important;height:44px;padding:0 18px!important;border-radius:999px!important;font-size:14px!important}
+#persona-square .ps-body{padding-top:16px!important;scroll-padding-top:16px}
+#persona-square .v36-persona-summary{margin-top:2px}
+body.v40-look-open .v36-stage-hint{display:none!important}
+#persona-square .ps-header{display:grid!important;grid-template-columns:44px 1fr auto!important;grid-template-rows:auto auto;column-gap:12px;row-gap:2px}
+#persona-square .ps-nav-back{grid-column:1;grid-row:1/3;align-self:center}
+#persona-square #ps-title{grid-column:2;grid-row:1;margin:0;font-size:21px;line-height:1.2}
+#persona-square #v41-ps-sub{grid-column:2;grid-row:2;margin:0;font-size:12.5px;color:rgba(226,218,250,.62)}
+#persona-square .ps-nav-create{grid-column:3;grid-row:1/3;align-self:center}
+#persona-square .ps-header{padding-bottom:14px!important}
+#persona-square #v41-ps-sub{position:static!important;left:auto;top:auto;text-align:left}

@@ -1,0 +1,21 @@
+/* build69 一起听歌：只显示当前人物字幕 + 聊天记录贴输入栏上方
+   根因：v41c 弹幕硬加另外两人台词；聊天记录排在歌单（几百首）下面，
+   输入栏吸底发送后记录在屏幕外，用户看不到自己发的和回复。 */
+body.v23-listen .v41c-danmaku{display:none!important}
+/* 聊天面板移出滚动流、贴在输入栏正上方；没消息时不占地方 */
+body.v23-listen .listen-chat.v69-docked{display:none;flex:none;margin:8px 14px 0;padding:10px 13px;
+  border-radius:20px;background:rgba(24,20,44,.86);border:1px solid color-mix(in srgb,var(--mc,#7b5cff) 42%,transparent);
+  backdrop-filter:blur(24px);box-shadow:0 14px 36px rgba(0,0,0,.42)}
+body.v23-listen .listen-chat.v69-docked.has-lines{display:block}
+body.v23-listen .listen-chat.v69-docked .listen-chat-head{margin-bottom:2px}
+body.v23-listen .listen-chat.v69-docked .listen-chat-log{max-height:150px;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;padding:0 2px 2px;scrollbar-width:none}
+body.v23-listen .listen-chat.v69-docked .listen-chat-log::-webkit-scrollbar{display:none}
+body.v23-listen .listen-chat-line.typing{opacity:.75;font-style:normal}
+body.v23-listen .listen-chat-line.typing i{display:inline-block;width:5px;height:5px;margin-left:3px;
+  border-radius:50%;background:currentColor;animation:v69-blink 1s infinite}
+body.v23-listen .listen-chat-line.typing i:nth-child(2){animation-delay:.18s}
+body.v23-listen .listen-chat-line.typing i:nth-child(3){animation-delay:.36s}
+@keyframes v69-blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+body.v23-listen .listen-chat.v69-docked{order:3}
+body.v23-listen .listen-chat-input{order:4}

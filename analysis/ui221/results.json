@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "webkit:old-voice-config-migrates-without-touching-saves",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:immersive-home-replaces-card-videos",
+      "status": "PASS",
+      "detail": "Immersive sprite home; card videos covered"
+    },
+    {
+      "name": "webkit:single-settings-video-toggle-removes-card-buttons-and-persists-off-across-reload",
+      "status": "PASS",
+      "detail": "Persisted switch retained; v2.3 immersive home does not play card videos"
+    },
+    {
+      "name": "webkit:cold-home-immersive-no-card-video",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:one-home-direct-chat-and-four-task-entries",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:story-and-schedule-removed",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:settings-retain-names-avatar-birthday-preferences",
+      "status": "FAIL",
+      "error": "page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#profile-name-load')\n    - locator resolved to <input maxlength=\"40\" id=\"profile-name-load\" autocomplete=\"nickname\"/>\n    - fill(\"新称呼\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at /home/hatch/workspace/emptybox-companion-ios/tools/unified-tests.cjs:52:209\n    at async test (/home/hatch/workspace/emptybox-companion-ios/tools/unified-tests.cjs:6:82)\n    at async run (/home/hatch/workspace/emptybox-companion-ios/tools/unified-tests.cjs:52:2)\n    at async /home/hatch/workspace/emptybox-companion-ios/tools/unified-tests.cjs:141:162"
+    }
+  ],
+  "executedAt": "2026-12-31T05:01:47.589Z",
+  "nativeAndProviderResponses": "EXPLICIT FIXTURES",
+  "physicalDevice": "NOT EXECUTED"
+}

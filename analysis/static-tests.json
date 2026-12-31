@@ -1,0 +1,12 @@
+{
+  "original_web_files_verified": 337,
+  "byte_identical": 328,
+  "changed_files": 48,
+  "webp_images": 323,
+  "javascript_syntax_checks": 55,
+  "inline_script_checks": 5,
+  "index_references_exist": true,
+  "plist_and_entitlements": "PASS",
+  "credential_literal_scan": "PASS",
+  "iphone11_device_install": "NOT TESTED"
+}

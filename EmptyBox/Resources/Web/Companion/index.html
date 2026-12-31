@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<meta name="description" content="Empty Box 陪伴聊天：Load、左见、林创。">
+<title>空盒子.伴侣 · 陪伴</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=75">
+<link rel="stylesheet" href="ios-companion.css">
+<script src="ios-adapter.js"></script>
+<link rel="stylesheet" href="../css/unified.css">
+<link rel="stylesheet" href="../css/v23.css?v=75"><link rel="stylesheet" href="../css/v36-settings.css?v=75"><link rel="stylesheet" href="../css/v36-screens.css?v=75"><link rel="stylesheet" href="../css/v36-chat.css?v=75"><link rel="stylesheet" href="../css/v37-calib.css?v=75">
+<link rel="stylesheet" href="../css/v38-calib.css?v=75"><link rel="stylesheet" href="../css/v40-calib.css?v=75"><link rel="stylesheet" href="../css/v41-a.css?v=75"><link rel="stylesheet" href="../css/v41-b.css?v=75"><link rel="stylesheet" href="../css/v42-fix.css?v=75"><link rel="stylesheet" href="../css/v43-fix.css?v=75"><link rel="stylesheet" href="../css/v44-fix.css?v=75"><link rel="stylesheet" href="../css/v46-fix.css?v=75"><link rel="stylesheet" href="../css/v47-fix.css?v=75"><link rel="stylesheet" href="../css/v49-fix.css?v=75">
+<link rel="stylesheet" href="../css/v53-fix.css?v=75">
+<link rel="stylesheet" href="../css/v56-c.css?v=75"><link rel="stylesheet" href="../css/v58-fix.css?v=75"><link rel="stylesheet" href="../css/v59-fix.css?v=75"><link rel="stylesheet" href="../css/v60-fix.css?v=75"><link rel="stylesheet" href="../css/v61-fix.css?v=75"><link rel="stylesheet" href="../css/v62-fix.css?v=75"><link rel="stylesheet" href="../css/v63-fix.css?v=75"><link rel="stylesheet" href="../css/v64-fix.css?v=75"><link rel="stylesheet" href="../css/v65-fix.css?v=75"><link rel="stylesheet" href="../css/v66-fix.css?v=75"><link rel="stylesheet" href="../css/v67-fix.css?v=75"><link rel="stylesheet" href="../css/v71-fix.css?v=75"><link rel="stylesheet" href="../css/v72-fix.css?v=75"><link rel="stylesheet" href="../css/v75-fix.css?v=75"><link rel="stylesheet" href="../css/v77-fix.css?v=77"><link rel="stylesheet" href="../css/v81-fix.css?v=81"><link rel="stylesheet" href="../css/v82-fix.css?v=82"><link rel="stylesheet" href="../css/v85-fix.css?v=85"><link rel="stylesheet" href="../css/v86-fix.css?v=86"><link rel="stylesheet" href="../css/v87-fix.css?v=87"><link rel="stylesheet" href="../css/v90-fix.css?v=90"><link rel="stylesheet" href="../css/v91-fix.css?v=91"></head>
+<body class="v23-companion" data-char="load">
+<div id="app">
+  <header class="topbar">
+    <button class="iconbtn" id="backBtn" hidden aria-label="返回">‹</button>
+    <div class="brand">
+      <div class="mark">EB</div>
+      <div>
+        <h1>空盒子.伴侣</h1>
+        <p>三个人，一份共同记忆</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="iconbtn" href="sleep.html" title="睡眠陪伴" aria-label="睡眠陪伴"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></a>
+      <button class="iconbtn" id="installBtn" hidden title="安装到主屏幕">＋</button>
+    <button class="iconbtn" id="settingsBtn" title="统一设置" aria-label="统一设置"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg></button>
+    </div>
+  </header>
+
+  <main id="screen-home" class="screen">
+    <section class="hero">
+      <div class="eyebrow">THREE VOICES / ONE ROOM</div>
+      <h2>今天想见谁？</h2>
+        <p id="helloLine" class="muted">你来了。</p>
+    </section>
+    <div id="cards" class="cards"></div>
+    <p class="tiny direct-chat-note">点进任意角色即可开启一对一单聊；三个人的聊天记录分别保存。</p>
+    <button class="group-entry" id="groupEntry" type="button">
+      <span class="group-avatars"><img src="full/load_normal.webp" alt=""><img src="full/zj_normal.webp" alt=""><img src="full/lc_normal.webp" alt=""></span>
+      <span class="group-copy"><strong>三人群</strong><small>Load、左见、林创都在 · 一起说话</small></span>
+      <span class="sleep-arrow">›</span>
+    </button>
+    <a class="sleep-entry" href="sleep.html">
+      <span class="sleep-icon"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span>
+      <span><strong>睡眠陪伴</strong><small>横屏 · 实时时间 · 睡眠计时 · 他会主动说话</small></span>
+      <span class="sleep-arrow">›</span>
+    </a>
+    <button class="sleep-entry listen-entry" id="listenEntry" type="button">
+      <span class="sleep-icon"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></span>
+      <span><strong>一起听歌</strong><small>和 Load / 左见 / 林创一起听 · 导入自己的歌</small></span>
+      <span class="sleep-arrow">›</span>
+    </button>
+    <p class="tiny">聊天记录只保存在这台设备上。API Key 也只保存在本地。</p>
+  </main>
+
+  <main id="screen-date" class="screen v36-date" hidden>
+    <section id="dateGate" class="tab-page">
+      <div class="eyebrow">DATE / 约会</div>
+      <h2>今天和谁约会？</h2>
+      <p class="muted">选一个人，再选一个地方。约会里会有小随机事件。</p>
+      <div id="dateChars" class="date-chars"></div>
+      <div id="datePlaceWrap" hidden>
+        <div class="section-label">去哪里</div>
+        <div id="datePlaces" class="date-places"></div>
+      </div>
+    </section>
+    <section id="dateRoom" class="date-room" hidden>
+      <div class="date-stage" id="dateStage">
+        <img id="dateBg" alt="">
+        <img id="dateSprite" alt="">
+        <button type="button" id="dateBack" class="date-back">‹</button>
+        <div class="date-caption"><strong id="dateWho"></strong><span id="dateWhere"></span></div>
+      </div>
+      <div class="date-body">
+        <div id="dateLines" class="date-lines"></div>
+        <div id="dateChoices" class="date-choices"></div>
+        <div class="date-input">
+          <input id="dateInput" type="text" maxlength="200" placeholder="想对他说什么……">
+          <button id="dateSend" type="button">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <main id="screen-chat" class="screen chat-screen" hidden>
+    <div class="chat-layout">
+      <aside class="stage v36-stage">
+        <img id="stageBg" class="stage-bg" alt="">
+        <div class="stage-glow v36-halo" aria-hidden="true"></div>
+        <img id="sprite" class="sprite" alt="">
+        <img id="mouth" class="sprite-mouth" alt="" hidden>
+        <div class="stage-name" id="stageName"></div>
+        
+        <button type="button" id="artExit" class="art-exit" hidden>退出全屏</button>
+        <button type="button" id="artLook" class="art-exit art-look" hidden>换装</button>
+        <div class="v23-tools" id="chatTools" aria-label="聊天工具"><button type="button" class="v23-press" data-tool="music"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>背景音乐<span class="tool-badge" id="toolBgmBadge">未选择</span></button><button type="button" class="v23-press" data-tool="memory"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>长期记忆</button><button type="button" class="v23-press" data-tool="look"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg>换装</button><button type="button" class="v23-press" data-tool="listen"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg>一起听歌</button><button type="button" class="v23-press" data-tool="date"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9C1.2 7.9 3.2 4.5 6.6 4.5c2 0 3.9 1.1 5.4 3 1.5-1.9 3.4-3 5.4-3 3.4 0 5.4 3.4 3.9 6.5C19 15.4 12 20 12 20z"/></svg>约会</button><button type="button" class="v23-press" data-tool="sleep"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>睡眠陪伴</button><button type="button" class="v23-press" data-tool="proactive"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>他主动找你</button><button type="button" class="v23-press" data-tool="shura" data-hot="1"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>触发修罗场</button><button type="button" class="v23-press" data-tool="incoming"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>他打来电话</button></div>
+        <div id="intruder" class="intruder" hidden>
+          <div class="v23-intruder-cast v36-shura-cast" aria-hidden="true">
+            <img id="intruderLeft" src="full/zj_normal.webp" alt="" loading="lazy">
+            <img id="intruderSprite" class="center" alt="Load">
+            <img id="intruderRight" src="full/lc_normal.webp" alt="" loading="lazy">
+          </div>
+          <div class="intruder-card">
+            <strong>修罗场 · Load 闯入</strong><span class="v36-live" aria-hidden="true">事件进行中</span>
+            <p id="intruderText"></p>
+            <div class="intruder-actions">
+              <button type="button" id="intruderGo">跟 Load 走</button>
+              <button type="button" id="intruderStay">留在这里</button>
+            </div>
+            <button type="button" id="closeIntruder" aria-label="关闭">×</button>
+          </div>
+        </div>
+      </aside>
+      <section class="conversation">
+        <div class="chat-head">
+          <img class="v23-chat-avatar" id="chatAvatar" src="sprites/load_normal.webp" alt="">
+          <div class="v23-chat-who">
+            <h2 id="chatName"></h2>
+            <p id="chatSub" class="muted"><span class="v23-online-dot" aria-hidden="true"></span><span id="chatSubText"></span></p>
+          </div>
+          <button class="iconbtn" id="chatCallBtn" title="打电话" aria-label="打电话"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></button>
+          <div class="top-actions">
+            <button class="iconbtn" id="spriteMode" title="立绘全屏 / 小窗" aria-label="切换人物全屏"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+            <button class="iconbtn" id="musicBtn" title="原版背景音乐" aria-label="背景音乐"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></button>
+            <button class="iconbtn" id="memoryBtn" title="长期记忆" aria-label="长期记忆"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+            <button class="iconbtn" id="lookBtn" title="场景与服装" aria-label="换装"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></button>
+            <button class="iconbtn" id="replayVoice" title="重播上一句语音" aria-label="重播上一句语音" hidden><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="iconbtn" id="voiceBtn" title="配音开关" aria-label="配音开关"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button>
+            <button class="iconbtn" id="clearChat" title="清空这个角色的聊天" aria-label="清空聊天"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+          </div>
+        </div>
+        <div id="lookPanel" class="look-panel v36-look-sheet" hidden>
+          <div class="look-head">
+            <strong>场景与服装</strong>
+            <button class="iconbtn" id="closeLook" aria-label="关闭">×</button>
+          </div>
+          <div class="look-body" id="lookBody"></div>
+        </div>
+        <div id="musicPanel" class="look-panel music-panel" hidden>
+          <div class="look-head">
+            <strong>原版背景音乐</strong>
+            <button class="iconbtn" id="closeMusic" aria-label="关闭">×</button>
+          </div>
+          <div class="music-now" id="musicNow">未选择</div>
+          <div class="music-list" id="musicList"></div>
+          <div class="music-controls">
+            <button id="bgmToggle" class="ghost">播放 / 暂停</button>
+            <button id="bgmClear" class="ghost" type="button">清除选择</button>
+            <label>音量<input id="bgmVolume" type="range" min="0" max="1" step="0.01"></label>
+          </div>
+        </div>
+        <audio id="bgm" loop preload="metadata"></audio>
+        <div id="memoryPanel" class="look-panel memory-panel v36-memory-page" hidden>
+          <div class="look-head">
+            <strong>长期记忆 · <span id="memoryChar"></span></strong>
+            <button class="iconbtn" id="closeMemory" aria-label="关闭">×</button>
+          </div>
+          <p class="tiny">这是他会一直记住的内容。可以手动补充或删掉。</p>
+          <textarea id="memoryText" class="memory-text" placeholder="例如：她喜欢下雨天；她答应过周末回来。"></textarea>
+          <div class="memory-actions">
+            <button id="saveMemory" class="primary">保存记忆</button>
+            <button id="clearMemory" class="ghost">清空</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="attachmentPreview" class="attachment-preview" hidden>
+          <img id="attachmentImage" alt="待发送图片">
+          <button type="button" id="removeAttachment" aria-label="移除图片">×</button>
+        </div>
+        <div class="composer">
+          <button type="button" class="attach" id="photoBtn" title="选择图片发送" aria-label="发图片"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg></button>
+          <button type="button" class="attach" id="callBtn" title="打电话" aria-label="打电话"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></button>
+          <button type="button" class="attach" id="micBtn" title="语音输入" aria-label="语音输入"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <textarea id="input" rows="1" placeholder="说点什么……" aria-label="聊天输入"></textarea>
+          <button type="button" class="attach sticker-toggle" id="stickerBtn" title="发送表情包" aria-label="发送表情包" aria-expanded="false"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button>
+          <button id="send" class="send" aria-label="发送"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <div id="stickerPanel" class="sticker-panel" role="group" aria-label="表情包" hidden>
+          <div class="sticker-head"><strong>表情包</strong><button type="button" id="closeStickers" aria-label="关闭表情包">×</button></div>
+          <div class="sticker-grid">
+            <button type="button" data-sticker="😊" data-label="开心"><span>😊</span><small>开心</small></button>
+            <button type="button" data-sticker="🥰" data-label="喜欢你"><span>🥰</span><small>喜欢你</small></button>
+            <button type="button" data-sticker="😘" data-label="亲亲"><span>😘</span><small>亲亲</small></button>
+            <button type="button" data-sticker="🤗" data-label="抱抱"><span>🤗</span><small>抱抱</small></button>
+            <button type="button" data-sticker="🥺" data-label="求抱抱"><span>🥺</span><small>求抱抱</small></button>
+            <button type="button" data-sticker="😭" data-label="委屈"><span>😭</span><small>委屈</small></button>
+            <button type="button" data-sticker="😤" data-label="哼哼"><span>😤</span><small>哼哼</small></button>
+            <button type="button" data-sticker="😳" data-label="害羞"><span>😳</span><small>害羞</small></button>
+            <button type="button" data-sticker="❤️" data-label="爱心"><span>❤️</span><small>爱心</small></button>
+            <button type="button" data-sticker="✨" data-label="闪闪发光"><span>✨</span><small>闪闪发光</small></button>
+            <button type="button" data-sticker="🎉" data-label="庆祝"><span>🎉</span><small>庆祝</small></button>
+            <button type="button" data-sticker="😴" data-label="晚安"><span>😴</span><small>晚安</small></button>
+          </div>
+        </div>
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <input id="chatBgInput" type="file" accept="image/*" hidden>
+        <p class="tiny">Enter 发送 · Shift+Enter 换行 · 内容为同人二创</p>
+      </section>
+    </div>
+  </main>
+
+  <main id="screen-group" class="screen group-screen v36-group" data-target="group" hidden>
+    <div class="group-head">
+      <button type="button" id="groupBack" class="group-back">‹</button>
+      
+      <div class="group-head-copy"><h2>三人群聊</h2><p><span class="v23-online-dot"></span>Load · 左见 · 林创 都在线</p></div><button type="button" id="groupShura" class="shura-mini">⚡ 修罗场</button>
+    </div>
+    <div class="v23-members" id="groupMembers" aria-label="群成员"></div>
+    <div id="groupMessages" class="group-messages"></div>
+    <div id="groupTyping" class="group-typing" hidden></div>
+    <div id="groupTargets" class="group-targets">
+      <button type="button" data-target="group" class="active"><span class="target-all">✦</span>对全群说</button>
+      <button type="button" data-target="load"><img src="../assets/avatars/load.webp" alt="">对 Load 说</button>
+      <button type="button" data-target="zj"><img src="../assets/avatars/zj.webp" alt="">对左见说</button>
+      <button type="button" data-target="lc"><img src="../assets/avatars/lc.webp" alt="">对林创说</button>
+    </div>
+    <div class="group-input">
+      <input id="groupInput" type="text" maxlength="300" placeholder="对全群说点什么……">
+      <button id="groupSend" type="button" aria-label="发送"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </main>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button type="button" data-tab="home" class="active"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9z"/></svg>首页</button>
+    <button type="button" data-tab="date"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9C1.2 7.9 3.2 4.5 6.6 4.5c2 0 3.9 1.1 5.4 3 1.5-1.9 3.4-3 5.4-3 3.4 0 5.4 3.4 3.9 6.5C19 15.4 12 20 12 20z"/></svg>约会</button>
+    <button type="button" data-tab="settings"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg>设置</button>
+  </nav>
+
+
+  <div id="modal" class="modal" hidden inert aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 id="modalTitle">你的资料</h2>
+        <button class="iconbtn" id="closeModal" aria-label="关闭">×</button>
+      </div>
+      <div class="sheet-body">
+        <label>你的名字 <span class="req">必填</span>
+          <input id="f-name" maxlength="40" placeholder="你的名字" autocomplete="nickname">
+        </label>
+        <label>你的生日（可选，MM-DD）
+          <input id="f-birthday" maxlength="5" placeholder="比如 03-15" inputmode="numeric" autocomplete="off">
+        </label>
+        <p class="tiny">生日和跨年当天 00:00，三个男主会发祝福；如果 App 没开，会尽量用系统通知送达。</p>
+
+        <div class="avatar-row" id="avatarRow" hidden>
+          <img id="avatarPreview" class="avatar-preview" alt="我的头像">
+          <div class="avatar-actions">
+            <label class="avatar-upload">换头像
+              <input id="f-avatar" type="file" accept="image/*" hidden>
+            </label>
+            <button type="button" class="avatar-clear" id="clearAvatar">移除</button>
+            <small>只保存在这台设备上</small>
+          </div>
+        </div>
+
+        <div id="charAvatarRows" hidden>
+          <div class="section-label">男主头像</div>
+          <div class="char-avatar-row">
+            <img id="avatar-load-preview" class="avatar-preview" alt="">
+            <label class="avatar-upload">Load 头像<input id="f-avatar-load" type="file" accept="image/*" hidden></label>
+            <button type="button" class="avatar-clear" data-clear-char="load">移除</button>
+          </div>
+          <div class="char-avatar-row">
+            <img id="avatar-zj-preview" class="avatar-preview" alt="">
+            <label class="avatar-upload">左见头像<input id="f-avatar-zj" type="file" accept="image/*" hidden></label>
+            <button type="button" class="avatar-clear" data-clear-char="zj">移除</button>
+          </div>
+          <div class="char-avatar-row">
+            <img id="avatar-lc-preview" class="avatar-preview" alt="">
+            <label class="avatar-upload">林创头像<input id="f-avatar-lc" type="file" accept="image/*" hidden></label>
+            <button type="button" class="avatar-clear" data-clear-char="lc">移除</button>
+          </div>
+        </div>
+
+        <div class="section-label">Load 的喜好（只用于 Load 自己，不会变成玩家的喜好）</div>
+        <div class="grid2">
+          <label>书<input id="f-book" maxlength="60" placeholder="比如《小王子》"></label>
+          <label>食物<input id="f-food" maxlength="60" placeholder="比如苹果派"></label>
+          <label>水果<input id="f-fruit" maxlength="60" placeholder="比如白桃"></label>
+          <label>动物<input id="f-animal" maxlength="60" placeholder="比如狐狸"></label>
+          <label>运动<input id="f-sport" maxlength="60" placeholder="比如射箭"></label>
+          <label>天气<input id="f-weather" maxlength="60" placeholder="比如下雨天"></label>
+          <label>无聊时<input id="f-hobby" maxlength="60" placeholder="比如玩魔方"></label>
+          <label>愿望<input id="f-wish" maxlength="60" placeholder="比如和你一起看雪"></label>
+        </div>
+
+        <div class="section-label">连接</div>
+        <label>聊天 API Key（可选）
+          <input id="f-key" type="password" placeholder="可选，留空使用本地模式" autocomplete="off">
+        </label>
+        <label class="inline-check"><input id="f-showkey" type="checkbox"> 显示 Key</label>
+        <label class="inline-check"><input id="f-proactive" type="checkbox" checked> 允许他主动发消息（页面打开时）</label>
+        <label class="inline-check"><input id="f-jealousy" type="checkbox"> Load 会吃醋（你和左见/林创聊天时，他可能闯入）</label>
+        <label class="inline-check"><input id="f-spritefull" type="checkbox"> 立绘全屏（整个页面只显示立绘，关闭则用顶部小窗）</label>
+        <label class="inline-check"><input id="f-background" type="checkbox"> 后台主动消息（安卓，约每 15 分钟一次）</label>
+        <label class="inline-check" id="burstRow" hidden><input id="f-burst" type="checkbox"> 后台消息高频（每 15 分钟生成 3 条，约每 5 分钟一条，API 约 3 倍）</label>
+        <div class="lock-actions">
+          <button type="button" id="testBg" class="ghost" hidden>测试后台通知</button>
+          <button type="button" id="batteryPerm" class="ghost" hidden>电池不限制</button>
+          <button type="button" id="chatBgPick" class="ghost">更换聊天背景图</button>
+          <button type="button" id="chatBgClear" class="ghost" hidden>恢复默认聊天背景</button>
+        </div>
+        <label class="inline-check"><input id="f-calls" type="checkbox"> 男主会主动打电话（吃醋 / 想念时）</label>
+        <label class="inline-check"><input id="f-sleep" type="checkbox"> 23 点后提醒玩家睡觉</label>
+        <label class="inline-check" id="usageRow" hidden><input id="f-usage" type="checkbox"> 允许 Load 知道你今天的 App 使用时长（安卓）</label>
+        <button type="button" id="usagePerm" class="ghost" hidden>使用情况访问权限</button>
+        <button type="button" id="usageTest" class="ghost" hidden>测试读取</button>
+        <p id="usageStatus" class="tiny" hidden></p>
+
+        <div id="lockSection" hidden inert aria-hidden="true">
+          <div class="section-label">Load 吃醋锁机（安卓，可选）</div>
+          <label class="inline-check"><input id="f-lock" type="checkbox"> 开启锁机（只锁下面勾选的娱乐应用）</label>
+          <label>锁定时长
+            <select id="f-lock-min">
+              <option value="10">10 分钟</option>
+              <option value="30">30 分钟</option>
+            </select>
+          </label>
+          <div class="lock-actions">
+            <button type="button" id="lockOverlayPerm" class="ghost">悬浮窗权限</button>
+            <button type="button" id="lockAccessPerm" class="ghost">无障碍权限</button>
+          </div>
+          <p id="lockStatus" class="tiny"></p>
+          <p class="tiny">不要勾微信、电话、支付。到时间自动解除；想提前结束，点锁机页的“回到陪伴系统”。反复打开会延长锁定，Load 也会更生气。</p>
+          <div id="lockApps" class="lock-apps"></div>
+        </div>
+
+        <div class="section-label">MiniMax 日语配音（和游戏一致，可选）</div>
+        <label class="inline-check"><input id="f-voice" type="checkbox"> 启用日语配音（默认关闭）</label>
+        <label>MiniMax API Key
+          <input id="f-minimax" type="password" placeholder="可选；不填就没有配音" autocomplete="off">
+        </label>
+        <div class="voice-note">
+          中文台词会先用你的聊天模型翻成日文，再用这三个角色声线读；字幕仍然是中文。配音需要单独填写 MiniMax Key。
+        </div>
+        <div class="grid3">
+          <label>Load
+            <select id="f-voice-load">
+              <option value="Japanese_IntellectualSenior">Intellectual Senior</option>
+            </select>
+          </label>
+          <label>左见
+            <select id="f-voice-zj">
+              <option value="Japanese_SportyStudent">Sporty Student</option>
+            </select>
+          </label>
+          <label>林创
+            <select id="f-voice-lc">
+              <option value="Japanese_InnocentBoy">Innocent Boy</option>
+            </select>
+          </label>
+        </div>
+        <button id="testVoice" class="ghost" type="button">试听当前角色日语配音</button>
+
+        <details>
+          <summary>高级（一般不用改）</summary>
+          <label>Base URL<input id="f-base" placeholder="中转站地址，如 https://example.com/v1"></label>
+          <label>模型<input id="f-model" placeholder="聊天模型名"></label>
+        </details>
+        <p class="tiny">Key 仅保存在设备本机，调用服务时会发送给你配置的服务商。</p>
+      </div>
+      <div class="sheet-foot">
+        <div class="foot-row">
+          <button id="testKey" class="ghost">测试连接</button>
+          <button id="saveProfile" class="primary">保存并开始</button>
+        </div>
+        <p class="tiny">聊天与图片识别使用聊天模型；打电话用手机自带语音识别；日语语音合成仍需单独填写 MiniMax Key。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<div id="listenOverlay" class="listen-overlay" aria-hidden="true">
+  <iframe id="listenFrame" src="listen.html?embed=1&v=81" title="一起听歌" allow="autoplay"></iframe>
+</div>
+<div id="listenMini" class="listen-mini v36-listen-mini" hidden>
+  <span class="mini-grip" id="miniGrip" title="拖动移动"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/></svg></span>
+  <button id="miniToggle" type="button" title="播放/暂停" aria-label="播放或暂停"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  <button id="miniOpen" type="button" class="mini-main">
+    <strong id="miniTitle">一起听歌</strong>
+    <small id="miniMeta">和 Load 一起听</small>
+  </button>
+  <button id="miniStop" type="button" title="停止">×</button>
+</div>
+<div id="incomingCall" class="incoming-call v36-incoming" hidden>
+  <img id="incomingBg" class="call-bg" alt="">
+  <div class="call-scrim"></div>
+  <div class="incoming-head">
+    <span class="incoming-kind">来电</span>
+    <span class="incoming-ringing">● 正在呼叫你</span>
+  </div>
+  <div class="incoming-main">
+    <div class="incoming-eyebrow">INCOMING CALL</div>
+    <img id="incomingAvatar" class="incoming-avatar" alt="">
+    <div id="incomingName" class="call-name">Load</div>
+    <div id="incomingReason" class="call-status">……想听你的声音。</div>
+    <div class="v23-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="incoming-controls">
+    <button type="button" id="incomingDecline" class="incoming-btn decline" aria-label="挂断"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><small>挂断</small></button>
+    <button type="button" id="incomingAccept" class="incoming-btn accept" aria-label="接听"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><small>接听</small></button>
+  </div>
+</div>
+
+<div id="callOverlay" class="call-overlay v36-call" hidden>
+  <img id="callBg" class="call-bg" alt="">
+  <div class="call-scrim"></div>
+  <div class="call-head">
+    <span class="v36-call-kind">语音通话</span>
+    <span id="callQuality">正在连接</span>
+  </div>
+  <div class="call-main">
+    <img id="callAvatar" class="call-avatar" alt="">
+    <div id="callName" class="call-name">Load</div>
+    <div class="call-status-row"><div id="callStatus" class="call-status">正在和你通话</div><span id="callTimer">00:00</span></div>
+    <div class="v23-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="callTranscript" class="call-transcript"></div>
+  </div>
+  <div class="call-controls">
+    <button type="button" id="callMute" title="静音" aria-label="静音"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>静音</small></button>
+    <button type="button" id="callTalk" title="说话" aria-label="说话"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small id="callTalkLabel">说话</small></button>
+    <button type="button" id="callSpeaker" title="免提" aria-label="免提"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><small>扬声器</small></button>
+    <button type="button" id="callHangup" class="hangup" title="挂断" aria-label="挂断"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5c5.2-4.6 11.8-4.6 17 0l-2.1 3.4c-.7 1.1-2.2 1.2-3.2.3a11.5 11.5 0 0 0-6.4 0c-1 .9-2.5.8-3.2-.3L3.5 14.5z"/></svg><small>挂断</small></button>
+  </div>
+</div>
+<script src="../js/model-api.js"></script>
+<script src="../js/speech-pipeline.js"></script><script src="../js/v81-lip.js?v=81"></script>
+<script src="../js/conversation-clock.js?v=75"></script>
+<script src="../data/persona-presets.js"></script>
+<script src="../js/persona-library.js"></script>
+<script src="app.js?v=75"></script><script src="v40-inject.js?v=75"></script><script src="v41-a.js?v=75"></script><script src="../js/v41-b.js?v=75"></script><script src="v42-fix.js?v=75"></script><script src="v47-fix.js?v=75"></script><script src="v49-fix.js?v=75"></script><script src="../js/v56-c.js?v=75"></script>
+<script src="../js/v90-fix.js?v=90"></script>
+<script src="../js/v91-fix.js?v=91"></script>
+</body>
+</html>

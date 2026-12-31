@@ -1,0 +1,18 @@
+/* build81: no chat keyboard Done button; call/incoming clothes stay opaque.
+   The sprite itself must never inherit translucency or sit under the scrim:
+   rings/glow stay behind the character for Load / Zuo / Lin. */
+#companion-keyboard-done{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.v23-companion #callOverlay.v36-call .call-scrim,
+body.v23-companion #incomingCall.v36-incoming .call-scrim{z-index:0!important;pointer-events:none!important}
+body.v23-companion #callOverlay.v36-call .call-main,
+body.v23-companion #incomingCall.v36-incoming .incoming-main{position:relative!important;z-index:2!important;opacity:1!important}
+body.v23-companion #callOverlay.v36-call #callAvatar,
+body.v23-companion #incomingCall.v36-incoming #incomingAvatar{
+  position:relative!important;z-index:2!important;opacity:1!important;
+  mix-blend-mode:normal!important;isolation:isolate;
+}
+/* build81: 剧情与日程 removed for all three characters */
+#v23-story,.story-entry{display:none!important}
+
+
+/* build82: 扭蛋按预览空间同款,样式在 css/v56-b.css */

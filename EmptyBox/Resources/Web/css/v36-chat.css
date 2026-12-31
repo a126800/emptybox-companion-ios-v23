@@ -1,0 +1,492 @@
+/* ============================================================
+   build36 · C组结构级对齐（预览 kong-he-zi-ban-lu-xin-uiyu-lan）
+   范围：私聊舞台/工具排/气泡尾巴、电话四键声波字幕pill、
+   群聊成员pill三色气泡、修罗场三人舞台对话卡、约会单页、
+   记忆独立页、换装舞台四档、倾听呼吸圆计时（结构类）。
+   只做结构样式：不改任何真实功能/JS 行为；本文件最后加载，
+   覆盖 v23 的同名结构规则。角色色沿用 v23 的 --accent 体系。
+   ============================================================ */
+body.v23-companion{
+  --v36-ink:#f2eefc;--v36-sub:rgba(226,218,250,.62);--v36-faint:rgba(226,218,250,.38);
+  --v36-glass:rgba(255,255,255,.055);--v36-stroke:rgba(255,255,255,.11);--v36-stroke2:rgba(255,255,255,.18);
+  --v36-spring:cubic-bezier(.34,1.56,.64,1);--v36-ease:cubic-bezier(.22,1,.36,1);
+  --v36-c:var(--accent,#7b5cff);
+}
+body.v23-companion[data-char="load"]{--v36-c:#7b5cff;--v36-c2:#b6a6ff}
+body.v23-companion[data-char="zj"]{--v36-c:#e5484d;--v36-c2:#ff9a9d}
+body.v23-companion[data-char="lc"]{--v36-c:#5aa9e6;--v36-c2:#a8d3f0}
+
+/* ---------- 1. 私聊：舞台（预览 .chat-stage 40% / halo / tag+hint / 工具排压底） ---------- */
+@media(max-width:900px){
+  body.v23-companion:not(.art-full):not(.sprite-full) #screen-chat .stage.v36-stage{
+    height:clamp(252px,40svh,360px)!important;flex:none!important;border-radius:26px;margin:0 14px;
+    background:radial-gradient(92% 78% at 50% 16%,color-mix(in srgb,var(--v36-c) 46%,transparent) 0%,transparent 68%),
+      radial-gradient(80% 46% at 50% 112%,color-mix(in srgb,var(--v36-c) 26%,transparent) 0%,transparent 66%),
+      linear-gradient(180deg,#1d1644 0%,#120e28 62%,#0d0a1f 100%);
+    border:1px solid var(--v36-stroke);transition:background .6s}
+}
+body.v23-companion #screen-chat .stage.v36-stage .stage-glow.v36-halo{
+  left:50%;top:8%;width:226px;height:226px;aspect-ratio:auto;transform:translateX(-50%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--v36-c) 58%,transparent) 0%,transparent 68%);
+  filter:blur(12px);z-index:0}
+body.v23-companion #screen-chat .stage.v36-stage .stage-glow.v36-halo::after{
+  content:"";position:absolute;inset:30px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--v36-c) 55%,transparent);opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion #screen-chat .stage.v36-stage .stage-glow.v36-halo{animation:v36-halo 4.2s ease-in-out infinite}
+  @keyframes v36-halo{0%,100%{transform:translateX(-50%) scale(.92);opacity:.75}50%{transform:translateX(-50%) scale(1.08);opacity:1}}
+  body.v23-companion #screen-chat .sprite:not(.act-tilt):not(.act-lean):not(.act-close):not(.act-left):not(.act-right):not(.act-soft):not(.enter){
+    animation:v36-float 5.5s ease-in-out infinite}
+  @keyframes v36-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+}
+/* 舞台左 tag（stageName）+ 右 hint（点立绘全屏，真实点击切换） */
+body.v23-companion .stage.v36-stage .stage-name{
+  top:11px;left:14px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.92);
+  background:rgba(8,6,20,.44);border:1px solid rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;
+  backdrop-filter:blur(10px);pointer-events:none}
+.v36-stage-hint{position:absolute;z-index:3;top:11px;right:14px;font-size:11px;color:rgba(255,255,255,.85);
+  background:rgba(8,6,20,.44);border:1px solid rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;
+  backdrop-filter:blur(10px);pointer-events:none}
+body.art-full .v36-stage-hint,body.sprite-full .v36-stage-hint{display:none}
+/* 工具排：压在舞台底部、单行横滑、右缘渐隐（预览 .chat-stage .tool-row） */
+body.v23-companion .stage.v36-stage .v23-tools{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;flex-wrap:nowrap;overflow-x:auto;
+  padding:10px 14px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}
+body.v23-companion .stage.v36-stage .v23-tools::-webkit-scrollbar{display:none}
+body.v23-companion .stage.v36-stage .v23-tools button{
+  flex:none;background:rgba(18,14,38,.7);border:1px solid var(--v36-stroke);color:var(--v36-sub);
+  font-size:12px;padding:7px 11px;min-height:34px;border-radius:999px;backdrop-filter:blur(14px);
+  transition:transform .16s var(--v36-spring),color .2s,border-color .2s}
+body.v23-companion .stage.v36-stage .v23-tools button:active{transform:scale(.92)}
+body.v23-companion .stage.v36-stage .v23-tools button[data-hot]{
+  color:#fff;border-color:rgba(229,72,77,.75);font-weight:700;
+  background:linear-gradient(120deg,rgba(229,72,77,.55),rgba(157,78,221,.45))}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .stage.v36-stage .v23-tools button[data-hot]{animation:v36-shura-pulse 1.8s ease-in-out infinite}
+  @keyframes v36-shura-pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}
+}
+body.art-full .stage.v36-stage .v23-tools,body.sprite-full .stage.v36-stage .v23-tools{display:none}
+body.v23-companion.companion-keyboard .stage.v36-stage .v23-tools{display:none}
+/* 私聊头：头像环 / 在线绿字 / 电话涟漪钮 / 工具图标排渐隐（真实功能全保留） */
+body.v23-companion .chat-head{padding:6px 16px 12px;border-bottom:1px solid rgba(255,255,255,.07);
+  background:rgba(16,13,32,.55);backdrop-filter:blur(20px)}
+body.v23-companion .v23-chat-avatar{width:42px;height:42px;border:2px solid var(--v36-c);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--v36-c) 32%,transparent)}
+body.v23-companion .chat-head .top-actions{
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+/* 气泡：76% 宽 / 尾巴小角 / 旁白斜体 / 表情包卡 / typing pill（预览 .bub/.typing） */
+body.v23-companion .messages{padding:14px 16px 10px;gap:13px;scrollbar-width:none}
+body.v23-companion .messages::-webkit-scrollbar{display:none}
+body.v23-companion .msg{margin-bottom:0;max-width:100%}
+body.v23-companion .bubble{max-width:76%;padding:11px 15px;font-size:15px;line-height:1.55;overflow:visible}
+body.v23-companion .msg:not(.player) .bubble{border-bottom-left-radius:7px}
+body.v23-companion .msg.player .bubble{border-bottom-right-radius:7px}
+body.v23-companion[data-char="zj"] .msg:not(.player) .bubble{border-bottom-left-radius:25px}
+body.v23-companion[data-char="zj"] .msg.player .bubble{border-bottom-right-radius:25px}
+body.v23-companion .bubble .line.narrate{color:var(--v36-c2);font-style:normal;opacity:.92}
+body.v23-companion .msg.intruder-msg .bubble{border-color:rgba(229,72,77,.55)!important;
+  background:rgba(229,72,77,.14)!important}
+body.v23-companion .msg-sticker{width:72px;height:72px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;text-align:center}
+body.v23-companion .msg-sticker-face{font-size:36px;line-height:1.1}
+body.v23-companion .msg-sticker small{font-size:11px}
+body.v23-companion .messages .typing{align-self:flex-start;display:flex;align-items:center;gap:5px;
+  padding:12px 16px;border-radius:20px;border-bottom-left-radius:7px;font-size:12px;color:var(--v36-sub);
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+body.v23-companion .messages .typing i{width:7px;height:7px;border-radius:50%;background:var(--v36-c2)}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .messages .typing i{animation:v36-tdot 1.15s ease-in-out infinite}
+  body.v23-companion .messages .typing i:nth-of-type(2){animation-delay:.16s}
+  body.v23-companion .messages .typing i:nth-of-type(3){animation-delay:.32s}
+  @keyframes v36-tdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+}
+/* 输入条：pill 玻璃 / 电话绿钮 / 表情包面板四列（预览 .composer/.sticker-panel） */
+body.v23-companion .composer{margin:8px 14px calc(14px + env(safe-area-inset-bottom));padding:8px;gap:6px;
+  border-radius:30px;background:rgba(24,20,44,.78);border:1px solid var(--v36-stroke2);
+  backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+body.v23-companion .composer .attach{width:40px;height:40px;background:rgba(255,255,255,.07);color:var(--v36-sub)}
+body.v23-companion .composer #callBtn{color:#fff;border:0;
+  background:linear-gradient(135deg,#2fbf71,#1e9e57);box-shadow:0 6px 16px rgba(47,191,113,.45)}
+body.v23-companion .composer .send{width:42px;height:42px}
+body.v23-companion .attachment-preview{margin:8px 14px 0;padding:10px;border-radius:20px;
+  background:rgba(24,20,44,.85);border:1px solid var(--v36-stroke2);backdrop-filter:blur(24px)}
+body.v23-companion .sticker-panel{margin:8px 14px 0;padding:12px;border-radius:22px;
+  background:rgba(24,20,44,.88);border:1px solid var(--v36-stroke2);backdrop-filter:blur(24px)}
+body.v23-companion .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+body.v23-companion .sticker-grid button{border:1px solid var(--v36-stroke);background:rgba(255,255,255,.06);
+  border-radius:14px;padding:8px 2px 7px;font-size:11px;color:var(--v36-ink)}
+
+/* ---------- 2. 电话：顶栏 kind/live · 大名 · 状态+计时pill · 声波 · 字幕pill · 四键 ---------- */
+body.v23-companion .call-overlay.v36-call,body.v23-companion .incoming-call.v36-incoming{
+  background:radial-gradient(95% 52% at 50% 30%,color-mix(in srgb,var(--v36-c) 44%,transparent) 0%,transparent 70%),
+    radial-gradient(80% 40% at 50% 112%,color-mix(in srgb,var(--v36-c) 24%,transparent) 0%,transparent 65%),
+    linear-gradient(180deg,#1b1440 0%,#100c26 52%,#080614 100%)}
+body.v23-companion .v36-call .call-head{padding:calc(env(safe-area-inset-top) + 14px) 22px 0;align-items:center}
+.v36-call-kind{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.24em;color:rgba(255,255,255,.78)}
+body.v23-companion .v36-call #callQuality{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  color:#c9f5da;background:rgba(47,191,113,.16);border:1px solid rgba(61,220,132,.45);
+  padding:4.5px 11px;border-radius:999px;backdrop-filter:blur(10px)}
+body.v23-companion .v36-call .call-main{top:auto;bottom:calc(env(safe-area-inset-bottom) + 148px);
+  gap:0;padding:0 22px}
+body.v23-companion .v36-call .call-name{font-size:34px;letter-spacing:.06em;line-height:1.1;
+  text-shadow:0 4px 22px rgba(0,0,0,.8)}
+body.v23-companion .v36-call .call-status{margin-top:8px;font-size:13px;color:rgba(255,255,255,.85);
+  text-shadow:0 2px 12px rgba(0,0,0,.8)}
+body.v23-companion .v36-call #callTimer{margin-top:8px;font-variant-numeric:tabular-nums;font-weight:700;color:#fff;
+  font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:3px 12px;border-radius:999px;backdrop-filter:blur(10px)}
+/* 声波回到流内（覆盖 v23 的 fixed 定位），字幕为单 pill 堆叠 */
+body.v23-companion .v36-call .v23-wave,body.v23-companion .v36-incoming .v23-wave{
+  position:relative;left:auto;transform:none;bottom:auto;height:30px;margin-top:10px;gap:3.5px;
+  display:flex;align-items:center}
+body.v23-companion .v36-call .v23-wave i,body.v23-companion .v36-incoming .v23-wave i{
+  width:3.5px;background:linear-gradient(color-mix(in srgb,var(--v36-c) 45%,#fff),var(--v36-c));opacity:.92}
+body.v23-companion .v36-call .call-transcript{position:relative;left:auto;right:auto;bottom:auto;
+  width:auto;max-width:86%;max-height:96px;margin:8px auto 0;overflow:auto;scrollbar-width:none}
+body.v23-companion .v36-call .call-transcript::-webkit-scrollbar{display:none}
+body.v23-companion .v36-call .call-line{padding:10px 18px 10px 30px;border-radius:18px;font-size:14px;line-height:1.55;
+  background:rgba(5,4,14,.62);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);text-align:left}
+body.v23-companion .v36-call .call-line::before{background:var(--v36-c);box-shadow:0 0 10px var(--v36-c);left:14px}
+body.v23-companion .v36-call .call-line.user{align-self:center;
+  background:color-mix(in srgb,var(--v36-c) 34%,rgba(5,4,14,.62));border:1px solid rgba(255,255,255,.2)}
+/* 四键：静音57 / 说话76大钮 / 免提57 / 挂断57红，底对齐、标签在钮下 */
+body.v23-companion .v36-call .call-controls{gap:20px;align-items:flex-end;
+  bottom:calc(env(safe-area-inset-bottom) + 44px)}
+body.v23-companion .v36-call .call-controls button{width:57px;height:57px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 26px rgba(0,0,0,.4);
+  transition:transform .16s var(--v36-spring),background .25s}
+body.v23-companion .v36-call .call-controls button:active{transform:scale(.88)}
+body.v23-companion .v36-call #callTalk{width:76px;height:76px;border:0;
+  background:linear-gradient(145deg,var(--v36-c),color-mix(in srgb,var(--v36-c) 45%,#a04dff));
+  box-shadow:0 16px 36px color-mix(in srgb,var(--v36-c) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+body.v23-companion .v36-call #callTalk.speaking{background:linear-gradient(145deg,#e5484d,#ff7a59);
+  box-shadow:0 16px 36px rgba(229,72,77,.55)}
+body.v23-companion .v36-call #callHangup{border:0;background:linear-gradient(145deg,#e5484d,#b92b36);
+  box-shadow:0 14px 32px rgba(229,72,77,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+body.v23-companion .v36-call .call-controls button small{bottom:-24px;font-size:11.5px;color:rgba(255,255,255,.82)}
+body.v23-companion .v36-call #callMute.off,body.v23-companion .v36-call #callSpeaker.off{
+  background:#fff;color:#17132b;border-color:#fff}
+/* 来电：大名/理由/声波/双键同电话语言 */
+body.v23-companion .v36-incoming .incoming-main{gap:0}
+body.v23-companion .v36-incoming .call-name{font-size:32px}
+body.v23-companion .v36-incoming .incoming-controls{gap:44px;align-items:flex-end;
+  bottom:calc(env(safe-area-inset-bottom) + 44px)}
+body.v23-companion .v36-incoming .incoming-btn{width:64px;height:64px}
+
+
+/* 电话冲突压制：v36-screens 把倾听呼吸圆映射到通话层（ID 特异性更高），
+   C 组按预览电话页为准——立绘舞台+计时pill+字幕pill，头像圆隐藏。 */
+body.v23-companion #callOverlay.v36-call .call-head{display:flex;justify-content:space-between;align-items:center}
+body.v23-companion #callOverlay.v36-call #callQuality{display:flex;width:auto}
+body.v23-companion #callOverlay.v36-call #callAvatar{display:none}
+body.v23-companion #callOverlay.v36-call .call-main{top:auto;bottom:calc(env(safe-area-inset-bottom) + 148px);
+  justify-content:flex-end;overflow:visible}
+body.v23-companion #callOverlay.v36-call #callName{font-size:34px;margin-top:0}
+body.v23-companion #callOverlay.v36-call #callTimer{display:inline-block;font-size:13px}
+body.v23-companion #callOverlay.v36-call #callTranscript{background:transparent;border:0;padding:0;
+  width:auto;max-width:86%;max-height:96px}
+body.v23-companion #callOverlay.v36-call #callTranscript:empty{display:none}
+body.v23-companion #callOverlay.v36-call .call-controls{bottom:calc(env(safe-area-inset-bottom) + 44px)}
+body.v23-companion #callOverlay.v36-call .call-controls button{width:57px;height:57px;font-size:0}
+body.v23-companion #callOverlay.v36-call #callTalk{width:76px;height:76px}
+body.v23-companion #callOverlay.v36-call .call-controls button small{position:absolute;bottom:-24px;left:50%;
+  transform:translateX(-50%);font-size:11.5px;white-space:nowrap}
+
+/* ---------- 3. 群聊：成员 pill 三色 / 三色气泡 / 目标 pill ---------- */
+#screen-group.v36-group{background:radial-gradient(115% 52% at 88% -6%,rgba(229,72,77,.26) 0%,transparent 58%),
+  radial-gradient(105% 50% at -8% 30%,rgba(123,92,255,.3) 0%,transparent 60%),
+  radial-gradient(90% 45% at 100% 108%,rgba(90,169,230,.24) 0%,transparent 62%),
+  linear-gradient(180deg,#171233 0%,#100d22 48%,#0a0817 100%)}
+body.v23-companion .v36-group .v23-members{gap:9px;padding:11px 16px 3px}
+body.v23-companion .v36-group .v23-member{flex:1;min-width:0;padding:7px 8px 7px 7px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--v36-stroke);backdrop-filter:blur(14px);
+  transition:border-color .35s,background .35s,box-shadow .35s}
+body.v23-companion .v36-group .v23-member[data-char="load"]{--mc:#7b5cff}
+body.v23-companion .v36-group .v23-member[data-char="zj"]{--mc:#e5484d}
+body.v23-companion .v36-group .v23-member[data-char="lc"]{--mc:#5aa9e6}
+body.v23-companion .v36-group .v23-member img{width:34px;height:34px;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mc) 70%,transparent);border:0}
+body.v23-companion .v36-group .v23-member-copy strong{font-size:12.5px;line-height:1.25}
+body.v23-companion .v36-group .v23-member-copy small{font-size:10px;color:var(--v36-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v23-companion .v36-group .v23-member.speaking{
+  border-color:color-mix(in srgb,var(--mc) 75%,transparent);
+  background:color-mix(in srgb,var(--mc) 16%,transparent);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--mc) 32%,transparent)}
+body.v23-companion .v36-group .group-messages{gap:15px;padding:16px 16px 8px;scrollbar-width:none}
+body.v23-companion .v36-group .group-messages::-webkit-scrollbar{display:none}
+body.v23-companion .v36-group .group-msg{align-items:flex-start;max-width:100%}
+body.v23-companion .v36-group .group-msg>img{width:38px;height:38px}
+body.v23-companion .v36-group .group-bubble{max-width:82%;padding:11px 15px;font-size:15px;line-height:1.55}
+body.v23-companion .v36-group .group-who{font-size:12px;font-weight:700;margin:0 0 5px 3px;
+  display:flex;align-items:center;gap:7px}
+body.v23-companion .v36-group .group-msg.user .group-who{justify-content:flex-end;margin:0 3px 5px 0;color:#b6a6ff}
+body.v23-companion .v36-group .v23-shura-tag{font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;
+  background:linear-gradient(90deg,#e5484d,#9d4edd);padding:2px 8px;border-radius:999px}
+body.v23-companion .v36-group .group-typing{padding:4px 16px 8px}
+body.v23-companion .v36-group .group-targets{gap:7px;padding:9px 14px 0;scrollbar-width:none}
+body.v23-companion .v36-group .group-targets::-webkit-scrollbar{display:none}
+body.v23-companion .v36-group .group-targets button{flex:none;padding:7px 13px 7px 8px;border-radius:999px;
+  font-size:12.5px;background:rgba(24,20,44,.66);border:1px solid var(--v36-stroke);color:var(--v36-sub);
+  backdrop-filter:blur(14px);transition:transform .16s var(--v36-spring),color .2s,border-color .2s,background .2s}
+body.v23-companion .v36-group .group-targets button[data-target="load"]{--tc:#7b5cff}
+body.v23-companion .v36-group .group-targets button[data-target="zj"]{--tc:#e5484d}
+body.v23-companion .v36-group .group-targets button[data-target="lc"]{--tc:#5aa9e6}
+body.v23-companion .v36-group .group-targets button[data-target="group"]{--tc:#7b5cff}
+body.v23-companion .v36-group .group-targets button:active{transform:scale(.93)}
+body.v23-companion .v36-group .group-targets button.active{color:#fff;font-weight:700;
+  border-color:color-mix(in srgb,var(--tc) 75%,transparent);
+  background:color-mix(in srgb,var(--tc) 34%,transparent)}
+body.v23-companion .v36-group .group-input{margin:9px 14px calc(14px + env(safe-area-inset-bottom));
+  padding:8px;border-radius:30px;background:rgba(24,20,44,.78);border:1px solid var(--v36-stroke2);
+  backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+
+/* ---------- 4. 修罗场：三人舞台 + 对话卡 + 双选（预览 .shura-*） ---------- */
+body.v23-companion .intruder{align-items:stretch;background-color:#120a24;background:radial-gradient(95% 58% at 50% 36%,rgba(229,72,77,.34),transparent 68%),
+  radial-gradient(85% 55% at 88% 0%,color-mix(in srgb,var(--v36-c) 34%,transparent),transparent 62%),
+  linear-gradient(180deg,#230f2e 0%,#120a24 52%,#07040f 100%);isolation:isolate}
+body.v23-companion .intruder::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:19px 19px;opacity:.35;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 26%,#000 72%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 26%,#000 72%,transparent)}
+body.v23-companion .intruder::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  box-shadow:inset 0 0 90px 34px rgba(120,10,30,.55)}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .intruder:not([hidden])::after{animation:v36-vig 1.5s ease-in-out infinite}
+  @keyframes v36-vig{0%,100%{opacity:.55}18%{opacity:1}36%{opacity:.6}54%{opacity:.95}}
+}
+body.v23-companion .v23-intruder-cast.v36-shura-cast{position:relative;z-index:2;flex:1;min-height:0;width:100%;align-self:stretch;
+  display:block;padding:0;overflow:hidden}
+body.v23-companion .v36-shura-cast::before{content:"";position:absolute;left:50%;top:16%;
+  transform:translateX(-50%);width:270px;height:270px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle,rgba(229,72,77,.5),rgba(157,78,221,.22) 55%,transparent 72%);filter:blur(14px)}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .v36-shura-cast::before{animation:v36-heart 1.5s ease-in-out infinite}
+  @keyframes v36-heart{0%,100%{transform:translateX(-50%) scale(.92);opacity:.65}
+    18%{transform:translateX(-50%) scale(1.08);opacity:1}36%{transform:translateX(-50%) scale(.96);opacity:.75}
+    54%{transform:translateX(-50%) scale(1.05);opacity:.95}}
+  body.v23-companion .intruder:not([hidden]) .v36-shura-cast{animation:v36-shake .5s ease-in-out .55s}
+  @keyframes v36-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+}
+body.v23-companion .v36-shura-cast img{position:absolute;bottom:0;height:auto;max-width:46vw;
+  object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+body.v23-companion .v36-shura-cast #intruderLeft{left:-3%;height:82%;z-index:1;opacity:.78;
+  filter:saturate(.55) brightness(.72) drop-shadow(0 16px 24px rgba(0,0,0,.7))}
+body.v23-companion .v36-shura-cast #intruderSprite.center{left:50%;height:96%;max-width:58vw;z-index:3;
+  transform:translateX(-50%);opacity:1;filter:drop-shadow(0 0 30px rgba(255,77,94,.5))}
+body.v23-companion .v36-shura-cast #intruderRight{right:-7%;height:88%;z-index:2;opacity:.92}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .intruder:not([hidden]) .v36-shura-cast #intruderSprite{animation:v36-intrude .75s var(--v36-spring) both}
+  @keyframes v36-intrude{from{transform:translateX(-50%) translateY(26px) scale(1.04);opacity:0}
+    to{transform:translateX(-50%);opacity:1}}
+  body.v23-companion .intruder:not([hidden]) .v36-shura-cast #intruderLeft{animation:v36-side-in .8s var(--v36-ease) .25s both}
+  body.v23-companion .intruder:not([hidden]) .v36-shura-cast #intruderRight{animation:v36-side-in-r .8s var(--v36-ease) .35s both}
+  @keyframes v36-side-in{from{transform:translateX(-46%);opacity:0}to{transform:none;opacity:.78}}
+  @keyframes v36-side-in-r{from{transform:translateX(46%);opacity:0}to{transform:none;opacity:.92}}
+}
+body.v23-companion .intruder-card{position:relative;z-index:6;margin:0 15px calc(15px + env(safe-area-inset-bottom));
+  width:auto;max-width:none;align-self:stretch;padding:13px 15px;border-radius:22px;
+  background:rgba(14,9,30,.92);border:1px solid rgba(229,72,77,.4);backdrop-filter:blur(18px);
+  box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.v23-companion .intruder-card strong{font-size:17px;font-weight:800;letter-spacing:.04em;padding-right:86px}
+.v36-live{position:absolute;top:13px;right:44px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;
+  background:#e5484d;padding:5px 10px;border-radius:999px}
+@media(prefers-reduced-motion:no-preference){.v36-live{animation:v36-shura-pulse 1.5s ease-in-out infinite}}
+body.v23-companion .intruder-card p{margin:8px 0 0;min-height:44px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+body.v23-companion .intruder-actions{display:flex;gap:10px;margin-top:11px}
+body.v23-companion .intruder-actions button{flex:1;min-height:54px;border-radius:18px;font-size:15px;font-weight:800;
+  transition:transform .16s var(--v36-spring)}
+body.v23-companion .intruder-actions button:active{transform:scale(.95)}
+body.v23-companion #intruderGo{border:0;color:#fff;background:linear-gradient(135deg,#e5484d,#9d4edd);
+  box-shadow:0 14px 30px rgba(229,72,77,.5)}
+@media(prefers-reduced-motion:no-preference){body.v23-companion #intruderGo{animation:v36-shura-pulse 1.6s ease-in-out infinite}}
+body.v23-companion #intruderStay{border:0;color:#fff;background:linear-gradient(135deg,#7b5cff,#5aa9e6);
+  box-shadow:0 14px 30px rgba(123,92,255,.45)}
+
+/* ---------- 5. 约会单页：选人 who-chip / 地点 chips / 场景卡 / 选项列 / 输入 pill ---------- */
+#screen-date.v36-date{overflow:auto;background:radial-gradient(120% 55% at 85% -5%,color-mix(in srgb,var(--v36-c) 30%,transparent) 0%,transparent 60%),
+  linear-gradient(180deg,#171233 0%,#100d22 48%,#0a0817 100%)}
+body.v23-companion .v36-date #dateGate{padding:16px 16px 24px}
+body.v23-companion .v36-date .date-chars{display:flex;gap:10px}
+body.v23-companion .v36-date .date-char{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:10px 4px;border-radius:18px;background:var(--v36-glass);border:1px solid var(--v36-stroke);
+  color:var(--v36-sub);font-size:13px;backdrop-filter:blur(14px);
+  transition:transform .16s var(--v36-spring),color .2s,border-color .2s,background .2s}
+body.v23-companion .v36-date .date-char:active{transform:scale(.94)}
+body.v23-companion .v36-date .date-char img{width:46px;height:46px;border-radius:50%;
+  object-fit:cover;object-position:center 18%}
+body.v23-companion .v36-date .date-char small{font-size:10.5px;color:var(--v36-faint);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.v23-companion .v36-date .date-char.active{color:#fff;border-color:color-mix(in srgb,var(--v36-c) 65%,transparent);
+  background:color-mix(in srgb,var(--v36-c) 28%,transparent)}
+body.v23-companion .v36-date .section-label{font-size:12px;color:var(--v36-faint);letter-spacing:.14em;margin:18px 4px 10px}
+body.v23-companion .v36-date .date-places{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+body.v23-companion .v36-date .date-place{display:inline-flex;align-items:center;gap:6px;min-height:38px;
+  padding:8px 14px;border-radius:999px;background:var(--v36-glass);border:1px solid var(--v36-stroke);
+  color:var(--v36-sub);font-size:13px;transition:transform .16s var(--v36-spring)}
+body.v23-companion .v36-date .date-place:active{transform:scale(.93)}
+body.v23-companion .v36-date .date-place b{font-weight:600}
+body.v23-companion .v36-date .date-place small{display:none}
+body.v23-companion .v36-date .date-place em{font-style:normal;font-size:10px;font-weight:700;color:#fff;
+  background:color-mix(in srgb,var(--v36-c) 72%,transparent);padding:2px 7px;border-radius:999px}
+/* 场景卡：330 高圆角26、立绘靠右、地点 pill 左上、故事字幕左下（预览 .scene） */
+body.v23-companion .v36-date .date-room{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+body.v23-companion .v36-date .date-stage{position:relative;top:auto;height:330px;min-height:0;margin-top:14px;
+  border-radius:26px;overflow:hidden;border:1px solid var(--v36-stroke2);isolation:isolate;
+  background:radial-gradient(110% 85% at 84% 0%,color-mix(in srgb,var(--v36-c) 44%,transparent) 0%,transparent 58%),
+    radial-gradient(85% 70% at 4% 110%,color-mix(in srgb,var(--v36-c) 24%,transparent) 0%,transparent 60%),
+    linear-gradient(165deg,#221a46,#14102c 55%,#0c091b)}
+body.v23-companion .v36-date #dateSprite{right:6px;bottom:0;height:98%;max-width:72%;z-index:2;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+body.v23-companion .v36-date .date-back{left:14px;top:13px;z-index:3;width:auto;height:auto;
+  font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;color:#fff;
+  background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+body.v23-companion .v36-date .date-caption{left:0;right:37%;bottom:0;z-index:3;padding:15px 16px;
+  display:block;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+body.v23-companion .v36-date .date-caption strong{display:block;font-size:17px;margin-bottom:3px}
+body.v23-companion .v36-date .date-caption span{font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.92)}
+body.v23-companion .v36-date .date-body{padding:0}
+body.v23-companion .v36-date .date-lines{gap:9px;padding:14px 0 0}
+body.v23-companion .v36-date .date-line{max-width:82%;padding:11px 15px;border-radius:20px;
+  border-bottom-left-radius:7px;font-size:14.5px;line-height:1.6;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+body.v23-companion .v36-date .date-line.user{align-self:flex-end;color:#fff;border:0;
+  border-radius:20px;border-bottom-right-radius:7px;
+  background:linear-gradient(135deg,var(--v36-c),color-mix(in srgb,var(--v36-c) 55%,#a04dff));
+  box-shadow:0 10px 24px color-mix(in srgb,var(--v36-c) 40%,transparent)}
+body.v23-companion .v36-date .date-line.narrate,body.v23-companion .v36-date .date-line.action{
+  align-self:center;max-width:92%;font-size:11.5px;text-align:center;color:var(--v36-c2);
+  background:color-mix(in srgb,var(--v36-c) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--v36-c) 35%,transparent);padding:5px 12px;border-radius:999px}
+body.v23-companion .v36-date .date-choices{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+body.v23-companion .v36-date .date-choices button{width:100%;text-align:left;margin:0;min-height:48px;
+  border:1px solid var(--v36-stroke);background:var(--v36-glass);color:var(--v36-ink);font-size:14px;
+  padding:13px 16px;border-radius:17px;backdrop-filter:blur(14px);
+  transition:transform .16s var(--v36-spring),border-color .2s}
+body.v23-companion .v36-date .date-choices button:active{transform:scale(.97);
+  border-color:color-mix(in srgb,var(--v36-c) 70%,transparent);
+  background:color-mix(in srgb,var(--v36-c) 30%,transparent)}
+body.v23-companion .v36-date .date-input{margin-top:14px;padding:8px;border-radius:30px;
+  background:rgba(24,20,44,.78);border:1px solid var(--v36-stroke2);backdrop-filter:blur(24px);
+  box-shadow:0 18px 40px rgba(0,0,0,.45)}
+body.v23-companion .v36-date .date-input input{font-size:15px;padding:8px 10px}
+body.v23-companion .v36-date .date-input button{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--v36-c),color-mix(in srgb,var(--v36-c) 55%,#a04dff));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--v36-c) 50%,transparent)}
+
+/* ---------- 6. 记忆独立页：全屏页（预览 page-memory 的 sub-head + 卡片 + 双键） ---------- */
+body.v23-companion #memoryPanel.v36-memory-page{
+  position:fixed;inset:0;z-index:70;margin:0;width:auto;max-height:none;overflow:auto;scrollbar-width:none;
+  border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 88px) 16px calc(20px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 55% at 85% -5%,color-mix(in srgb,var(--v36-c) 30%,transparent) 0%,transparent 60%),
+    linear-gradient(180deg,#171233 0%,#100d22 48%,#0a0817 100%)}
+body.v23-companion #memoryPanel.v36-memory-page::-webkit-scrollbar{display:none}
+body.v23-companion #memoryPanel.v36-memory-page[hidden]{display:none}
+body.v23-companion .v36-memory-page .look-head{align-items:center;gap:11px;padding:6px 0 12px;
+  border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:14px}
+body.v23-companion .v36-memory-page .look-head strong{font-size:17px;flex:1}
+body.v23-companion .v36-memory-page .look-head .iconbtn{width:38px;height:38px;flex:none}
+body.v23-companion .v36-memory-page .tiny{color:var(--v36-sub);font-size:13px;line-height:1.7}
+body.v23-companion .v36-memory-page .memory-text{min-height:220px;margin-top:12px;padding:14px 15px;
+  border-radius:18px;border:1px solid var(--v36-stroke);background:var(--v36-glass);
+  backdrop-filter:blur(14px);font-size:14px;line-height:1.65;color:var(--v36-ink)}
+body.v23-companion .v36-memory-page .memory-actions{display:flex;gap:10px;margin-top:16px}
+body.v23-companion .v36-memory-page .memory-actions button{flex:1;min-height:50px;border-radius:16px;
+  font-size:14px;font-weight:600;transition:transform .16s var(--v36-spring)}
+body.v23-companion .v36-memory-page .memory-actions button:active{transform:scale(.96)}
+body.v23-companion .v36-memory-page #saveMemory{border:0;color:#fff;
+  background:linear-gradient(135deg,var(--v36-c),color-mix(in srgb,var(--v36-c) 55%,#a04dff));
+  box-shadow:0 12px 28px color-mix(in srgb,var(--v36-c) 45%,transparent)}
+body.v23-companion .v36-memory-page #clearMemory{color:#ff9a9d;border:1px solid rgba(229,72,77,.5);
+  background:rgba(229,72,77,.12)}
+
+/* ---------- 7. 换装：底 sheet 露舞台 + 四档 seg + chips（预览 page-look） ----------
+   四档为纯 CSS 取景（radio+:has），只改立绘在舞台内的构图，不写存档；
+   真·立绘全屏仍走原 spriteMode/art-full。 */
+body.v23-companion #lookPanel.v36-look-sheet{
+  position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;width:auto;margin:0;
+  max-height:64dvh;overflow:auto;scrollbar-width:none;
+  border-radius:30px 30px 0 0;border:1px solid var(--v36-stroke2);border-bottom:0;
+  background:rgba(19,15,38,.94);backdrop-filter:blur(28px);
+  box-shadow:0 -24px 60px rgba(0,0,0,.55);
+  padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+body.v23-companion #lookPanel.v36-look-sheet::-webkit-scrollbar{display:none}
+body.v23-companion #lookPanel.v36-look-sheet[hidden]{display:none}
+body.v23-companion .v36-look-sheet .look-head strong{font-size:17px}
+.v36-seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid var(--v36-stroke);margin-top:12px}
+.v36-seg label{flex:1;position:relative;text-align:center;font-size:12px;color:var(--v36-sub);
+  padding:9px 0;border-radius:999px;cursor:pointer;transition:color .2s,background .25s}
+.v36-seg input{position:absolute;opacity:0;pointer-events:none}
+.v36-seg label:has(input:checked){color:#fff;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--v36-c) 65%,transparent),rgba(229,72,77,.4))}
+.v36-seg label:active{transform:scale(.96)}
+/* 四档取景（非 art-full 时生效；舞台即换装舞台） */
+body.v23-companion:not(.art-full):not(.sprite-full):has(#v36-mode-full:checked) #screen-chat .sprite{
+  height:100%!important;object-position:center bottom;align-self:flex-end}
+body.v23-companion:not(.art-full):not(.sprite-full):has(#v36-mode-topwin:checked) #screen-chat .sprite{
+  height:164%!important;object-position:center top;align-self:flex-start}
+body.v23-companion:not(.art-full):not(.sprite-full):has(#v36-mode-half:checked) #screen-chat .sprite{
+  height:215%!important;object-position:center top;align-self:flex-start}
+body.v23-companion:not(.art-full):not(.sprite-full):has(#v36-mode-face:checked) #screen-chat .sprite{
+  height:320%!important;object-position:center top;align-self:flex-start}
+body.v23-companion #screen-chat .sprite{transition:height .45s var(--v36-spring)}
+body.v23-companion .v36-look-sheet .look-sec{font-size:12px;color:var(--v36-faint);
+  letter-spacing:.14em;margin:18px 4px 10px;text-transform:none}
+body.v23-companion .v36-look-sheet .chips{display:flex;flex-wrap:wrap;gap:8px}
+body.v23-companion .v36-look-sheet .chip{margin:0;padding:8px 14px;border-radius:999px;font-size:13px;
+  background:var(--v36-glass);border:1px solid var(--v36-stroke);color:var(--v36-sub);
+  transition:transform .16s var(--v36-spring)}
+body.v23-companion .v36-look-sheet .chip:active{transform:scale(.93)}
+body.v23-companion .v36-look-sheet .chip.active{color:#fff;
+  border-color:color-mix(in srgb,var(--v36-c) 60%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--v36-c) 50%,transparent),rgba(229,72,77,.3))}
+
+/* ---------- 8. 倾听呼吸圆计时页（结构类，待 JS 接线） ----------
+   真实现状：Companion 内无倾听计时 DOM（工具「倾听」=语音输入、
+   一起听歌=listen.html iframe）。以下类名供接线后直接套用预览结构：
+   .v36-listen-page > .v36-who-row + .v36-breathe-circle>img
+   + .v36-listen-time + .v36-listen-sub + .v36-listen-toggle。
+   现有 listenMini 的呼吸环与录音钮呼吸先行对齐。 */
+.v36-listen-page{background:radial-gradient(120% 55% at 85% -5%,color-mix(in srgb,var(--v36-c,#7b5cff) 30%,transparent) 0%,transparent 60%),
+  linear-gradient(180deg,#171233 0%,#100d22 48%,#0a0817 100%)}
+.v36-breathe-circle{width:190px;height:190px;margin:26px auto 6px;border-radius:50%;display:grid;
+  place-items:center;position:relative;
+  background:radial-gradient(circle,color-mix(in srgb,var(--v36-c,#7b5cff) 50%,transparent),
+    color-mix(in srgb,var(--v36-c,#7b5cff) 8%,transparent) 68%,transparent 72%)}
+.v36-breathe-circle img{width:118px;height:118px;border-radius:50%;object-fit:cover;
+  object-position:center 16%;border:2px solid rgba(255,255,255,.5)}
+.v36-breathe-circle::after{content:"";position:absolute;inset:-14px;border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--v36-c,#7b5cff) 50%,#fff)}
+@media(prefers-reduced-motion:no-preference){
+  .v36-breathe-circle{animation:v36-breathe 4.5s ease-in-out infinite}
+  .v36-breathe-circle::after{animation:v36-halo-ring 3.4s ease-out infinite}
+  @keyframes v36-breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.1);opacity:1}}
+  @keyframes v36-halo-ring{from{transform:scale(.82);opacity:.95}to{transform:scale(1.22);opacity:0}}
+}
+.v36-listen-time{text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:14px}
+.v36-listen-sub{text-align:center;color:var(--v36-sub,rgba(226,218,250,.62));font-size:13.5px;
+  margin-top:5px;line-height:1.7}
+.v36-listen-toggle{display:block;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:16px;
+  color:#fff;font-size:14px;font-weight:600;
+  background:linear-gradient(135deg,var(--v36-c,#7b5cff),color-mix(in srgb,var(--v36-c,#7b5cff) 55%,#a04dff));
+  box-shadow:0 12px 28px color-mix(in srgb,var(--v36-c,#7b5cff) 45%,transparent)}
+body.v23-companion .listen-mini.v36-listen-mini{border-radius:999px}
+body.v23-companion .listen-mini.v36-listen-mini #miniToggle{position:relative}
+@media(prefers-reduced-motion:no-preference){
+  body.v23-companion .listen-mini.v36-listen-mini #miniToggle::after{content:"";position:absolute;inset:0;
+    border-radius:50%;border:1.5px solid color-mix(in srgb,var(--v36-c) 65%,transparent);
+    animation:v36-halo-ring 2.6s ease-out infinite;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body.v23-companion .stage.v36-stage .v23-tools button[data-hot],
+  body.v23-companion #intruderGo,.v36-live{animation:none}
+}
+
+body.v23-companion:has(>#ios-return-daily) #callOverlay.v36-call .call-head{padding-left:112px}
+
+/* build36 keyboard: stage stationary */
+body.v23-companion.companion-keyboard #screen-chat .stage.v36-stage{margin-top:79px}

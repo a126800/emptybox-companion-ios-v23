@@ -1,0 +1,78 @@
+/* build90 体检补全层：触控热区 / 横屏 / 大字号 / 浅色 / 空图占位 / 离线横幅。
+   沿用深色液态玻璃 + 紫灰 + 三人分色，不另起风格。回滚：移除本文件引用即可。 */
+
+/* --- 触控热区 ≥44px（视觉尺寸尽量不变，扩命中区） --- */
+.v23-tools button{min-height:44px}
+.v23-capsules button{min-height:44px}
+.v23-round-btn{position:relative}
+.v23-round-btn::after{content:"";position:absolute;inset:-4px}
+#send,#groupSend,#dateSend{min-width:44px;min-height:44px}
+.composer button,.chat-composer button{position:relative}
+.icon-btn,.iconbtn{position:relative}
+.icon-btn::after,.iconbtn::after{content:"";position:absolute;inset:-5px}
+.track .del{min-width:44px;min-height:44px;padding:10px}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ui-accent,#b9a5ff);outline-offset:2px}
+
+/* --- 大字号跟随 --text-scale（关键阅读面） --- */
+.msg .bubble{font-size:calc(15px * var(--text-scale,1));line-height:1.55}
+.group-msg .bubble{font-size:calc(15px * var(--text-scale,1));line-height:1.55}
+#dateLines .date-line,.date-line{font-size:calc(15px * var(--text-scale,1));line-height:1.6}
+.listen-chat-line{font-size:calc(14px * var(--text-scale,1))}
+.v23-grid button{font-size:calc(13px * var(--text-scale,1))}
+.group label{font-size:calc(14px * var(--text-scale,1))}
+.group .hint{font-size:calc(13px * var(--text-scale,1));line-height:1.6}
+.v23-line,#v23-line{font-size:calc(15px * var(--text-scale,1))}
+
+/* --- 空图不破图，舞台渐变占位 --- */
+img:not([src]),img[src=""]{visibility:hidden}
+.v23-stage{background:radial-gradient(120% 90% at 50% 20%,rgba(150,120,255,.28),rgba(20,14,36,.0) 60%)}
+
+/* --- 失败重试 / 离线横幅 / 脏标记 --- */
+.v90-retry{margin-top:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font-size:14px}
+.v90-retry:disabled{opacity:.5}
+.v90-offline{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 8px);z-index:19000;padding:10px 14px;border-radius:14px;background:rgba(30,24,48,.92);color:#f3eff9;border:1px solid rgba(185,165,255,.55);font-size:14px;line-height:1.5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.v90-dirty-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffb86b;margin-left:8px;vertical-align:middle}
+.v90-ai-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left}
+.v90-ai-card small{display:block;opacity:.75;margin-top:2px}
+.v90-drawer-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:inherit;font-size:20px;line-height:1}
+.v90-busy{opacity:.55}
+
+/* --- 横屏矮屏：私聊舞台收缩，消息区不被挤没 --- */
+@media (orientation:landscape) and (max-height:520px){
+  .v23-stage{height:38dvh!important;min-height:120px!important}
+  #screen-chat .stage,#chatStage,.chat-stage{height:18dvh!important;min-height:84px!important}
+  .v23-tools{max-height:52px;overflow-x:auto;overflow-y:hidden}
+  .v23-home-bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+  .v23-drawer,.v23-bgm-panel{max-height:92dvh;overflow-y:auto}
+}
+
+/* --- 浅色主题补全（主页/设置/抽屉/面板玻璃面；气泡保留三人色） --- */
+:root[data-theme="light"] body.v23-main,
+:root[data-theme="light"] body.v23-companion{background:linear-gradient(180deg,#f4f0fb,#e9e2f6)!important;color:#2a2438}
+:root[data-theme="light"] .group{background:rgba(255,255,255,.86)!important;color:#2a2438;border-color:rgba(90,70,140,.18)!important}
+:root[data-theme="light"] .group h3,:root[data-theme="light"] .group label{color:#2a2438!important}
+:root[data-theme="light"] .group .hint{color:#5c5470!important}
+:root[data-theme="light"] .group input,:root[data-theme="light"] .group select,:root[data-theme="light"] .group textarea{background:rgba(255,255,255,.95)!important;color:#2a2438!important;border-color:rgba(90,70,140,.30)!important}
+:root[data-theme="light"] .settings-head{color:#2a2438!important}
+:root[data-theme="light"] .v23-drawer,:root[data-theme="light"] .v23-bgm-panel{background:rgba(250,247,255,.96)!important;color:#2a2438!important}
+:root[data-theme="light"] .v23-drawer-sub{color:#5c5470!important}
+:root[data-theme="light"] #v23-name,:root[data-theme="light"] #v23-line,:root[data-theme="light"] .v23-brand h1{color:#2a2438!important;text-shadow:none!important}
+:root[data-theme="light"] .v23-meta{color:#5c5470!important}
+:root[data-theme="light"] .v23-dock{background:rgba(255,255,255,.88)!important;color:#2a2438!important}
+:root[data-theme="light"] .v90-offline{background:rgba(255,255,255,.95);color:#2a2438}
+
+/* --- 减少动态效果时停无限动画（定版呼吸灯由 JS 侧已有兜底） --- */
+@media (prefers-reduced-motion:reduce){
+  .v23-glow,.v23-sprite{animation:none!important}
+}
+:root[data-theme="light"] #screen-settings{background:linear-gradient(180deg,#f4f0fb,#e9e2f6)!important}
+:root[data-theme="light"] #screen-settings .v36-set-card{background:rgba(255,255,255,.88)!important;color:#2a2438!important}
+:root[data-theme="light"] #screen-settings .v36-row{color:#2a2438!important}
+:root[data-theme="light"] #screen-settings .v36-row small,:root[data-theme="light"] #screen-settings .v36-glabel{color:#5c5470!important}
+:root[data-theme="light"] .v90-ai-card{color:#2a2438!important;background:transparent!important}
+:root[data-theme="light"] #screen-settings input,:root[data-theme="light"] #screen-settings select,:root[data-theme="light"] #screen-settings textarea{background:rgba(255,255,255,.95)!important;color:#2a2438!important}
+:root[data-theme="light"] .settings-head{background:transparent!important;color:#2a2438!important}
+:root[data-theme="light"] .settings-head h2,:root[data-theme="light"] .settings-head p{color:#2a2438!important}
+:root[data-theme="light"] #screen-settings .v36-row>*{color:#2a2438}
+:root[data-theme="light"] #screen-settings .v36-chev{color:#8a7fa8!important}

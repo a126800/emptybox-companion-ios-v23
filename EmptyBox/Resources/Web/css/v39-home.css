@@ -1,0 +1,58 @@
+/* build39 主页/听歌立绘按预览空间源码原值对齐（ts-spaces kong-he-zi-ban-lu-xin-uiyu-lan） */
+#screen-home.v23-home{background:radial-gradient(120% 62% at 50% -8%,#251c52 0%,#100d20 54%,#0a0817 100%)!important}
+#screen-home .v23-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(88% 52% at 50% 30%,color-mix(in srgb,var(--v23-theme) 46%,transparent) 0%,transparent 68%),radial-gradient(70% 38% at 88% 96%,color-mix(in srgb,var(--v23-theme) 20%,transparent) 0%,transparent 65%)}
+#screen-home .v23-stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:19px 19px;opacity:.32;mask-image:linear-gradient(to bottom,#000 0%,transparent 58%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 58%)}
+#screen-home .v23-glow{top:15%!important;width:252px!important;height:252px!important;filter:blur(12px)!important;background:radial-gradient(circle,color-mix(in srgb,var(--v23-theme) 52%,transparent) 0%,transparent 68%)!important}
+#screen-home .v23-watermark{right:12px!important;top:152px!important;font-size:58px!important;letter-spacing:.34em!important;-webkit-text-stroke:1px rgba(255,255,255,.13)!important}
+#screen-home .v23-sprite{height:min(72dvh,522px)!important;max-width:88%!important;margin-bottom:116px!important;object-position:center bottom!important;transform:none!important;filter:drop-shadow(0 26px 38px rgba(0,0,0,.62))!important}
+#screen-home .v23-home-top{padding:calc(env(safe-area-inset-top) + 8px) 18px 0!important;align-items:flex-start!important;gap:10px}
+#screen-home .v23-brand h1{font-size:14.5px!important;letter-spacing:.12em!important;font-weight:700;white-space:nowrap}
+#screen-home .v23-brand p{margin-top:4px!important;font-size:11.5px!important;letter-spacing:.2em!important;color:rgba(255,255,255,.72)!important}
+#screen-home .v23-top-actions{display:flex;align-items:center;gap:8px;flex:none}
+#screen-home .v23-bgm-quick{height:40px!important;min-height:40px;padding:0 9px!important;gap:4px!important;border-radius:999px;background:rgba(20,16,40,.55)!important;border:1px solid rgba(255,255,255,.22)!important;color:rgba(255,255,255,.82)!important;font-size:12.5px!important;font-weight:700;backdrop-filter:blur(14px)}
+#screen-home .v23-bgm-quick .v23-icon{width:16px;height:16px;color:inherit}
+#screen-home .v23-bgm-quick strong{display:inline!important;font-size:12.5px!important;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screen-home .v23-bgm-quick small{display:inline!important;margin-left:0;padding:2px 6px!important;border-radius:999px;background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.75)!important;font-size:11px!important;font-style:normal;white-space:nowrap}
+#screen-home .v23-bgm-quick.playing{color:#fff!important;border-color:rgba(245,166,35,.75)!important;background:linear-gradient(120deg,rgba(245,166,35,.42),rgba(229,72,77,.34))!important;box-shadow:0 10px 24px rgba(245,140,35,.34)}
+#screen-home .v23-bgm-quick.playing small{background:#f5a623!important;color:#241300!important}
+#screen-home #v23-home-settings{width:40px!important;height:40px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;color:rgba(226,218,250,.62);backdrop-filter:blur(14px)}
+#screen-home #v23-home-settings .v23-icon{width:19px;height:19px}
+#screen-home .v23-home-bottom{padding:0 22px calc(env(safe-area-inset-bottom) + 84px)!important;background:linear-gradient(to top,rgba(6,5,15,.97) 0%,rgba(6,5,15,.9) 27%,rgba(6,5,15,.5) 47%,transparent 65%)!important}
+#screen-home .v23-who-copy{padding:0 5px!important}
+#screen-home .v23-meta{gap:8px!important;font-size:11.5px!important;letter-spacing:.16em!important;color:rgba(255,255,255,.92)!important;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 22px rgba(6,5,15,.8)}
+#screen-home .v39-unread{color:#fff;background:#e5484d;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2.5px 8px;border-radius:999px;box-shadow:0 6px 16px rgba(229,72,77,.5)}
+#screen-home .v23-who h2{font-size:43px!important;margin-top:7px!important;letter-spacing:.07em!important;line-height:1.14!important;text-shadow:0 6px 28px rgba(0,0,0,.75)}
+#screen-home .v23-rule{margin-top:12px!important}
+#screen-home .v23-who p#v23-line{margin-top:11px!important;font-size:14.5px!important;line-height:1.6!important;min-height:23px;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 24px rgba(6,5,15,.85)}
+#screen-home .v23-story-link{display:none!important}
+#screen-home .v23-main-actions{margin-top:17px!important;gap:10px!important;grid-template-columns:1.3fr 1fr 1fr!important}
+#screen-home .v23-main-actions button{height:50px!important;min-height:50px!important;border-radius:999px!important;font-size:14.5px!important;font-weight:600;gap:7px!important}
+#screen-home .v39-ico{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--v23-theme) 22%,transparent);flex:none}
+#screen-home .v23-chat-btn .v39-ico{background:rgba(255,255,255,.24)}
+#screen-home .v39-ico .v23-icon{width:17px;height:17px;color:color-mix(in srgb,var(--v23-theme) 55%,#fff)}
+#screen-home .v23-chat-btn .v39-ico .v23-icon{color:#fff}
+#screen-home .v23-capsules{margin-top:10px!important;gap:8px!important}
+#screen-home .v23-capsules button{height:37px!important;min-height:37px!important;font-size:12.5px!important;font-weight:600;gap:6px!important}
+#screen-home .v23-capsules .v23-icon{width:15px;height:15px}
+#screen-home .v23-capsules [data-v23-route="group"] .v23-icon{color:#b6a6ff}
+#screen-home .v23-capsules [data-v23-route="listen"] .v23-icon{color:#a8d3f0}
+#screen-home #v23-shura .v23-icon{color:#ffb3b5;fill:rgba(255,179,181,.35)}
+#screen-home .v23-avatars{gap:18px!important;margin-top:14px!important;padding:0 2px!important;align-items:flex-end!important}
+#screen-home .v23-avatars::after{content:none!important}
+#screen-home .v23-avatar{position:relative;gap:5px!important;font-size:11px!important}
+#screen-home .v23-avatar img{width:41px!important;height:41px!important;opacity:.55!important;filter:grayscale(.45)!important;transform:scale(.9)!important;object-position:center 18%!important}
+#screen-home .v23-avatar[aria-pressed="true"] img{opacity:1!important;filter:none!important;transform:scale(1)!important;box-shadow:0 0 0 2px #0d0a1c,0 0 0 4px var(--v23-theme),0 10px 22px color-mix(in srgb,var(--v23-theme) 55%,transparent)!important}
+#screen-home .v39-badge{position:absolute;top:-4px;right:2px;width:17px;height:17px;border-radius:50%;background:#e5484d;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 5px 12px rgba(229,72,77,.55);z-index:2}
+#screen-home .v39-swipe-hint{margin-left:auto;align-self:center;display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+#screen-home .v39-swipe-hint .v23-icon{width:14px;height:14px}
+#screen-home .v23-dock{left:18px!important;right:18px!important;bottom:calc(env(safe-area-inset-bottom) + 13px)!important;padding:7px!important;border-radius:28px!important;background:rgba(24,20,44,.66)!important;backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#screen-home .v23-dock button{min-height:48px!important;border-radius:20px!important;font-size:11px!important;gap:3px!important;padding:7px 0 5px!important}
+#screen-home .v23-dock button.active{background:linear-gradient(135deg,rgba(123,92,255,.55),rgba(229,72,77,.35))!important}
+#screen-home .v23-dock .v23-icon{width:22px;height:22px}
+/* 一起听歌：立绘用预览日常/居家套素材，背景不垫第二个人 */
+body.v23-listen .bg{display:none!important}
+body.v23-listen .music-sprite{height:248px!important;max-width:46%!important;right:-4px!important;bottom:-6px!important;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 30px rgba(0,0,0,.65));mask-image:none!important;-webkit-mask-image:none!important}
+#screen-home .v23-bgm-quick::after{content:none!important}
+#screen-home .v23-bgm-quick strong{flex:none}
+#screen-home .v23-bgm-quick small{flex:none}

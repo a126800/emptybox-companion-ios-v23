@@ -1,0 +1,12 @@
+/* build42: 子页退出键常显 + 切人去闪 */
+.v40-back{display:grid!important}
+.v40-subhead{padding-left:20px!important}
+/* 子页自带返回钮时隐藏主页浮钮，避免重叠/被盖 */
+body:has(#memoryPanel:not([hidden])) .ios-return-daily,
+body:has(#lookPanel:not([hidden])) .ios-return-daily,
+body:has(#v40-listen-page:not([hidden])) .ios-return-daily,
+body:has(#screen-date:not([hidden])) .ios-return-daily{display:none!important}
+/* 切人不再整图淡出闪烁 */
+.v23-sprite.v23-swap{animation:none!important}
+#sprite.enter{animation:none!important}
+.v23-avatar img{loading:eager}

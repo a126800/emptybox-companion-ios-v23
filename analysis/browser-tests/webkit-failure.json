@@ -1,0 +1,11 @@
+{
+  "error": "page.waitForSelector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#screen-chat.active') to be visible\n",
+  "errors": [],
+  "state": {
+    "active": [
+      "screen-home"
+    ],
+    "error": "",
+    "toast": ""
+  }
+}

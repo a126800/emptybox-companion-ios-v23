@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0912" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>空盒子.伴侣</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="css/style.css?v=75" />
+<link rel="stylesheet" href="css/ios.css" />
+<link rel="stylesheet" href="css/unified.css">
+<link rel="stylesheet" href="css/home-card-videos.css">
+<link rel="stylesheet" href="css/persona-square.css">
+<link rel="stylesheet" href="css/three-person.css">
+<link rel="stylesheet" href="css/v23.css?v=75"><link rel="stylesheet" href="css/v36-settings.css?v=75"><link rel="stylesheet" href="css/v36-screens.css?v=75"><link rel="stylesheet" href="css/v36-chat.css?v=75"><link rel="stylesheet" href="css/v37-calib.css?v=75">
+<link rel="stylesheet" href="css/v38-calib.css?v=75"><link rel="stylesheet" href="css/v39-home.css?v=75"><link rel="stylesheet" href="css/v40-calib.css?v=75"><link rel="stylesheet" href="css/v41-a.css?v=75"><link rel="stylesheet" href="css/v41-c.css?v=75"><link rel="stylesheet" href="css/v41-b.css?v=75"><link rel="stylesheet" href="css/v46-fix.css?v=75"><link rel="stylesheet" href="css/v47-fix.css?v=75"><link rel="stylesheet" href="css/v49-fix.css?v=75"><link rel="stylesheet" href="css/v50-fix.css?v=75">
+<link rel="stylesheet" href="css/v53-fix.css?v=75"><link rel="stylesheet" href="css/v54-fix.css?v=75"><link rel="stylesheet" href="css/v55-fix.css?v=75"><link rel="stylesheet" href="css/v56-a.css?v=75"><link rel="stylesheet" href="css/v56-b.css?v=75"><link rel="stylesheet" href="css/v56-c.css?v=75"><link rel="stylesheet" href="css/v67-fix.css?v=75"><link rel="stylesheet" href="css/v70-fix.css?v=75"><link rel="stylesheet" href="css/v71-fix.css?v=75"><link rel="stylesheet" href="css/v72-fix.css?v=75"><link rel="stylesheet" href="css/v77-fix.css?v=77"><link rel="stylesheet" href="css/v80-fix.css?v=80"><link rel="stylesheet" href="css/v81-fix.css?v=81"><link rel="stylesheet" href="css/v82-fix.css?v=82"><link rel="stylesheet" href="css/v90-fix.css?v=90"><link rel="stylesheet" href="css/v91-fix.css?v=91">
+</head>
+<body class="v23-main">
+<div id="app">
+
+  <!-- ================= 首页：今天去见谁 ================= -->
+  <section class="screen" id="screen-onboard">
+  <div class="onboard">
+    <div class="ob-step ob-start" id="ob-step1">
+      <div class="ob-progress" aria-hidden="true"><i class="on"></i><i></i><i></i><span>1 / 3</span></div>
+      <div class="ob-start-hero">
+        <figure data-char="load"><img loading="lazy" decoding="async" src="assets/chars/load_home1/neutral.webp" alt="Load 全身立绘"><figcaption>Load</figcaption></figure>
+        <figure data-char="zuo"><img loading="lazy" decoding="async" src="assets/chars/zuo_home/neutral.webp" alt="左见 全身立绘"><figcaption>左见</figcaption></figure>
+        <figure data-char="lin"><img loading="lazy" decoding="async" src="assets/chars/lin_home/neutral.webp" alt="林创 全身立绘"><figcaption>林创</figcaption></figure>
+        <div class="ob-start-brand">
+          <div class="ob-kicker">EMPTY BOX · COMPANION</div>
+          <h1>空盒子.伴侣</h1>
+          <p>欢迎来到他们的世界——三个人，都在等你。</p>
+        </div>
+      </div>
+      <div class="ob-start-card">
+        <h2>先告诉我，他们该怎么叫你</h2>
+        <p class="ob-sub">三个人可以叫得不一样。之后随时能在设置里改。</p>
+        <div class="ob-name-card" data-char="load"><img src="assets/chars/load_home1/neutral.webp" alt="">
+          <div class="ob-field"><label class="ob-label" for="ob-name-load">Load 叫你</label>
+          <input class="ob-input" id="ob-name-load" placeholder="例如：me" /></div></div>
+        <div class="ob-name-card" data-char="zuo"><img src="assets/chars/zuo_home/neutral.webp" alt="">
+          <div class="ob-field"><label class="ob-label" for="ob-name-zuo">左见 叫你</label>
+          <input class="ob-input" id="ob-name-zuo" placeholder="例如：川野" /></div></div>
+        <div class="ob-name-card" data-char="lin"><img src="assets/chars/lin_home/neutral.webp" alt="">
+          <div class="ob-field"><label class="ob-label" for="ob-name-lin">林创 叫你</label>
+          <input class="ob-input" id="ob-name-lin" placeholder="例如：川野" /></div></div>
+        <button class="ob-btn" id="ob-next1">下一步</button>
+      </div>
+    </div>
+    <div class="ob-step" id="ob-step2" hidden>
+      <div class="ob-progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><span>2 / 3</span></div>
+      <div class="ob-hero ob-hero-solo" aria-hidden="true"><figure><img loading="lazy" decoding="async" src="assets/chars/load_home1/neutral.webp" alt=""><figcaption>Load</figcaption></figure></div>
+      <div class="ob-kicker">LOAD · 十个问题</div>
+      <h1>Load 自己的<br />十件事</h1>
+      <p class="ob-sub">这是关于 Load 的十个答案——他最喜欢的书、动物……你记住它们，他会很高兴。可以按游戏原设定，也可以自己改。</p>
+      <div class="ob-grid" id="ob-prefs"></div>
+      <div class="ob-row">
+        <button class="ob-btn ghost" id="ob-back2">上一步</button>
+        <button class="ob-btn" id="ob-next2">下一步</button>
+      </div>
+    </div>
+    <div class="ob-step ob-finish" id="ob-step3" hidden>
+      <div class="ob-progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><span>3 / 3</span></div>
+      <div class="ob-start-hero ob-finish-hero">
+        <figure data-char="load"><img loading="lazy" decoding="async" src="assets/chars/load_home1/neutral.webp" alt="Load 全身立绘"><figcaption>Load</figcaption></figure>
+        <figure data-char="zuo"><img loading="lazy" decoding="async" src="assets/chars/zuo_home/neutral.webp" alt="左见 全身立绘"><figcaption>左见</figcaption></figure>
+        <figure data-char="lin"><img loading="lazy" decoding="async" src="assets/chars/lin_home/neutral.webp" alt="林创 全身立绘"><figcaption>林创</figcaption></figure>
+        <div class="ob-start-brand">
+          <div class="ob-kicker">最后一步</div>
+          <h1>准备好了</h1>
+          <p>Load、左见、林创——都在等你推门进来。</p>
+        </div>
+      </div>
+      <div class="ob-summary" aria-label="开始前小结">
+        <div class="ob-summary-row" data-char="load"><b>Load</b><span>聊天与剧情共用记忆，他会记住你说过的话</span></div>
+        <div class="ob-summary-row" data-char="zuo"><b>左见</b><span>可以先用本地对话，马上开始聊</span></div>
+        <div class="ob-summary-row" data-char="lin"><b>林创</b><span>模型接口与配音，稍后在「设置」中配置</span></div>
+      </div>
+      <p class="ob-sub ob-finish-sub">聊天与剧情共用记忆。你可以先用本地对话，稍后在设置中接入 AI。</p>
+      <div class="ob-toggle" hidden inert>
+        <button class="ob-choice" id="ob-ai-on">接入 AI</button>
+        <button class="ob-choice" id="ob-ai-off">本地模式</button>
+      </div>
+      <div id="ob-key-box" hidden inert aria-hidden="true"><input id="ob-key" type="password"><button id="ob-test">测试连接</button><div id="ob-key-note"></div></div>
+      <p class="ob-note">先开始体验，模型接口与配音都在「设置」中配置。</p>
+      <div class="ob-row">
+        <button class="ob-btn ghost" id="ob-back3">上一步</button>
+        <button class="ob-btn" id="ob-done">开始</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen home v23-home" id="screen-home" data-v23-char="load">
+    <div class="v23-stage" aria-hidden="true"><div class="v23-glow"></div><div class="v23-watermark" id="v23-watermark">LOAD</div><img class="v23-sprite" id="v23-sprite" src="Companion/full/load_normal.webp" alt=""></div>
+    <div class="v23-home-top">
+      <div class="v23-brand"><h1>空盒子.伴侣</h1><p id="v23-greeting">你来了。</p></div>
+      <div class="v23-top-actions">
+        <button type="button" class="v23-bgm-quick v23-press" id="v23-bgm-quick" aria-label="背景音乐选曲">
+          <svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><strong id="v23-bgm-title">背景音乐</strong><small id="v23-bgm-state">未选择</small>
+        </button>
+        <button type="button" class="v23-round-btn v23-press" id="v23-home-settings" aria-label="设置"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
+      </div>
+    </div>
+    <div class="v23-home-bottom">
+      <div class="v23-who">
+        <div class="v23-who-copy"><p class="v23-meta"><span class="v23-online"></span><span id="v23-meta-text">今晚，只等你一个人</span><span class="v23-meta-sep"></span><span>刚刚</span><span class="v39-unread" id="v39-unread" hidden></span></p><h2 id="v23-name">Load</h2><div class="v23-rule"><i></i></div><p id="v23-line">……你终于来了。我一直在这里。</p>
+        </div>
+        <div class="v23-avatars" id="v23-avatars" role="group" aria-label="切换角色"></div>
+      </div>
+      <div class="v23-main-actions">
+        <button type="button" class="v23-chat-btn v23-press" id="v23-chat"><span class="v39-ico"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>聊天</button>
+        <button type="button" class="v23-glass-btn v23-press" id="v23-call"><span class="v39-ico"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>电话</button>
+        <button type="button" class="v23-glass-btn v23-press" id="v23-date"><span class="v39-ico"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>约会</button>
+      </div>
+      <div class="v23-capsules">
+        <button type="button" class="v23-press" data-v23-route="group"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3.5 19c.8-2.6 2.5-4 4.5-4s3.7 1.4 4.5 4M13 15.4c2.4-.9 5.6.5 6.7 3.6"/></svg>三人群聊</button>
+        <button type="button" class="v23-press" data-v23-route="listen"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>一起听歌</button>
+        <button type="button" class="v23-press" id="v23-shura"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>修罗场</button>
+      </div>
+    </div>
+    <nav class="v23-dock" aria-label="主导航">
+      <button type="button" class="active" id="v23-dock-home"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9z"/></svg>首页</button>
+      <button type="button" id="v23-dock-all" aria-haspopup="dialog"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>全部功能</button>
+      <button type="button" id="v23-dock-settings"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>设置</button>
+    </nav>
+
+    <header class="home-head">
+      <div class="brand">
+        <img class="brand-mark" src="icons/icon-192.png" alt="">
+        <div>
+          <h1>空盒子.伴侣</h1>
+          <p id="home-date">—</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-settings" aria-label="设置"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg></button>
+    </header>
+
+    <div class="home-hero">
+      <p class="hero-kicker">EMPTY BOX · COMPANION</p>
+      <h2>今天，想和谁在一起？</h2>
+      <p class="hero-sub" id="home-sub">世界还在原处。他们都在等你。</p>
+    </div>
+
+    <div class="cards" id="cards" aria-label="角色与聊天"></div>
+    <section class="home-activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">一起度过</h2>
+      <div id="activity-grid" class="activity-grid">
+        <button data-route="group"><span class="activity-symbol"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3.5 19c.8-2.6 2.5-4 4.5-4s3.7 1.4 4.5 4M13 15.4c2.4-.9 5.6.5 6.7 3.6"/></svg></span><strong>三人群聊</strong><small>和他们一起聊</small></button>
+        <button data-route="date"><span class="activity-symbol"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9C1.2 7.9 3.2 4.5 6.6 4.5c2 0 3.9 1.1 5.4 3 1.5-1.9 3.4-3 5.4-3 3.4 0 5.4 3.4 3.9 6.5C19 15.4 12 20 12 20z"/></svg></span><strong>约会</strong><small>选择角色与地点</small></button>
+        <button data-route="listen"><span class="activity-symbol"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span><strong>一起听歌</strong><small>音乐与本地歌单</small></button>
+        <button data-route="sleep"><span class="activity-symbol"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span><strong>睡眠陪伴</strong><small>横屏时钟与计时</small></button>
+      </div>
+    </section>
+
+    <button id="persona-square-entry" class="persona-home-entry" type="button"><span>人设广场</span><small>发现与自定义三个人物的性格</small><b aria-hidden="true">›</b></button>
+    <footer class="home-foot">
+      <span id="home-foot-text">四周目 · 囚禁线</span>
+      <span class="dot">·</span>
+      <span>记忆已保留</span>
+    </footer>
+  </section>
+
+  <!-- ================= 聊天 ================= -->
+  <section class="screen chat" id="screen-chat">
+    <div class="stage">
+      <div class="bg" id="chat-bg"></div>
+      <div class="bg-tint"></div>
+      <div class="cg-bg" id="cg-bg"></div>
+      <div class="cg" id="cg"></div>
+      <div class="sprite-wrap">
+        <img id="sprite" class="sprite" alt="" />
+        <img id="sprite2" class="sprite second" alt="" />
+        <span id="earring" aria-hidden="true"></span>
+        <div class="sprite-glow" id="sprite-glow"></div>
+      </div>
+      <div class="stage-top">
+        <button class="icon-btn ghost" id="btn-back" aria-label="返回">‹</button>
+        <div class="who">
+          <span class="who-name" id="chat-name">—</span>
+          <span class="who-status" id="chat-status">在世界里</span>
+        </div>
+        <button class="icon-btn ghost" id="btn-history" aria-label="记录"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button class="icon-btn ghost" id="btn-chat-settings" aria-label="设置"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-grip"></div>
+      <div class="messages" id="messages"></div>
+      <div class="line-view" id="line-view">
+        <div class="who-tag" id="line-who"></div>
+        <div class="text" id="line-text"></div>
+        <div class="line-hint" id="line-hint">▽</div>
+      </div>
+      <div class="typing" id="typing" hidden><span></span><span></span><span></span></div>
+
+      <div class="chips" id="chips"></div>
+
+      <form class="composer" id="composer">
+        <button type="button" class="composer-mode" id="btn-mode" title="切换输入/选项">…</button>
+        <input id="input" type="text" placeholder="说点什么…" autocomplete="off" enterkeyhint="send" maxlength="200" />
+        <button type="submit" class="send" id="btn-send" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 4l-7.5 18-2.2-7.3L3 11.5z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <div class="sheet-note" id="sheet-note"></div>
+    </div>
+  </section>
+
+  <!-- ================= 设置 ================= -->
+  <section class="screen settings" id="screen-settings">
+    <header class="settings-head">
+      <button class="icon-btn ghost" id="btn-settings-back" aria-label="返回">‹</button>
+      <h2>设置</h2>
+      <span></span>
+    </header>
+    <div class="settings-body" id="unified-settings-body">
+      <div class="group">
+        <h3>聊天 AI 模型</h3>
+        <p class="hint">聊天专用：填你的中转站 Base URL 和 API Key，会自动识别可用模型；模型也可手动填写。只存本机。打电话用手机自带语音识别，不用再填识别 Key；发图片也走这个聊天模型（模型要支持看图）。</p>
+        <label>聊天 Base URL <input id="set-base" type="url" placeholder="中转站地址，如 https://example.com/v1" /></label>
+        <label>聊天 API Key <input id="set-key" type="password" autocomplete="off" placeholder="粘贴聊天 API Key" /></label>
+        <label>聊天模型 <input id="set-model" type="text" placeholder="自动识别后选择，或手动填写" /></label>
+        <div class="row">
+          <button class="btn" id="btn-test">测试连接</button>
+          <span class="status" id="test-status"></span>
+        </div>
+      </div>
+      <div class="group" id="voice-settings-group">
+        <h3>日语配音</h3><p class="hint">中文台词使用上方模型翻译成日文，再由 MiniMax 生成语音。模型 Key 和配音 Key 分别填写。</p>
+        <label>MiniMax API Key<input id="set-minimax" type="password" autocomplete="off" placeholder="粘贴 MiniMax 开放平台 API Key"></label>
+        <label class="toggle-row"><span>启用日语配音</span><input id="set-voice" type="checkbox"></label>
+        <label>MiniMax 服务区域<select id="set-voice-region"><option value="cn">中国大陆 · api.minimaxi.com</option><option value="global">国际 · api.minimax.io</option></select></label>
+        <label>试听角色<select id="set-voice-character"><option value="load">Load · Intellectual Senior</option><option value="zj">左见 · Sporty Student</option><option value="lc">林创 · Innocent Boy</option></select></label>
+        <div class="row"><button class="btn" id="btn-test-voice">试听日语配音</button><button class="btn ghost" id="btn-stop-voice">停止</button></div><p class="status" id="voice-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="group">
+        <h3>他的主动消息</h3>
+        <p class="hint">关掉 App 也会在通知栏给你留言，大约每 3 小时一次（9:00–23:00）。点通知就能直接回来回他。</p>
+        <button class="btn small" id="btn-proactive">主动消息：开</button>
+      </div>
+
+      <div class="group">
+        <h3>记忆</h3>
+        <p class="hint">每个角色的对话与「游戏内记忆」都会保存在本机；聊天中会自动提取长期记忆。</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn small" id="btn-mem-toggle">自动记忆：开</button>
+          <button class="btn small" id="btn-loadsees">Load 可见聊天：开</button>
+        </div>
+        <div class="mem-list" id="mem-list"></div>
+      </div>
+
+      <div class="group">
+        <h3>CG 图鉴</h3>
+        <p class="hint">看看 App 里到底打包了哪些 CG。</p>
+        <button class="btn small" id="btn-cg-gallery">打开图鉴</button>
+      </div>
+
+      <div class="group">
+        <h3>自定义 CG</h3>
+        <p class="hint">可以把自己喜欢的图加进来，会混进 CG 轮播。图片只存在本机。</p>
+        <div class="row" style="margin-bottom:10px">
+          <select id="cg-char" class="cg-select">
+            <option value="load">Load</option>
+            <option value="zuo">左见</option>
+            <option value="lin">林创</option>
+          </select>
+          <label class="btn small" for="cg-file" style="display:inline-flex;align-items:center;justify-content:center">选择图片</label>
+          <input id="cg-file" type="file" accept="image/*" multiple style="display:none" />
+        </div>
+        <div class="mem-list" id="cg-list"></div>
+      </div>
+
+      <div class="group" id="bgm-settings-group">
+        <h3>背景音乐</h3>
+        <p class="hint" id="bgm-settings-now">未选择</p>
+        <div class="row"><button class="btn" id="btn-bgm-open" type="button">选曲（30 首原版）</button></div>
+      </div>
+
+      <div class="group" id="permissions-group">
+        <h3>权限</h3>
+        <div class="v23-perm-row"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <div class="v23-perm-copy"><strong>通知</strong><small id="perm-notif-status">主动消息与来电提醒需要通知权限</small></div>
+          <button class="btn small" id="btn-perm-notif" type="button">申请</button></div>
+        <div class="v23-perm-row"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <div class="v23-perm-copy"><strong>麦克风</strong><small id="perm-mic-status">打电话与语音输入需要麦克风权限</small></div>
+          <button class="btn small" id="btn-perm-mic" type="button">检测</button></div>
+        <div class="v23-perm-row"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+          <div class="v23-perm-copy"><strong>照片</strong><small>发图片、换头像与聊天背景时由系统选择器授权，不预先申请</small></div>
+          <button class="btn small" id="btn-perm-photo" type="button">说明</button></div>
+        <div class="v23-perm-row"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div class="v23-perm-copy"><strong>使用时长</strong><small id="perm-usage-status">iOS 暂不支持读取其他 App 使用时长</small></div>
+          <button class="btn small" id="btn-perm-usage" type="button" disabled>iOS 暂不支持</button></div>
+      </div>
+
+      <div class="group">
+        <h3>数据</h3>
+        <div class="row">
+          <button class="btn danger" id="btn-clear">清空全部对话</button>
+          <button class="btn small ghost" id="btn-diag">诊断</button>
+          <button class="btn danger" id="btn-reset-all">重置全部数据</button>
+        </div>
+      </div>
+
+      <div class="group about">
+        <h3>关于</h3>
+        <div class="about-card">
+          <div class="about-title">空盒子.伴侣 <span class="about-badge">v2.3 build91</span></div>
+          <p class="hint" id="about-author">作者：川野  抖音号：83462624018 本软件为同人二创，无偿分享，禁止倒卖！！</p>
+          <p class="hint">同人向日常对话应用。角色、立绘与剧情来自《Empty Box 空盒子》。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 记忆查看弹层 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">记忆</h3>
+        <button class="icon-btn ghost" id="modal-close"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="place-modal" hidden>
+    <div class="modal-card place-card">
+      <div class="modal-head">
+        <h3 id="place-title">去哪里见他？</h3>
+        <button class="icon-btn ghost" id="place-close"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <button class="place-btn main" data-place="home">
+          <span>家里</span><small>默认 · 他可能不在</small>
+        </button>
+        <div class="place-sep">或者，出去找他</div>
+        <div id="place-list"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="v23-drawer-scrim" id="v23-scrim"></div>
+  <section class="v23-drawer" id="v23-drawer" role="dialog" aria-modal="true" aria-labelledby="v23-drawer-title" hidden>
+    <div class="v23-drawer-grip" aria-hidden="true"></div>
+    <h2 id="v23-drawer-title">全部功能</h2><p class="v23-drawer-sub">和 <span id="v23-drawer-who">Load</span> 一起 · 上滑打开，下滑或点空白关闭</p>
+    <div class="v23-grid" id="v23-grid"></div>
+  </section>
+  <section class="v23-bgm-panel" id="v23-bgm-panel" role="dialog" aria-modal="true" aria-labelledby="v23-bgm-heading" hidden>
+    <div class="v23-drawer-grip" aria-hidden="true"></div>
+    <div class="v23-bgm-head"><h2 id="v23-bgm-heading">背景音乐</h2>
+      <button type="button" class="v23-round-btn v23-press" id="v23-bgm-close" aria-label="关闭背景音乐"><svg class="v23-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="v23-bgm-now" id="v23-bgm-now">未选择</p>
+    <div class="v23-bgm-list" id="v23-bgm-list"></div>
+    <div class="v23-bgm-controls">
+      <button type="button" class="v23-round-btn v23-press" id="v23-bgm-toggle" aria-label="播放或暂停背景音乐"></button>
+      <label>音量<input id="v23-bgm-volume" type="range" min="0" max="1" step="0.01" aria-label="背景音乐音量"></label>
+      <button type="button" class="v23-bgm-clear v23-press" id="v23-bgm-clear">清除选择</button>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="data/characters.js?v=75"></script>
+<script src="data/player.js?v=75"></script>
+<!-- APK referenced missing data/legacy.js; no legacy content invented. -->
+<script src="data/assets.js?v=75"></script>
+<script src="data/corpus.js?v=75"></script>
+<script src="js/store.js?v=75"></script>
+<script src="js/model-api.js"></script>
+<script src="js/dialogue-tags.js"></script>
+<script src="js/conversation-clock.js?v=75"></script>
+<script src="data/persona-presets.js"></script>
+<script src="js/persona-library.js"></script>
+<script src="js/ai.js?v=75"></script>
+<script src="js/voice.js?v=75"></script>
+<script src="js/world.js?v=75"></script>
+<script src="js/engine.js?v=75"></script>
+<script src="js/home-card-videos.js"></script>
+<script src="js/app.js?v=75"></script>
+<script src="js/speech-pipeline.js"></script><script src="js/v81-lip.js?v=81"></script>
+<script src="js/unified-ui.js?v=75"></script>
+<script src="js/persona-square.js"></script>
+<script src="js/three-person-content.js"></script>
+<script src="js/three-person-session.js"></script>
+<script src="js/three-person-store.js"></script>
+<script src="js/three-person-services.js"></script>
+<script src="js/three-person-backgrounds.js"></script>
+<script src="js/three-person-actors.js"></script>
+<script src="js/three-person-panels.js"></script>
+<script src="js/three-person-view.js"></script>
+<script src="js/v41-b.js?v=75"></script>
+<script src="js/v41-c.js?v=75"></script><script src="js/v50-fix.js?v=75"></script><script src="js/v56-a.js?v=75"></script><script src="js/v56-b.js?v=75"></script><script src="js/v56-c.js?v=75"></script>
+<script src="js/v90-fix.js?v=90"></script>
+<script src="js/v91-fix.js?v=91"></script>
+</body>
+</html>

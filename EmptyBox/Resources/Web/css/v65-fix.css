@@ -1,0 +1,239 @@
+/* build65: 三人换装真换 + 排版修复
+   根因1: 元旦入口 #lookBody .v56c-entry 同时写了 position:static 与
+          position:absolute;width:100%;left:18px，后者胜出 -> 横幅压在舞台上
+          且右端溢出屏幕被裁。已在 v56-c.css 改回流内全宽，本层再兜底。
+   根因2: 穿着元旦装时点日常服装，v56-c 观察器把立绘立刻盖回元旦装，
+          看起来点了没反应。已在 v56-c.js 改为点日常服装先退出元旦装。
+   排版: 舞台避开状态栏、标题区去掉重复安全区留白、选人卡/模式/服装间距收紧，
+          全部不溢出、不重叠。 */
+
+/* 元旦入口：流内全宽，不压舞台、不溢出 */
+body.v23-companion #lookBody .v56c-entry{
+  position:relative!important;left:auto!important;top:auto!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:16px 0 2px!important;justify-content:flex-start!important;
+}
+body.v23-companion #lookBody .v56c-entry .v56c-entry-copy{flex:1 1 auto;min-width:0}
+body.v23-companion #lookBody .v56c-entry .v56c-entry-dot{margin-left:auto}
+/* 穿元旦装时日常服装的选中态降亮，避免误以为当前穿的是日常装；点任意日常服装即真换 */
+body.v23-companion #lookBody.v56c-ny-on .chip.active{
+  opacity:.55;filter:saturate(.6);
+}
+
+/* 换装舞台：避开状态栏，左右留边与面板对齐 */
+body.v40-look-open #screen-chat .stage.v36-stage{
+  margin:max(calc(env(safe-area-inset-top) + 12px),56px) 16px 0!important;
+  height:min(430px,44dvh)!important;
+  border-radius:26px!important;box-sizing:border-box!important;
+}
+body.v40-look-open .stage-name{
+  top:12px!important;left:12px!important;
+  max-width:calc(100% - 152px)!important;
+}
+body.v40-look-open #artLook{
+  top:12px!important;right:12px!important;left:auto!important;
+  white-space:nowrap!important;
+}
+body.v40-look-open .v36-stage-hint{display:none!important}
+
+/* 换装面板：与舞台同宽对齐，标题不再重复叠加安全区留白 */
+body.v23-companion #lookPanel.v36-look-sheet{
+  padding:0 16px calc(28px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;max-width:100%!important;
+}
+body.v23-companion #lookPanel .v40-subhead{
+  padding:18px 2px 12px!important;gap:12px!important;
+}
+body.v23-companion #lookPanel .v40-who{
+  padding:4px 0 0!important;gap:10px!important;
+}
+body.v23-companion #lookPanel .v40-who button{
+  min-height:104px!important;padding:12px 4px 10px!important;box-sizing:border-box!important;
+}
+body.v23-companion #lookPanel .v36-seg{
+  margin-top:14px!important;padding:5px!important;box-sizing:border-box!important;
+}
+body.v23-companion #lookPanel .v36-seg label{
+  padding:11px 2px!important;font-size:13.5px!important;white-space:nowrap!important;
+}
+body.v23-companion #lookBody .look-sec{margin:18px 2px 10px!important}
+body.v23-companion #lookBody .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+body.v23-companion #lookBody .chip{
+  min-height:44px!important;padding:10px 18px!important;font-size:15px!important;
+  max-width:100%!important;box-sizing:border-box!important;
+}
+@media (max-width:360px){
+  body.v23-companion #lookPanel .v36-seg label{font-size:12.5px!important}
+  body.v23-companion #lookBody .chip{padding:10px 14px!important;font-size:14px!important}
+}
+
+/* ============ build65 来电界面重新设计（三人分色，与电话界面同语言） ============
+   Load 紫 / 左见粉红 / 林创蓝；全身立绘跟随当前服装（含元旦装，
+   由 app.js currentOutfitSprite 决定）；呼吸光圈+立绘光晕；接听钮波纹。 */
+body.v23-companion #incomingCall.v36-incoming{
+  --inc-accent:#8b6cff;--inc-accent2:#6d4dff;
+  position:fixed!important;inset:0!important;z-index:96!important;
+  height:100dvh!important;max-height:100dvh;overflow:hidden;color:#fff;
+  display:flex!important;flex-direction:column;
+  background:radial-gradient(120% 70% at 50% 18%,#3b2a7a 0%,#241a52 42%,#120e2e 78%,#0b0920 100%)!important;
+}
+body.v23-companion[data-char="zj"] #incomingCall.v36-incoming{
+  --inc-accent:#ff7eb6;--inc-accent2:#e14b7a;
+  background:radial-gradient(120% 70% at 50% 18%,#6e2440 0%,#451a34 42%,#24101f 78%,#160a14 100%)!important;
+}
+body.v23-companion[data-char="lc"] #incomingCall.v36-incoming{
+  --inc-accent:#7cc7ff;--inc-accent2:#3d8bff;
+  background:radial-gradient(120% 70% at 50% 18%,#1d3f6e 0%,#162c50 42%,#0d1830 78%,#081020 100%)!important;
+}
+body.v23-companion #incomingCall.v36-incoming[hidden]{display:none!important}
+body.v23-companion #incomingCall .call-bg{display:none!important}
+body.v23-companion #incomingCall .call-scrim{background:none!important;pointer-events:none}
+body.v23-companion #incomingCall .call-scrim::before,
+body.v23-companion #incomingCall .call-scrim::after{
+  content:"";position:absolute;left:50%;top:47%;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  animation:incRing65 2.8s ease-in-out infinite;
+}
+body.v23-companion #incomingCall .call-scrim::before{
+  width:min(68vw,266px);height:min(68vw,266px);
+  border:1.5px solid color-mix(in srgb,var(--inc-accent) 55%,transparent);
+}
+body.v23-companion #incomingCall .call-scrim::after{
+  width:min(48vw,186px);height:min(48vw,186px);
+  border:1.5px solid color-mix(in srgb,var(--inc-accent) 38%,transparent);
+  animation-delay:.45s;
+}
+@keyframes incRing65{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.985)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.015)}}
+body:has(#incomingCall:not([hidden])) #ios-return-daily,
+body:has(#incomingCall:not([hidden])) #backBtn{display:none!important}
+
+/* 顶栏：来电 / 正在呼叫你 */
+body.v23-companion #incomingCall .incoming-head{
+  position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;
+  padding:max(calc(env(safe-area-inset-top) + 14px),56px) 22px 0;box-sizing:border-box;
+}
+body.v23-companion #incomingCall .incoming-kind{
+  font-size:15px;font-weight:600;letter-spacing:.14em;color:#e8e4ff;white-space:nowrap;
+}
+body.v23-companion #incomingCall .incoming-ringing{
+  display:flex;align-items:center;height:28px;padding:0 14px;border-radius:999px;
+  font-size:13.5px;font-weight:600;color:#c9f5dc;white-space:nowrap;
+  background:rgba(20,80,55,.35);border:1.5px solid rgba(61,220,132,.65);
+  animation:incRingPulse65 1.6s ease-in-out infinite;
+}
+@keyframes incRingPulse65{0%,100%{opacity:.75}50%{opacity:1}}
+
+/* 主区：英文眉题 / 大名 / 理由胶囊 / 全身立绘 / 声波 / 提示 */
+body.v23-companion #incomingCall .incoming-main{
+  position:relative!important;z-index:2;top:auto!important;bottom:auto!important;
+  flex:1 1 auto;min-height:0;overflow:hidden;
+  display:flex!important;flex-direction:column;align-items:center;text-align:center;
+  padding:14px 18px 148px!important;box-sizing:border-box;
+  animation:incIn65 .5s cubic-bezier(.2,1.2,.3,1) both;
+}
+@keyframes incIn65{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.v23-companion #incomingCall .incoming-eyebrow{
+  order:1;margin:0;font-size:11px;font-weight:700;letter-spacing:.34em;
+  color:color-mix(in srgb,var(--inc-accent) 65%,#fff);
+}
+body.v23-companion #incomingCall #incomingName{
+  order:2;margin-top:8px;font-size:44px!important;font-weight:800;
+  letter-spacing:.05em;line-height:1.12;color:#fff;
+  text-shadow:0 4px 22px rgba(0,0,0,.55);
+}
+body.v23-companion #incomingCall #incomingReason{
+  order:3;margin-top:10px;max-width:86vw;box-sizing:border-box;
+  padding:8px 18px;border-radius:999px;font-size:14.5px;line-height:1.45;color:#f2efff;
+  background:rgba(10,8,28,.5);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+body.v23-companion #incomingCall #incomingAvatar{
+  order:4;display:block!important;flex:none;
+  height:min(41dvh,352px)!important;width:auto!important;max-width:76vw!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  margin-top:4px;border:0!important;border-radius:0!important;background:none!important;
+  box-shadow:none!important;
+  animation:incBreath65 2.8s ease-in-out infinite;
+}
+@keyframes incBreath65{
+  0%,100%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--inc-accent) 32%,transparent))}
+  50%{filter:drop-shadow(0 0 36px color-mix(in srgb,var(--inc-accent) 72%,transparent))}}
+body.v23-companion #incomingCall .v23-wave{
+  order:5;position:relative!important;left:auto!important;transform:none!important;bottom:auto!important;
+  display:flex;align-items:center;gap:4px;height:30px;margin-top:6px;
+}
+body.v23-companion #incomingCall .v23-wave i{
+  width:4px;border-radius:3px;
+  background:linear-gradient(180deg,var(--inc-accent),var(--inc-accent2));
+}
+body.v23-companion #incomingCall .incoming-main::after{
+  content:"接听后就能和他说话";order:6;margin-top:12px;
+  font-size:14px;color:rgba(232,228,255,.75);
+}
+
+/* 双键：挂断红 / 接听绿大钮+波纹，标签在钮下 */
+body.v23-companion #incomingCall .incoming-controls{
+  position:absolute!important;left:0;right:0;bottom:0;z-index:3;
+  display:flex;justify-content:center;align-items:flex-start;gap:72px;
+  padding:0 19px max(44px,calc(env(safe-area-inset-bottom) + 30px))!important;
+  box-sizing:border-box;background:none!important;
+}
+body.v23-companion #incomingCall .incoming-btn{
+  position:relative;display:grid;place-items:center;cursor:pointer;color:#fff;
+  border:0;border-radius:50%;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease;
+}
+body.v23-companion #incomingCall .incoming-btn:active{transform:scale(.9)}
+body.v23-companion #incomingCall .incoming-btn .v23-icon{
+  fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+body.v23-companion #incomingCall .incoming-btn small{
+  position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);
+  font-size:14px;line-height:1.2;color:#e8e4ff;white-space:nowrap;
+}
+body.v23-companion #incomingCall #incomingDecline{
+  width:72px;height:72px;
+  background:linear-gradient(145deg,#ff5a5a,#e02e3c);
+  box-shadow:0 12px 32px rgba(224,46,60,.55),inset 0 1px 0 rgba(255,255,255,.3);
+}
+body.v23-companion #incomingCall #incomingDecline .v23-icon{width:34px;height:34px}
+body.v23-companion #incomingCall #incomingAccept{
+  width:84px;height:84px;
+  background:linear-gradient(145deg,#2ee6a8,#17b978);
+  box-shadow:0 14px 38px rgba(34,197,94,.55),inset 0 1px 0 rgba(255,255,255,.35);
+}
+body.v23-companion #incomingCall #incomingAccept .v23-icon{
+  width:38px;height:38px;animation:incWiggle65 1.3s ease-in-out infinite;
+}
+@keyframes incWiggle65{0%,100%{transform:rotate(0)}8%{transform:rotate(-9deg)}16%{transform:rotate(9deg)}24%{transform:rotate(-6deg)}32%{transform:rotate(0)}}
+body.v23-companion #incomingCall #incomingAccept::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(80,255,180,.75);pointer-events:none;
+  animation:incRipple65 1.4s ease-out infinite;
+}
+@keyframes incRipple65{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+@media (prefers-reduced-motion:reduce){
+  body.v23-companion #incomingCall .incoming-main,
+  body.v23-companion #incomingCall #incomingAvatar,
+  body.v23-companion #incomingCall .call-scrim::before,
+  body.v23-companion #incomingCall .call-scrim::after,
+  body.v23-companion #incomingCall #incomingAccept .v23-icon,
+  body.v23-companion #incomingCall #incomingAccept::after{animation:none!important}
+}
+
+/* build65 换装打开时隐藏私聊顶栏/消息/输入栏（v63 顶栏 display:flex!important
+   盖过了 v40 的隐藏规则，导致换装页顶部多出一排私聊头、舞台被顶下去） */
+body.v23-companion.v40-look-open .chat-head,
+body.v23-companion:has(#lookPanel:not([hidden])) .chat-head,
+body.v23-companion.v40-look-open .messages,
+body.v23-companion:has(#lookPanel:not([hidden])) .messages,
+body.v23-companion.v40-look-open .composer,
+body.v23-companion:has(#lookPanel:not([hidden])) .composer,
+body.v23-companion.v40-look-open .v23-tools,
+body.v23-companion:has(#lookPanel:not([hidden])) .v23-tools{display:none!important}
+body.v23-companion:has(#lookPanel:not([hidden])) #screen-chat .stage.v36-stage{
+  margin:max(calc(env(safe-area-inset-top) + 12px),56px) 16px 0!important;
+  height:min(430px,44dvh)!important;border-radius:26px!important;box-sizing:border-box!important;
+}
+/* 来电挂断图标：听筒翻转，与电话界面挂断一致 */
+body.v23-companion #incomingCall #incomingDecline .v23-icon{transform:rotate(135deg)}

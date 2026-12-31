@@ -1,0 +1,256 @@
+/* build80: settings redesign.
+   Tri-colour glow backdrop, glass cards with per-group accent, aligned
+   controls (inputs/selects/multi-button rows indented under the copy),
+   duplicate chevrons removed, save becomes a proper bottom bar instead
+   of a floating pill covering content. CSS only; ids/events untouched. */
+
+/* ---------- backdrop ---------- */
+body.v23-main #screen-settings{
+  background:
+    radial-gradient(120% 34% at 8% -4%,rgba(123,92,255,.34),transparent 60%),
+    radial-gradient(90% 28% at 96% 2%,rgba(229,72,77,.20),transparent 62%),
+    radial-gradient(110% 30% at 50% 108%,rgba(47,111,208,.22),transparent 62%),
+    linear-gradient(180deg,#100c22 0%,#0b0916 46%,#0a0d1d 100%)!important;
+}
+body.v23-main #screen-settings::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 34%);
+          mask-image:linear-gradient(to bottom,#000,transparent 34%);
+}
+
+/* ---------- header ---------- */
+body.v23-main #screen-settings .settings-head{
+  position:relative;z-index:30;align-items:center;flex-wrap:wrap;column-gap:14px;
+  padding:calc(env(safe-area-inset-top) + 16px) 18px 14px!important;
+  background:linear-gradient(to bottom,rgba(16,12,34,.92),rgba(16,12,34,.55) 78%,transparent)!important;
+  border-bottom:0!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+body.v23-main #screen-settings .settings-head #btn-settings-back{
+  flex:none;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;
+  color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);
+}
+body.v23-main #screen-settings .settings-head h2{
+  font-size:29px!important;font-weight:800;letter-spacing:.04em;margin:0;
+  background:linear-gradient(92deg,#fff 30%,#c9b8ff 72%,#ffb3ab);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.v23-main #screen-settings .settings-head::after{
+  content:"三个人、聊天与模型，都在这里调"!important;
+  flex:1 1 100%;margin:5px 0 0 58px!important;font-size:12.5px!important;
+  color:rgba(226,218,250,.6)!important;letter-spacing:.06em;
+}
+
+/* ---------- body / groups ---------- */
+body.v23-main #screen-settings .settings-body{
+  position:relative;z-index:1;gap:22px!important;
+  padding:10px 16px calc(env(safe-area-inset-bottom) + 118px)!important;
+  scroll-padding-bottom:118px;
+}
+body.v23-main #screen-settings .v36-set-group{--acc:#7b5cff}
+body.v23-main #screen-settings .v36-set-group:nth-of-type(3n+2){--acc:#e5484d}
+body.v23-main #screen-settings .v36-set-group:nth-of-type(3n){--acc:#3d8bdb}
+body.v23-main #screen-settings .v36-glabel{
+  display:flex;align-items:center;gap:8px;margin:0 4px 9px!important;
+  font-size:12.5px!important;font-weight:700!important;letter-spacing:.14em;
+  color:rgba(240,236,255,.78)!important;
+}
+body.v23-main #screen-settings .v36-glabel::before{
+  content:"";flex:none;width:7px;height:7px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);
+}
+body.v23-main #screen-settings .v36-glabel::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(to right,color-mix(in srgb,var(--acc) 45%,transparent),transparent);
+}
+body.v23-main #screen-settings .settings-body .group.v36-set-card{
+  position:relative;border-radius:24px!important;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 55%,rgba(10,8,24,.25))!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09);
+}
+body.v23-main #screen-settings .settings-body .group.v36-set-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;
+  background:linear-gradient(to right,transparent,var(--acc,#7b5cff),transparent);opacity:.75;
+}
+
+/* ---------- rows ---------- */
+body.v23-main #screen-settings .v36-row{
+  padding:13px 15px!important;min-height:66px;column-gap:12px;row-gap:11px;
+}
+body.v23-main #screen-settings .v36-row+.v36-row,
+body.v23-main #screen-settings .v36-row+.hint,
+body.v23-main #screen-settings .hint+.v36-row{
+  border-top:1px solid rgba(255,255,255,.055)!important;
+}
+body.v23-main #screen-settings .v36-sic{
+  width:42px!important;height:42px!important;border-radius:14px!important;
+  box-shadow:0 9px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+body.v23-main #screen-settings .v36-row .v36-row-avatar{
+  width:44px!important;height:44px!important;
+  border:2px solid color-mix(in srgb,var(--acc,#7b5cff) 65%,#fff)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.42);
+}
+body.v23-main #screen-settings .v36-copy{min-width:0!important;flex:1 1 120px!important}
+body.v23-main #screen-settings .v36-copy b{font-size:15.5px!important;letter-spacing:.01em}
+body.v23-main #screen-settings .v36-copy small{font-size:12px!important;color:rgba(226,218,250,.58)!important}
+body.v23-main #screen-settings .v36-val,body.v23-main #screen-settings .v41c-val{
+  color:#cdbfff!important;font-weight:600;font-size:13.5px;
+}
+
+/* inputs & selects: full control line, indented under the copy */
+body.v23-main #screen-settings .v36-row input:not([type=checkbox]):not([type=file]):not([type=range]),
+body.v23-main #screen-settings .v36-row select{
+  flex:1 1 calc(100% - 54px)!important;min-width:0!important;width:auto;
+  margin-left:54px;min-height:47px!important;border-radius:15px!important;
+  border:1px solid rgba(255,255,255,.13)!important;background:rgba(5,4,16,.55)!important;
+  padding:11px 14px!important;font-size:14.5px!important;text-align:left!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.35);
+}
+body.v23-main #screen-settings .v36-row select{padding-right:34px!important;background-position:right 13px center!important}
+body.v23-main #screen-settings .v36-row input::placeholder{color:rgba(226,218,250,.34)}
+body.v23-main #screen-settings .v36-row input:focus,
+body.v23-main #screen-settings .v36-row select:focus{
+  border-color:color-mix(in srgb,var(--acc,#7b5cff) 75%,#fff)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,#7b5cff) 30%,transparent),inset 0 2px 8px rgba(0,0,0,.35)!important;
+  outline:0;
+}
+/* duplicate chevron outside select / next to buttons */
+body.v23-main #screen-settings .v36-row select+.v36-chev,
+body.v23-main #screen-settings .v36-row:has(>.btn) .v36-chev{display:none!important}
+
+/* buttons */
+body.v23-main #screen-settings .v36-row .btn{
+  min-height:41px;border-radius:999px!important;padding:8px 15px!important;
+  font-size:13px!important;font-weight:700;white-space:nowrap;
+  background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+body.v23-main #screen-settings .v36-row .btn:active{transform:scale(.96)}
+/* 2+ buttons (non-avatar): own line, equal width, indented under copy */
+body.v23-main #screen-settings .v36-row:not(.avatar-editor):has(>.btn~.btn) .v36-copy{flex-basis:calc(100% - 54px)!important}
+body.v23-main #screen-settings .v36-row:not(.avatar-editor):has(>.btn~.btn)>.btn{flex:1 1 0!important;padding:8px 6px!important}
+body.v23-main #screen-settings .v36-row:not(.avatar-editor):has(>.btn~.btn)>.btn:first-of-type{margin-left:54px}
+/* avatar rows: keep both pills on the title line, compact */
+body.v23-main #screen-settings .v36-row.avatar-editor{flex-wrap:nowrap!important}
+body.v23-main #screen-settings .v36-row.avatar-editor .btn{padding:8px 11px!important;font-size:12.5px!important;flex:none}
+body.v23-main #screen-settings .v36-row.avatar-editor .v36-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* volume slider: own line under copy, % stays right */
+body.v23-main #screen-settings .v36-row:has(>input[type=range]) .v36-copy{flex-basis:calc(100% - 54px)!important}
+body.v23-main #screen-settings .v36-row input[type=range]{flex:1 1 auto!important;min-width:0;margin-left:54px;accent-color:#f5a623}
+body.v23-main #screen-settings .v36-bgm-vol-val{flex:none;min-width:42px;text-align:right}
+
+/* switches */
+body.v23-main #screen-settings input[type=checkbox]{
+  width:52px!important;height:31px!important;min-height:31px;flex:none;
+  background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
+}
+body.v23-main #screen-settings input[type=checkbox]:checked{
+  background:linear-gradient(90deg,var(--acc,#7b5cff),color-mix(in srgb,var(--acc,#7b5cff) 55%,#ff7a59))!important;
+  border-color:transparent;box-shadow:0 6px 16px color-mix(in srgb,var(--acc,#7b5cff) 45%,transparent);
+}
+
+/* hints & status as inset notes */
+body.v23-main #screen-settings .group.v36-set-card>.hint{
+  margin:11px 13px!important;padding:10px 13px!important;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+  font-size:12px!important;line-height:1.65!important;color:rgba(226,218,250,.62)!important;
+}
+body.v23-main #screen-settings .group.v36-set-card>.hint:first-child{margin-top:13px!important}
+body.v23-main #screen-settings .v36-row .status,
+body.v23-main #screen-settings .v36-row .hint{flex:1 1 calc(100% - 54px);margin:0 0 0 54px!important;font-size:12px}
+body.v23-main #screen-settings .status:empty{display:none!important}
+body.v23-main #screen-settings #local-save-status{
+  margin:0 13px 11px!important;padding:10px 13px;border-radius:14px;
+  background:color-mix(in srgb,#2fbf71 12%,transparent);
+  border:1px solid color-mix(in srgb,#2fbf71 38%,transparent);
+  color:#b9f2d2;font-size:12.5px;font-weight:600;line-height:1.55;
+}
+body.v23-main #screen-settings #local-save-status:empty{display:none!important}
+
+/* memory / CG lists */
+body.v23-main #screen-settings .mem-list,body.v23-main #screen-settings #cg-list{padding:2px 13px 13px!important}
+body.v23-main #screen-settings #cg-list:not(:has(*)){
+  margin:0 13px 13px;padding:16px 13px!important;text-align:center;
+  color:rgba(226,218,250,.45);font-size:12.5px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;
+}
+body.v23-main #screen-settings .mem-item{
+  border-radius:16px!important;background:rgba(255,255,255,.045)!important;
+  border:1px solid rgba(255,255,255,.09)!important;padding:13px 15px!important;margin-top:9px;
+}
+
+/* about */
+body.v23-main #screen-settings .about-card{
+  padding:20px 18px 16px!important;
+  background:radial-gradient(95% 70% at 10% 0%,rgba(123,92,255,.3),transparent 62%),
+             radial-gradient(80% 60% at 100% 0%,rgba(229,72,77,.18),transparent 60%)!important;
+}
+
+/* ---------- save bottom bar (not a floating pill) ---------- */
+body.v23-main #screen-settings .settings-save.v36-save-bar{
+  position:sticky!important;bottom:0!important;z-index:25;
+  width:auto!important;margin:4px -16px calc(-118px - env(safe-area-inset-bottom))!important;
+  padding:12px 18px calc(14px + env(safe-area-inset-bottom))!important;
+  border-radius:0!important;border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;
+  background:linear-gradient(to top,rgba(12,9,26,.97) 72%,rgba(12,9,26,.82))!important;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 -16px 38px rgba(0,0,0,.5)!important;
+}
+body.v23-main #screen-settings .v36-save-bar>.btn{
+  width:100%;min-height:53px!important;border-radius:17px!important;border:0!important;
+  font-size:16px!important;font-weight:800;letter-spacing:.14em;color:#fff;cursor:pointer;
+  background:linear-gradient(95deg,#7b5cff,#a04dff 55%,#e5484d 130%)!important;
+  box-shadow:0 14px 30px rgba(123,92,255,.45),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+body.v23-main #screen-settings .v36-save-bar>.btn:active{transform:scale(.98)}
+body.v23-main #screen-settings .v36-save-bar #settings-save-status{
+  margin:0 0 9px!important;text-align:center;font-size:12.5px;color:#b9f2d2;
+}
+
+/* build80 fixes over v41/v71/v72 save-pill rules */
+body.v23-main #screen-settings .settings-head{justify-content:flex-start!important}
+body.v23-main #screen-settings .settings-head>span{display:none!important}
+body.v23-main #screen-settings .settings-head::after{text-align:left}
+body.v23-main #screen-settings .settings-save.v36-save-bar{
+  max-width:none!important;left:auto!important;right:auto!important;
+}
+body.v23-main #screen-settings .v36-save-bar #save-unified-settings{
+  width:100%!important;padding:0 18px!important;white-space:nowrap;
+}
+body.v23-main #screen-settings .v36-save-bar #settings-save-status{
+  position:static!important;width:auto!important;max-width:none!important;
+  padding:0!important;background:none!important;border:0!important;text-align:center!important;
+}
+body.v23-main #screen-settings .v36-row label.btn{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:auto!important;margin:0!important;
+}
+body.v23-main #screen-settings .v36-row input:not([type=checkbox]):not([type=file]):not([type=range]),
+body.v23-main #screen-settings .v36-row select{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(5,4,16,.5))!important;
+}
+body.v23-main #screen-settings .settings-head::after{margin-left:0!important}
+body.v23-main #screen-settings .settings-body{
+  padding-bottom:calc(env(safe-area-inset-bottom) + 18px)!important;scroll-padding-bottom:110px;
+}
+body.v23-main #screen-settings .settings-save.v36-save-bar{
+  margin-bottom:calc(-18px - env(safe-area-inset-bottom))!important;
+}
+body.v23-main #screen-settings .v36-row select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23cdbfff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.055),rgba(5,4,16,.5))!important;
+  background-repeat:no-repeat!important;background-position:right 14px center,0 0!important;
+}
+body.v23-main #screen-settings .v36-row input[type=range]{flex:1 1 0!important;width:0!important}
+body.v23-main #screen-settings .v36-copy small{margin-left:0!important}
+body.v23-main #screen-settings .group.v36-set-card>div>.hint{
+  margin:0 13px 13px!important;padding:10px 13px!important;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+  font-size:12px!important;line-height:1.65!important;color:rgba(226,218,250,.62)!important;
+}
+body.v23-main #screen-settings #btn-bgm-open{margin-left:54px}
+body.v23-main #screen-settings .hint:empty{display:none!important}

@@ -1,0 +1,24 @@
+/* build82: call errors show in full (no ellipsis / no clipped pill),
+   long toasts wrap and stay readable. */
+body.v23-companion #callOverlay.v36-call #callTranscript:has(.call-line.error){
+  width:min(92vw,420px)!important;max-width:420px!important;
+  max-height:40vh!important;overflow-y:auto!important;
+  border-radius:22px!important;padding:14px 18px!important;
+  border-color:rgba(255,92,138,.55)!important;
+}
+body.v23-companion #callOverlay.v36-call .call-line.error{
+  display:block!important;white-space:pre-wrap!important;
+  overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+  font-size:13.5px!important;line-height:1.65!important;text-align:left!important;
+  color:#ffd7e2!important;
+}
+body.v23-companion #callOverlay.v36-call .call-line.error::before{
+  content:"● 错误全文："!important;color:#ff5c8a!important;font-size:12.5px!important;
+}
+body.v23-companion .toast{
+  max-width:calc(100vw - 28px)!important;white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+  border-radius:18px!important;line-height:1.6!important;text-align:left!important;
+}
+#zhipu-test-status{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.65;text-align:left}

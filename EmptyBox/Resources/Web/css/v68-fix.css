@@ -1,0 +1,57 @@
+/* build68 一起听歌：唱针靠转盘 + 转盘真转 + 中心图标居中（三人通用）
+   根因：旧唱臂定位在舞台顶部（top:8px），与唱片上沿隔空；
+   转盘动画关键帧带 translateY(-50%) 与 bottom 定位冲突，播放时整盘跳位；
+   封面图残留 translate(-50%,-50%) 被推到标签左上，图标不在中间。 */
+@keyframes v68-vinyl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* 舞台与唱片：固定几何，唱片左下，中心 (106px, 距舞台顶 158px) */
+body.v23-listen .vinyl-stage{position:relative!important;height:270px!important;margin-top:14px!important}
+body.v23-listen .vinyl{position:absolute!important;left:0!important;top:auto!important;bottom:6px!important;
+  width:212px!important;height:212px!important;transform:none;animation:none!important;
+  will-change:transform}
+body.v23-listen .vinyl.playing,
+body.v23-listen .vinyl-stage.playing .vinyl{animation:v68-vinyl-spin 7s linear infinite!important;animation-play-state:running!important}
+/* 减动效设置下唱片仍慢转（播放状态指示，用户明确要求转盘动） */
+@media (prefers-reduced-motion:reduce){
+  body.v23-listen .vinyl.playing,
+  body.v23-listen .vinyl-stage.playing .vinyl{animation:v68-vinyl-spin 14s linear infinite!important}
+  body.v23-listen .tonearm{transition:none!important}
+}
+
+/* 中心标签：严格居中，三人主题色 */
+body.v23-listen .vinyl .v-label{position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:86px!important;height:86px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;color:#fff!important;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--mc,#7b5cff) 68%,#fff),var(--mc,#7b5cff) 66%)!important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)!important;z-index:2}
+/* 音乐图标居中 */
+body.v23-listen .vinyl .v-label svg{position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:34px!important;height:34px!important;margin:0!important}
+/* 封面铺满标签居中，不再被旧 transform 推偏 */
+body.v23-listen .vinyl img#cover{position:absolute!important;inset:0!important;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;transform:none!important;border:0!important;border-radius:50%!important;
+  object-fit:cover!important;object-position:center!important;display:none!important}
+body.v23-listen .vinyl.has-cover img#cover{display:block!important}
+body.v23-listen .vinyl.has-cover .v-label svg{display:none!important}
+/* 中心孔居中 */
+body.v23-listen .vinyl .v-hole{position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:11px!important;height:11px!important;border-radius:50%!important;
+  background:#0c091d!important;border:1.5px solid rgba(255,255,255,.55)!important;z-index:3}
+body.v23-listen .vinyl:after{display:none!important}
+
+/* 唱臂：支点在唱片右上外侧，播放时针尖落在唱片纹路上（距盘心约 53px），暂停时抬起外移 */
+body.v23-listen .tonearm{position:absolute!important;left:138px!important;top:86px!important;
+  width:66px!important;height:11px!important;border-radius:99px!important;z-index:5!important;
+  background:linear-gradient(90deg,#a49ec0,#e6e1f7)!important;
+  transform-origin:54px 50%!important;transform:rotate(-22deg) translateY(-5px)!important;
+  transition:transform .8s cubic-bezier(.34,1.56,.64,1)!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.45)!important}
+body.v23-listen .vinyl-stage.playing .tonearm{transform:rotate(-37deg)!important}
+/* 支点圆钮（右端） */
+body.v23-listen .tonearm::before{content:""!important;position:absolute!important;right:-9px!important;left:auto!important;
+  top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#f4efff,#8f8aa8)!important;box-shadow:0 4px 10px rgba(0,0,0,.5)!important}
+/* 针头（左端，落在盘面上） */
+body.v23-listen .tonearm::after{content:""!important;position:absolute!important;left:-3px!important;right:auto!important;
+  top:50%!important;transform:translateY(-50%) rotate(38deg)!important;width:17px!important;height:8px!important;
+  border-radius:4px!important;background:var(--mc,#e5484d)!important;box-shadow:0 2px 6px rgba(0,0,0,.5)!important}

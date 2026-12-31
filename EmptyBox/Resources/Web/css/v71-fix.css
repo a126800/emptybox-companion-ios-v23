@@ -1,0 +1,205 @@
+/* build71: 开始页沉浸式重设计 + 全面检查视觉修复
+   三人分色 Load 紫 #7b5cff / 左见 粉红 #e5484d / 林创 蓝 #5aa9e6。
+   本文件在根页、Companion 私聊页、听歌页、睡眠页最后加载。 */
+
+/* ============ 开始页（onboard 第一屏） ============ */
+body.v23-main #screen-onboard{padding-top:calc(env(safe-area-inset-top) + 14px)}
+body.v23-main .ob-start,body.v23-main .ob-finish{padding:18px 16px 16px}
+.ob-start-hero{position:relative;display:flex;align-items:flex-end;justify-content:center;
+  height:332px;margin:2px -4px 0;border-radius:24px;overflow:hidden;
+  background:
+    radial-gradient(70% 62% at 18% 8%,rgba(123,92,255,.5),transparent 64%),
+    radial-gradient(70% 62% at 50% 0%,rgba(229,72,77,.42),transparent 64%),
+    radial-gradient(70% 62% at 84% 8%,rgba(90,169,230,.46),transparent 64%),
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(8,6,20,.55) 78%);
+  border:1px solid rgba(255,255,255,.13)}
+.ob-start-hero::after{content:"";position:absolute;inset:auto 0 0;height:38%;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,4,16,.92),rgba(6,4,16,.45) 55%,transparent)}
+.ob-start-hero figure{position:relative;margin:0;height:100%;flex:1 1 0;min-width:0;
+  display:flex;align-items:flex-end;justify-content:center}
+.ob-start-hero figure img{height:100%;width:100%;object-fit:contain;object-position:center bottom;
+  display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
+.ob-start-hero figure[data-char="zuo"]{flex:1.12 1 0;z-index:2}
+.ob-start-hero figure[data-char="load"] img{transform:translateX(9%)}
+.ob-start-hero figure[data-char="lin"] img{transform:translateX(-9%)}
+.ob-start-hero figcaption{position:absolute;z-index:3;bottom:76px;left:50%;transform:translateX(-50%);
+  font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;padding:3px 10px;border-radius:999px;
+  background:rgba(8,6,20,.55);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);white-space:nowrap}
+.ob-start-hero figure[data-char="load"] figcaption{border-color:rgba(150,128,255,.8)}
+.ob-start-hero figure[data-char="zuo"] figcaption{border-color:rgba(255,120,140,.85)}
+.ob-start-hero figure[data-char="lin"] figcaption{border-color:rgba(120,190,245,.85)}
+.ob-start-brand{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px 13px;text-align:center}
+body.v23-main .ob-start-brand .ob-kicker{display:none!important}
+body.v23-main .ob-start-brand h1{font-size:27px;margin:7px 0 3px;letter-spacing:.06em;
+  text-shadow:0 4px 22px rgba(0,0,0,.8)}
+.ob-start-brand p{margin:0;font-size:12.5px;color:rgba(255,255,255,.86);letter-spacing:.04em;
+  text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.ob-start-card{margin-top:12px;padding:14px 14px 12px;border-radius:24px;
+  background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ob-start-card h2{margin:0;font-size:19px;letter-spacing:.02em}
+.ob-start-card .ob-sub{margin-top:5px}
+.ob-start-card .ob-name-card{margin-top:8px;padding:7px 12px;border-radius:18px}
+.ob-start-card .ob-name-card>img{width:32px;height:50px;flex:none;border-radius:10px;object-fit:contain;
+  object-position:center bottom;border:0;background:radial-gradient(90% 90% at 50% 100%,
+  color-mix(in srgb,var(--oc) 42%,transparent),transparent 72%)}
+.ob-start-card .ob-name-card .ob-input{min-height:44px}
+.ob-start-card .ob-btn{margin-top:14px;min-height:56px;font-size:17px}
+/* 第二步：Load 全身小立绘，不再大头圈 */
+.ob-hero-solo figure img{width:auto;height:132px;border-radius:0;border:0;object-fit:contain;
+  object-position:center bottom;background:none;box-shadow:none!important}
+/* 第三步：三人立绘 + 小结卡填满下半屏 */
+.ob-finish-hero{height:318px}
+.ob-summary{margin-top:14px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+.ob-summary-row{display:flex;align-items:center;gap:12px;padding:13px 15px}
+.ob-summary-row+.ob-summary-row{border-top:1px solid rgba(255,255,255,.08)}
+.ob-summary-row b{flex:none;width:46px;font-size:13.5px}
+.ob-summary-row span{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72)}
+.ob-summary-row[data-char="load"] b{color:#b6a6ff}
+.ob-summary-row[data-char="zuo"] b{color:#ff9db0}
+.ob-summary-row[data-char="lin"] b{color:#a8d4f5}
+.ob-finish-sub{margin-top:12px}
+body.v23-main .ob-finish .ob-row .ob-btn{min-height:56px;font-size:16px}
+
+/* ============ Toast 不压 Dock / 输入栏（本地模式、立绘已全屏误读根源） ============ */
+body.v23-main .toast,body.v23-companion .toast{
+  top:calc(env(safe-area-inset-top) + 116px)!important;bottom:auto!important;z-index:120!important;
+  pointer-events:none!important;max-width:calc(100vw - 48px);text-align:center}
+
+/* ============ 主页 meta 行可读 ============ */
+#screen-home .v23-who-copy{position:relative;z-index:3}
+#screen-home .v23-meta{display:inline-flex;align-items:center;width:fit-content;max-width:100%;
+  padding:6px 12px;border-radius:999px;background:rgba(9,7,22,.62);
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#screen-home .v23-meta #v23-meta-text{white-space:nowrap}
+
+/* ============ 设置：保存小胶囊不挡行 + 头像行按钮不换行 ============ */
+body.v23-main #screen-settings .settings-body{padding-bottom:150px!important}
+body.v23-main #screen-settings .settings-save.v36-save-bar{
+  width:auto!important;max-width:154px;margin:10px 2px 0 auto!important;padding:6px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 92px)!important;border-radius:999px!important;
+  background:rgba(16,13,34,.72)!important;border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(18px);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+body.v23-main #screen-settings .v36-save-bar #save-unified-settings{
+  min-height:46px!important;padding:0 18px!important;font-size:14px!important;border-radius:999px!important;
+  width:auto!important;white-space:nowrap}
+body.v23-main #screen-settings .v36-save-bar #settings-save-status{
+  position:absolute;right:8px;bottom:calc(100% + 8px);width:max-content;max-width:78vw;
+  margin:0!important;padding:7px 12px;border-radius:14px;background:rgba(16,13,34,.9);
+  border:1px solid rgba(255,255,255,.14);text-align:left}
+body.v23-main #screen-settings .v36-save-bar #settings-save-status:empty{display:none!important}
+body.v23-main #screen-settings .v36-row.avatar-editor{
+  display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px}
+body.v23-main #screen-settings .v36-row.avatar-editor .v36-copy{flex:1 1 auto;min-width:0}
+body.v23-main #screen-settings .v36-row.avatar-editor .btn,
+body.v23-main #screen-settings .v36-row.avatar-editor label.btn{
+  flex:0 0 auto!important;white-space:nowrap!important;margin:0!important}
+
+/* ============ 人设广场：立绘露脸完整 ============ */
+#persona-square .v36-persona-cover{height:186px!important}
+#persona-square .v36-persona-cover>img.v50-persona-sprite{
+  height:256px!important;top:6px!important;bottom:auto!important;right:2px!important;max-width:48%!important}
+#persona-square .v36-persona-body{padding-right:112px!important;min-height:96px}
+#persona-square .ps-detail-hero .ps-cover.v50-persona-sprite{
+  max-height:340px;object-position:center bottom!important}
+
+/* ============ 修罗场副题不截断 ============ */
+#three-person-scene .tp-top .who{flex:1 1 auto;min-width:0}
+#three-person-scene #tp-title{white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;font-size:11.5px;line-height:1.4;display:block;width:100%;min-width:0;letter-spacing:0}
+#three-person-scene .tp-menu-pill{flex:none;padding:7px 11px!important;font-size:12px!important;white-space:nowrap}
+
+/* ============ 扭蛋出口占位胶囊 ============ */
+.eb56-outlet .eb56-hint{display:inline-flex;flex-direction:column;align-items:center;gap:9px}
+.eb56-hint-caps{display:inline-flex;gap:8px}
+.eb56-hint-caps i{width:26px;height:26px;border-radius:50%;display:block;opacity:.9;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),0 6px 14px rgba(0,0,0,.35)}
+.eb56-hint-caps i:nth-child(1){background:linear-gradient(180deg,#8b7cf6 50%,#f4f1ff 50%)}
+.eb56-hint-caps i:nth-child(2){background:linear-gradient(180deg,#ff5c8a 50%,#fff1f4 50%)}
+.eb56-hint-caps i:nth-child(3){background:linear-gradient(180deg,#2fbfa9 50%,#eafffa 50%)}
+
+/* ============ Companion：双返回键只留一个 ============ */
+body.v23-companion:has(#memoryPanel:not([hidden])) #ios-return-daily,
+body.v23-companion:has(#lookPanel:not([hidden])) #ios-return-daily,
+body.v23-companion:has(#v40-listen-page:not([hidden])) #ios-return-daily,
+body.v23-companion:has(#musicPanel:not([hidden])) #ios-return-daily{display:none!important}
+body.v23-companion:has(#memoryPanel:not([hidden])) #artExit,
+body.v23-companion:has(#lookPanel:not([hidden])) #artExit,
+body.v23-companion:has(#v40-listen-page:not([hidden])) #artExit{display:none!important}
+
+/* ============ Companion：全屏立绘全身沉浸（不裁脸） ============ */
+body.v23-companion.art-full #screen-chat .sprite,
+body.v23-companion.sprite-full #screen-chat .sprite{
+  height:81dvh!important;width:auto!important;max-width:94vw!important;max-height:81dvh!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  margin:calc(env(safe-area-inset-top) + 40px) auto 0!important;transform:none!important}
+
+/* ============ Companion：私聊工具排横滑渐隐 ============ */
+body.v23-companion .stage.v36-stage .v23-tools{
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;
+  padding-right:46px!important;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 58px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 58px),transparent)}
+body.v23-companion .stage.v36-stage .v23-tools::-webkit-scrollbar{display:none}
+body.v23-companion .stage.v36-stage .v23-tools button{flex:none!important;white-space:nowrap}
+
+/* ============ Companion：群聊成员副标 + 对谁说横滑渐隐 ============ */
+body.v23-companion .v36-group .v23-members{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+body.v23-companion .v36-group .v23-member{min-width:0;padding:8px 9px!important}
+body.v23-companion .v36-group .v23-member-copy{min-width:0}
+body.v23-companion .v36-group .v23-member-copy strong,
+body.v23-companion .v36-group .v23-member-copy small{
+  white-space:nowrap;overflow:visible;text-overflow:clip}
+body.v23-companion .v36-group .v23-member-copy small{font-size:11px;letter-spacing:.02em}
+body.v23-companion .v36-group .group-head-copy{min-width:0;flex:1}
+body.v23-companion .v36-group .group-head-copy p{white-space:normal!important;overflow:visible!important}
+body.v23-companion .v36-group .group-targets{
+  overflow-x:auto!important;scrollbar-width:none;padding-right:36px!important;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+body.v23-companion .v36-group .group-targets::-webkit-scrollbar{display:none}
+body.v23-companion .v36-group .group-targets button{flex:none!important;white-space:nowrap}
+
+/* ============ Companion：约会旧页选项首屏可见 ============ */
+body.v23-companion #dateRoom .date-stage{height:31dvh!important;min-height:218px!important;max-height:300px}
+body.v23-companion #dateRoom .date-sprite,body.v23-companion #dateSprite{
+  object-fit:contain!important;object-position:center bottom!important}
+body.v23-companion #dateRoom .date-lines{max-height:17dvh;overflow-y:auto}
+body.v23-companion #dateRoom .date-choices{display:flex;flex-direction:column;gap:8px}
+body.v23-companion #dateGate .date-chars{margin-bottom:10px}
+
+/* ============ 听歌：内容底部留白，歌单标题不被输入栏切 ============ */
+body.v23-listen .music-scroll{padding-bottom:36px!important;scroll-padding-bottom:36px}
+body.v23-listen .playlist-label{scroll-margin-top:14px;margin-top:14px}
+body.v23-listen .gate .tiny{display:none}
+body.v23-listen .choice{min-height:48px}
+body.v23-listen .import-btn{padding:14px 16px!important}
+body.v23-listen .music-source-tabs{margin-top:12px}
+
+/* ============ 睡眠：选人页三人立绘填满 + 竖屏壁纸不裁脸 ============ */
+body.v23-sleep #gate{padding-top:calc(env(safe-area-inset-top) + 96px)!important}
+body.v23-sleep #gate .gate-inner{margin:auto;width:100%}
+body.v23-sleep .sleep-hero{display:flex;align-items:flex-end;justify-content:center;height:216px;
+  margin:14px 0 4px;border-radius:24px;overflow:hidden;position:relative;
+  background:radial-gradient(70% 62% at 18% 6%,rgba(123,92,255,.48),transparent 64%),
+    radial-gradient(70% 62% at 50% 0%,rgba(229,72,77,.4),transparent 64%),
+    radial-gradient(70% 62% at 84% 6%,rgba(90,169,230,.44),transparent 64%),
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(8,6,20,.55) 80%);
+  border:1px solid rgba(255,255,255,.12)}
+body.v23-sleep .sleep-hero figure{margin:0;height:100%;flex:1 1 0;min-width:0;
+  display:flex;align-items:flex-end;justify-content:center}
+body.v23-sleep .sleep-hero figure img{height:100%;width:100%;object-fit:contain;
+  object-position:center bottom;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+body.v23-sleep .sleep-hero figure[data-char="zj"]{flex:1.12 1 0;z-index:2}
+body.v23-sleep #gate .choice img{width:auto;height:74px;border-radius:12px;object-fit:contain;
+  object-position:center bottom}
+@media (orientation:portrait){
+  body.v23-sleep #bg{inset:auto 0 auto!important;top:21%!important;height:52dvh!important;width:100%!important;
+    object-fit:contain!important;object-position:center!important;
+    background:radial-gradient(95% 70% at 50% 0%,rgba(90,70,180,.4),transparent 66%),
+      linear-gradient(180deg,#171233,#070512 78%)}
+}
+@media (prefers-reduced-motion:reduce){.ob-start-hero,.sleep-hero{animation:none}}

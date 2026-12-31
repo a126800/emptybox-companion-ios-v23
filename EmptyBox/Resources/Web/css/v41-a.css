@@ -1,0 +1,104 @@
+/* build41-A 私聊/群聊/电话/修罗场 预览对齐层（最后加载，只改观感不改功能） */
+
+/* ===== 日期 / 系统胶囊（私聊+群聊） ===== */
+.v41-capsule-row{display:flex;justify-content:center;flex:none}
+.v41-capsule{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;
+  background:rgba(24,20,44,.66);border:1px solid rgba(182,166,255,.34);color:rgba(226,218,250,.78);
+  font-size:13px;line-height:1.35;letter-spacing:.02em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 8px 22px rgba(0,0,0,.32);white-space:nowrap}
+.v41-capsule.v41-sys{border-color:rgba(255,255,255,.16);color:rgba(226,218,250,.66)}
+body.v23-companion .messages .v41-capsule-row{margin:2px 0 4px}
+body.v23-companion .v36-group .group-messages .v41-capsule-row{margin:0 0 -6px}
+
+/* ===== 群聊时间戳（消息真实 ts，无 ts 不显示） ===== */
+body.v23-companion .v36-group .group-who .v41-time{margin-left:8px;font-size:12px;font-weight:400;
+  color:rgba(226,218,250,.42);letter-spacing:.03em}
+body.v23-companion .v36-group .group-msg.user .group-who .v41-time{margin-left:0}
+body.v23-companion .v36-group .group-bubble .v41-group-img{display:block;max-width:220px;width:100%;
+  border-radius:16px;margin:2px 0 6px}
+
+/* ===== 输入条：图/麦/表情钮（私聊已有，群聊注入） ===== */
+body.v23-companion .composer .attach{color:#e9e2ff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.09)}
+body.v23-companion .composer .attach .v23-icon{width:22px;height:22px}
+body.v23-companion .composer #callBtn{border:0}
+body.v23-companion .composer textarea{font-size:15.5px}
+body.v23-companion .v36-group .group-input{gap:6px;padding:7px;align-items:center}
+body.v23-companion .v36-group .group-input input{min-width:0;font-size:15.5px;padding:11px 4px}
+body.v23-companion .v36-group .group-input input::placeholder{color:rgba(226,218,250,.42)}
+.v41-group-attach{flex:none;width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;
+  border-radius:50%!important;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.09)!important;color:#e9e2ff}
+.v41-group-attach .v23-icon{width:21px;height:21px}
+.v41-group-attach:active{transform:scale(.93)}
+.v41-group-attach.recording{background:linear-gradient(135deg,#e5484d,#ff7a59)!important;color:#fff}
+body.v23-companion .v36-group #groupSend{flex:none}
+.v41-group-panel{margin:8px 14px 0;padding:12px;border-radius:22px;background:rgba(24,20,44,.88);
+  border:1px solid rgba(182,166,255,.3);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.v41-group-panel[hidden]{display:none!important}
+.v41-group-panel .v41-emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.v41-group-panel .v41-emoji-grid button{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.06);
+  border-radius:14px;padding:9px 2px 7px;font-size:20px;color:#f2eefc;cursor:pointer}
+.v41-group-panel .v41-emoji-grid button small{display:block;font-size:10.5px;margin-top:2px;color:rgba(226,218,250,.55)}
+.v41-group-preview{display:flex;align-items:center;gap:10px}
+.v41-group-preview img{width:54px;height:54px;object-fit:cover;border-radius:14px}
+.v41-group-preview span{flex:1;font-size:13.5px;color:rgba(226,218,250,.72)}
+.v41-group-preview button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07);color:#fff;font-size:16px;cursor:pointer}
+
+/* ===== 电话：已接通胶囊 / 静音扬声器图标 / 字幕 pill ===== */
+body.v23-companion .v36-call-kind{display:inline-flex;align-items:center;gap:8px;letter-spacing:.14em;color:#d9d0ff}
+body.v23-companion .v36-call-kind .v23-icon{width:17px;height:17px}
+body.v23-companion #callOverlay.v36-call #callQuality{color:#b9f4d2;background:rgba(47,191,113,.14);
+  border:1px solid rgba(61,220,132,.5);border-radius:999px;font-weight:700}
+body.v23-companion #callOverlay.v36-call #callQuality:not(.v41-connected){color:rgba(226,218,250,.75);
+  background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+body.v23-companion #callOverlay.v36-call #callQuality:not(.v41-connected)::before{background:rgba(226,218,250,.5);box-shadow:none}
+body.v23-companion #callOverlay.v36-call #callTranscript{max-height:96px}
+body.v23-companion #callOverlay.v36-call .call-line{line-height:1.55;padding-left:20px}
+body.v23-companion #callOverlay.v36-call .call-line::before{content:"● 字幕：";position:static;width:auto;height:auto;
+  background:none;box-shadow:none;transform:none;color:#b6a6ff;font-size:13.5px;margin-right:2px;white-space:nowrap}
+body.v23-companion #callOverlay.v36-call .call-controls button .v23-icon{width:26px;height:26px}
+body.v23-companion #callOverlay.v36-call #callMute.off{background:linear-gradient(135deg,#e5484d,#ff7a59);color:#fff}
+
+/* ===== 修罗场闯入层：头行 / chips / 人物左右服装 ===== */
+.v41-shura-head{position:relative;z-index:7;display:flex;align-items:flex-start;gap:12px;flex:none;
+  padding:calc(env(safe-area-inset-top) + 14px) 18px 6px}
+.v41-shura-back{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:22px}
+.v41-shura-head-copy{flex:1;min-width:0}
+.v41-shura-head-copy h2{margin:2px 0 0;font-size:23px;line-height:1.2;color:#fff;font-weight:800;letter-spacing:.02em}
+.v41-shura-head-copy p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:#ff9a9d}
+.v41-shura-live{flex:none;margin-top:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#e5484d,#ff5c6a);box-shadow:0 10px 26px rgba(229,72,77,.45)}
+body.v23-companion .v36-shura-cast #intruderLeft{left:-9%;height:76%;max-width:54vw;z-index:1;opacity:.6;
+  filter:saturate(.5) brightness(.66) drop-shadow(0 16px 24px rgba(0,0,0,.7))}
+body.v23-companion .v36-shura-cast #intruderSprite.center{left:42%;height:92%;max-width:62vw;z-index:2;opacity:1}
+body.v23-companion .v36-shura-cast #intruderRight{right:-7%;height:102%;max-width:72vw;z-index:3;opacity:1;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.75))}
+.v41-shura-chips{position:relative;z-index:7;display:flex;gap:9px;flex:none;padding:0 16px 12px}
+.v41-shura-chips span{flex:1;text-align:center;padding:9px 6px;border-radius:999px;font-size:13.5px;font-weight:600;
+  color:rgba(242,238,252,.88);background:rgba(14,8,28,.72);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap}
+.v41-shura-chips span.v41-chip-mid{border-color:rgba(182,166,255,.65);color:#fff}
+.v41-shura-chips span.v41-chip-hot{border-color:transparent;color:#fff;
+  background:linear-gradient(135deg,#e5484d,#ff5c6a);box-shadow:0 10px 26px rgba(229,72,77,.45)}
+body.v23-companion .intruder-card .v36-live,body.v23-companion #closeIntruder{display:none!important}
+body.v23-companion .intruder-card strong{display:inline;font-size:16.5px;color:#ff9a9d;padding-right:0;margin-right:8px}
+body.v23-companion .intruder-card p{display:inline}
+
+/* ===== 三人修罗场场景（root）：人物左右与 chips ===== */
+#three-person-scene[data-mode=portrait] .tp-character[data-character=lin][data-stage-position^=back]{
+  transform:translateX(-38%) scale(.64);opacity:.62;filter:saturate(.5) brightness(.68);z-index:1}
+#three-person-scene[data-mode=portrait] .tp-character[data-character=zuo][data-stage-position^=back]{
+  transform:translateX(34%) scale(.82);opacity:.94;z-index:2}
+#three-person-scene[data-mode=portrait] .tp-character[data-character=load][data-stage-position^=back]{
+  transform:translateX(-9%) scale(.84);opacity:.96;z-index:2}
+#three-person-scene[data-mode=portrait] .tp-character[data-character=zuo][data-stage-position=front]{
+  transform:translateX(16%) scale(.98);z-index:3}
+#three-person-scene[data-mode=portrait] .tp-character[data-character=lin][data-stage-position=front]{
+  transform:translateX(-14%) scale(.94);z-index:3}
+#three-person-scene #tp-targets button{border-radius:999px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(14,8,28,.72);color:rgba(242,238,252,.88);padding:9px 14px;font-weight:600}
+#three-person-scene #tp-targets button[aria-pressed=true]{border-color:transparent;color:#fff;
+  background:linear-gradient(135deg,#e5484d,#9d4edd);box-shadow:0 10px 26px rgba(229,72,77,.4)}

@@ -1,0 +1,16 @@
+/* build72: 五处残留修复 */
+body.v23-main .toast,body.v23-companion .toast{top:calc(env(safe-area-inset-top) + 66px)!important;font-size:13px!important;padding:8px 16px!important}
+#screen-home .v23-meta{background:rgba(9,7,22,.82)!important;margin-bottom:8px}
+#persona-square .v36-persona-cover{height:202px!important}
+#persona-square .v36-persona-cover>img.v50-persona-sprite{height:216px!important;top:2px!important;object-position:center top!important}
+body.v23-main #screen-settings .settings-save.v36-save-bar{max-width:132px!important;bottom:calc(env(safe-area-inset-bottom) + 18px)!important;right:14px!important}
+body.v23-main #screen-settings .settings-body{padding-bottom:170px!important}
+body.v23-companion .v36-group .group-targets{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+body.v23-companion .v36-group .group-targets button{padding:8px 2px!important;font-size:12px!important;justify-content:center}
+body.v23-companion .stage.v36-stage .v23-tools button{padding:8px 11px!important;font-size:12.5px!important}
+body.v23-companion .stage.v36-stage .v23-tools{gap:7px!important}
+body.v23-listen .music-scroll{padding-bottom:132px!important;scroll-padding-bottom:132px}
+body.v23-listen .playlist-label{margin-top:20px!important}
+
+#screen-home .v23-story-link{display:inline-flex!important;margin-top:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:700}
+.eb56-overlay{z-index:9000!important}

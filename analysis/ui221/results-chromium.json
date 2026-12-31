@@ -1,0 +1,1004 @@
+{
+  "cases": [
+    {
+      "name": "chromium:old-voice-config-migrates-without-touching-saves",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:immersive-home-replaces-card-videos",
+      "status": "PASS",
+      "detail": "Immersive sprite home; card videos covered"
+    },
+    {
+      "name": "chromium:single-settings-video-toggle-removes-card-buttons-and-persists-off-across-reload",
+      "status": "PASS",
+      "detail": "Persisted switch retained; v2.3 immersive home does not play card videos"
+    },
+    {
+      "name": "chromium:cold-home-immersive-no-card-video",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:one-home-direct-chat-and-four-task-entries",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:story-and-schedule-still-reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:settings-retain-names-avatar-birthday-preferences",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:avatar-is-real-file-upload-and-background-remains-available",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:invalid-date-does-not-overwrite-valid-settings",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:three-japanese-voices-and-real-error-state-fixtures",
+      "status": "PASS",
+      "detail": "Explicit native protocol fixtures, not live provider/audio validation"
+    },
+    {
+      "name": "chromium:layout-dark-light-large-text-across-phone-widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "dark",
+          "font": "18.2px"
+        },
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "light",
+          "font": "18.2px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "dark",
+          "font": "18.2px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "light",
+          "font": "18.2px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "dark",
+          "font": "18.2px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "light",
+          "font": "18.2px"
+        }
+      ]
+    },
+    {
+      "name": "chromium:companion-direct-route-one-home-and-one-settings",
+      "status": "PASS",
+      "detail": "Actual native presentation/return is tested separately in XCTest UI"
+    },
+    {
+      "name": "chromium:companion-keyboard-sprite-stays-put",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reported-222-proactive-switch-and-removed-permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reported-222-three-casts-full-small-keyboard-visible",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "cid": "load",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 155,
+            "y": 515,
+            "w": 72,
+            "h": 44,
+            "bottom": 559
+          },
+          "composer": {
+            "x": 8,
+            "y": 506,
+            "w": 304,
+            "h": 62,
+            "bottom": 568
+          },
+          "stage": {
+            "x": 8,
+            "y": 187,
+            "w": 304,
+            "h": 136,
+            "bottom": 323
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "load",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 153,
+            "y": 249,
+            "w": 72,
+            "h": 44,
+            "bottom": 293
+          },
+          "composer": {
+            "x": 8,
+            "y": 242,
+            "w": 304,
+            "h": 58,
+            "bottom": 300
+          },
+          "stage": {
+            "x": 8,
+            "y": 185,
+            "w": 304,
+            "h": 136,
+            "bottom": 321
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 320,
+          "cid": "load",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 157,
+            "y": 507,
+            "w": 72,
+            "h": 44,
+            "bottom": 551
+          },
+          "composer": {
+            "x": 10,
+            "y": 498,
+            "w": 300,
+            "h": 62,
+            "bottom": 560
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 340.8125,
+            "w": 320,
+            "h": 227.1875,
+            "bottom": 568
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "load",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 155,
+            "y": 241,
+            "w": 72,
+            "h": 44,
+            "bottom": 285
+          },
+          "composer": {
+            "x": 10,
+            "y": 234,
+            "w": 300,
+            "h": 58,
+            "bottom": 292
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 169.40625,
+            "w": 320,
+            "h": 138.59375,
+            "bottom": 308
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 320,
+          "cid": "zj",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 155,
+            "y": 515,
+            "w": 72,
+            "h": 44,
+            "bottom": 559
+          },
+          "composer": {
+            "x": 8,
+            "y": 506,
+            "w": 304,
+            "h": 62,
+            "bottom": 568
+          },
+          "stage": {
+            "x": 8,
+            "y": 187,
+            "w": 304,
+            "h": 136,
+            "bottom": 323
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "zj",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 153,
+            "y": 249,
+            "w": 72,
+            "h": 44,
+            "bottom": 293
+          },
+          "composer": {
+            "x": 8,
+            "y": 242,
+            "w": 304,
+            "h": 58,
+            "bottom": 300
+          },
+          "stage": {
+            "x": 8,
+            "y": 185,
+            "w": 304,
+            "h": 136,
+            "bottom": 321
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 320,
+          "cid": "zj",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 157,
+            "y": 507,
+            "w": 72,
+            "h": 44,
+            "bottom": 551
+          },
+          "composer": {
+            "x": 10,
+            "y": 498,
+            "w": 300,
+            "h": 62,
+            "bottom": 560
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 340.8125,
+            "w": 320,
+            "h": 227.1875,
+            "bottom": 568
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "zj",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 155,
+            "y": 241,
+            "w": 72,
+            "h": 44,
+            "bottom": 285
+          },
+          "composer": {
+            "x": 10,
+            "y": 234,
+            "w": 300,
+            "h": 58,
+            "bottom": 292
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 169.40625,
+            "w": 320,
+            "h": 138.59375,
+            "bottom": 308
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 320,
+          "cid": "lc",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 155,
+            "y": 515,
+            "w": 72,
+            "h": 44,
+            "bottom": 559
+          },
+          "composer": {
+            "x": 8,
+            "y": 506,
+            "w": 304,
+            "h": 62,
+            "bottom": 568
+          },
+          "stage": {
+            "x": 8,
+            "y": 187,
+            "w": 304,
+            "h": 136,
+            "bottom": 323
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "lc",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 153,
+            "y": 249,
+            "w": 72,
+            "h": 44,
+            "bottom": 293
+          },
+          "composer": {
+            "x": 8,
+            "y": 242,
+            "w": 304,
+            "h": 58,
+            "bottom": 300
+          },
+          "stage": {
+            "x": 8,
+            "y": 185,
+            "w": 304,
+            "h": 136,
+            "bottom": 321
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 320,
+          "cid": "lc",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 157,
+            "y": 507,
+            "w": 72,
+            "h": 44,
+            "bottom": 551
+          },
+          "composer": {
+            "x": 10,
+            "y": 498,
+            "w": 300,
+            "h": 62,
+            "bottom": 560
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 340.8125,
+            "w": 320,
+            "h": 227.1875,
+            "bottom": 568
+          },
+          "height": 568,
+          "visible": 568
+        },
+        {
+          "width": 320,
+          "cid": "lc",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 155,
+            "y": 241,
+            "w": 72,
+            "h": 44,
+            "bottom": 285
+          },
+          "composer": {
+            "x": 10,
+            "y": 234,
+            "w": 300,
+            "h": 58,
+            "bottom": 292
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 357.828125,
+            "bottom": 357.828125
+          },
+          "conversation": {
+            "x": 0,
+            "y": 169.40625,
+            "w": 320,
+            "h": 138.59375,
+            "bottom": 308
+          },
+          "height": 568,
+          "visible": 308
+        },
+        {
+          "width": 414,
+          "cid": "load",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 167,
+            "y": 843,
+            "w": 130,
+            "h": 44,
+            "bottom": 887
+          },
+          "composer": {
+            "x": 8,
+            "y": 834,
+            "w": 398,
+            "h": 62,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 8,
+            "y": 186,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 472.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "load",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 165,
+            "y": 577,
+            "w": 134,
+            "h": 44,
+            "bottom": 621
+          },
+          "composer": {
+            "x": 8,
+            "y": 570,
+            "w": 398,
+            "h": 58,
+            "bottom": 628
+          },
+          "stage": {
+            "x": 8,
+            "y": 137,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 423.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 636
+        },
+        {
+          "width": 414,
+          "cid": "load",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 169,
+            "y": 835,
+            "w": 126,
+            "h": 44,
+            "bottom": 879
+          },
+          "composer": {
+            "x": 10,
+            "y": 826,
+            "w": 394,
+            "h": 62,
+            "bottom": 888
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 537.609375,
+            "w": 414,
+            "h": 358.390625,
+            "bottom": 896
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "load",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 167,
+            "y": 569,
+            "w": 130,
+            "h": 44,
+            "bottom": 613
+          },
+          "composer": {
+            "x": 10,
+            "y": 562,
+            "w": 394,
+            "h": 58,
+            "bottom": 620
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 349.8125,
+            "w": 414,
+            "h": 286.1875,
+            "bottom": 636
+          },
+          "height": 896,
+          "visible": 636
+        },
+        {
+          "width": 414,
+          "cid": "zj",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 167,
+            "y": 843,
+            "w": 130,
+            "h": 44,
+            "bottom": 887
+          },
+          "composer": {
+            "x": 8,
+            "y": 834,
+            "w": 398,
+            "h": 62,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 8,
+            "y": 186,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 472.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "zj",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 165,
+            "y": 577,
+            "w": 134,
+            "h": 44,
+            "bottom": 621
+          },
+          "composer": {
+            "x": 8,
+            "y": 570,
+            "w": 398,
+            "h": 58,
+            "bottom": 628
+          },
+          "stage": {
+            "x": 8,
+            "y": 137,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 423.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 636
+        },
+        {
+          "width": 414,
+          "cid": "zj",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 169,
+            "y": 835,
+            "w": 126,
+            "h": 44,
+            "bottom": 879
+          },
+          "composer": {
+            "x": 10,
+            "y": 826,
+            "w": 394,
+            "h": 62,
+            "bottom": 888
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 537.609375,
+            "w": 414,
+            "h": 358.390625,
+            "bottom": 896
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "zj",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 167,
+            "y": 569,
+            "w": 130,
+            "h": 44,
+            "bottom": 613
+          },
+          "composer": {
+            "x": 10,
+            "y": 562,
+            "w": 394,
+            "h": 58,
+            "bottom": 620
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 349.8125,
+            "w": 414,
+            "h": 286.1875,
+            "bottom": 636
+          },
+          "height": 896,
+          "visible": 636
+        },
+        {
+          "width": 414,
+          "cid": "lc",
+          "full": false,
+          "keyboard": 0,
+          "input": {
+            "x": 167,
+            "y": 843,
+            "w": 130,
+            "h": 44,
+            "bottom": 887
+          },
+          "composer": {
+            "x": 8,
+            "y": 834,
+            "w": 398,
+            "h": 62,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 8,
+            "y": 186,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 472.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "lc",
+          "full": false,
+          "keyboard": 260,
+          "input": {
+            "x": 165,
+            "y": 577,
+            "w": 134,
+            "h": 44,
+            "bottom": 621
+          },
+          "composer": {
+            "x": 8,
+            "y": 570,
+            "w": 398,
+            "h": 58,
+            "bottom": 628
+          },
+          "stage": {
+            "x": 8,
+            "y": 137,
+            "w": 398,
+            "h": 286.71875,
+            "bottom": 423.71875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "bottom": 0
+          },
+          "height": 896,
+          "visible": 636
+        },
+        {
+          "width": 414,
+          "cid": "lc",
+          "full": true,
+          "keyboard": 0,
+          "input": {
+            "x": 169,
+            "y": 835,
+            "w": 126,
+            "h": 44,
+            "bottom": 879
+          },
+          "composer": {
+            "x": 10,
+            "y": 826,
+            "w": 394,
+            "h": 62,
+            "bottom": 888
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 537.609375,
+            "w": 414,
+            "h": 358.390625,
+            "bottom": 896
+          },
+          "height": 896,
+          "visible": 896
+        },
+        {
+          "width": 414,
+          "cid": "lc",
+          "full": true,
+          "keyboard": 260,
+          "input": {
+            "x": 167,
+            "y": 569,
+            "w": 130,
+            "h": 44,
+            "bottom": 613
+          },
+          "composer": {
+            "x": 10,
+            "y": 562,
+            "w": 394,
+            "h": 58,
+            "bottom": 620
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 564.46875,
+            "bottom": 564.46875
+          },
+          "conversation": {
+            "x": 0,
+            "y": 349.8125,
+            "w": 414,
+            "h": 286.1875,
+            "bottom": 636
+          },
+          "height": 896,
+          "visible": 636
+        }
+      ]
+    },
+    {
+      "name": "chromium:story-japanese-completed-lines-three-speakers-and-off",
+      "status": "PASS",
+      "detail": "Real story UI -> completed-line trigger -> translation/TTS/playback protocol fixtures. Provider credentials not used."
+    },
+    {
+      "name": "chromium:story-speech-prepares-before-typewriter-completion-and-reuses-prepared-audio",
+      "status": "PASS",
+      "detail": {
+        "tts": 1,
+        "playing": 0,
+        "hint": true
+      }
+    },
+    {
+      "name": "chromium:model-relay-path-discovery-select-and-error",
+      "status": "PASS",
+      "detail": "Explicit response fixtures; no real user key or billable generation used"
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "executedAt": "2026-12-29T13:54:37.628Z",
+  "nativeAndProviderResponses": "EXPLICIT FIXTURES",
+  "physicalDevice": "NOT EXECUTED"
+}

@@ -1,0 +1,35 @@
+/* build59 call screen: measured against space preview-call.png (390x844) */
+body.v23-companion #callOverlay.v36-call{position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh;overflow:hidden}
+body.v23-companion #callOverlay.v36-call .call-head{padding:calc(env(safe-area-inset-top) + 16px) 22px 0!important}
+body.v23-companion #callOverlay.v36-call .v36-call-kind{font-size:14.5px!important}
+body.v23-companion #callOverlay.v36-call #callQuality{font-size:13.5px!important;padding:6px 15px!important;min-width:86px;justify-content:center}
+body.v23-companion #callOverlay.v36-call .call-main{flex:1 1 auto!important;padding:0 18px!important}
+body.v23-companion #callOverlay.v36-call #callName{font-size:40px!important;margin-top:20px!important;line-height:1.1}
+body.v23-companion #callOverlay.v36-call .call-status-row{flex-wrap:nowrap!important;margin-top:10px!important;gap:12px!important}
+body.v23-companion #callOverlay.v36-call #callStatus{font-size:15.5px!important;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+body.v23-companion #callOverlay.v36-call #callTimer{font-size:15px!important;padding:4px 15px!important;flex:none}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(43dvh,372px)!important;max-width:72vw!important;margin-top:4px!important}
+body.v23-companion #callOverlay.v36-call .call-scrim::before{width:min(70vw,276px)!important;height:min(70vw,276px)!important;top:47%!important}
+body.v23-companion #callOverlay.v36-call .call-scrim::after{width:min(54vw,214px)!important;height:min(54vw,214px)!important;top:47%!important}
+body.v23-companion #callOverlay.v36-call .v23-wave{height:26px!important;gap:3.5px!important;margin-top:8px!important}
+body.v23-companion #callOverlay.v36-call .v23-wave i{width:3.5px!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{width:min(81vw,344px)!important;max-height:74px!important;margin-top:14px!important;padding:13px 20px!important;border-radius:26px!important;font-size:15.5px!important;line-height:1.45}
+body.v23-companion #callOverlay.v36-call .call-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+body.v23-companion #callOverlay.v36-call .call-main::after{margin-top:15px!important;font-size:14px!important}
+body.v23-companion #callOverlay.v36-call .call-controls{margin-top:auto!important;gap:12px!important;padding:16px 10px calc(env(safe-area-inset-bottom) + 30px)!important;align-items:flex-start!important}
+body.v23-companion #callOverlay.v36-call #callHangup .v23-icon{transform:none!important;padding:21px 18px!important}
+body.v23-companion #callOverlay.v36-call .call-controls button{gap:10px!important}
+body.v23-companion #callOverlay.v36-call .call-head{padding-left:22px!important;padding-right:22px!important}
+body.v23-companion #callOverlay.v36-call #callName{margin-top:14px!important}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(39dvh,340px)!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{width:min(87vw,356px)!important;padding:12px 18px!important;font-size:14.5px!important}
+body.v23-companion #callOverlay.v36-call .call-line{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.v23-companion #callOverlay.v36-call .call-main{min-height:0!important;overflow:hidden}
+body.v23-companion #callOverlay.v36-call .call-controls{flex:none!important}
+body.v23-companion:has(#ios-return-daily) #callOverlay.v36-call .call-head,body.v23-companion:has(>#ios-return-daily) #callOverlay.v36-call .call-head{padding-left:22px!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{max-width:none!important;width:min(87vw,356px)!important}
+body.v23-companion #callOverlay.v36-call .call-controls{position:absolute!important;left:0;right:0;bottom:0;margin-top:0!important}
+body.v23-companion #callOverlay.v36-call .call-main{padding-bottom:150px!important}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(41.5dvh,352px)!important;margin-top:6px!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{margin-top:16px!important}
+body.v23-companion #callOverlay.v36-call .call-main::after{margin-top:16px!important}

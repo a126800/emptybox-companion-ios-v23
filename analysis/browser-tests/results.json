@@ -1,0 +1,49 @@
+{
+  "executed_at": "2026-12-31T05:03:07.016Z",
+  "cases": [
+    {
+      "name": "webkit:first-launch",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:onboarding-home",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:three-local-characters",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "load",
+          "result": {
+            "text": "嗯。你先告诉我，你怎么想。",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "zuo",
+          "result": {
+            "text": "……你猜。",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "lin",
+          "result": {
+            "text": "……让我想想。",
+            "emotion": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit:chat-navigation",
+      "status": "FAIL",
+      "error": "page.waitForSelector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#screen-chat.active') to be visible\n\n    at /home/hatch/workspace/emptybox-companion-ios/tools/web-tests.cjs:21:158\n    at async test (/home/hatch/workspace/emptybox-companion-ios/tools/web-tests.cjs:10:47)\n    at async run (/home/hatch/workspace/emptybox-companion-ios/tools/web-tests.cjs:21:2)\n    at async /home/hatch/workspace/emptybox-companion-ios/tools/web-tests.cjs:39:166"
+    }
+  ],
+  "screenshotWarnings": [],
+  "native_responses": "FIXTURES ONLY",
+  "physical_iphone11_ios16_6": "NOT TESTED",
+  "live_ai_with_user_key": "NOT TESTED"
+}

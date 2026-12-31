@@ -1,0 +1,13 @@
+/* build43: 私聊顶栏安全区/返回圆钮/用户气泡/日期胶囊 */
+body.v23-companion .chat-head{padding-top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;align-items:center!important}
+body.v23-companion .group-head{padding-top:max(calc(env(safe-area-inset-top) + 10px),54px)!important}
+body.v23-companion #backBtn{top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;width:44px!important;height:44px!important;min-width:44px;min-height:44px;aspect-ratio:1;padding:0!important;display:grid;place-items:center;line-height:1}
+body.v23-companion #backBtn[hidden]{display:none!important}
+body.v23-companion #chatCallBtn{width:48px!important;height:48px!important;min-width:48px;min-height:48px;flex:0 0 48px;aspect-ratio:1;border-radius:50%!important;padding:0!important;display:grid;place-items:center;margin-left:auto}
+body.v23-companion #chatCallBtn svg{width:22px;height:22px}
+body.v23-companion .v23-chat-who{min-width:0;flex:1}
+body.v23-companion #chatSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v23-companion .msg.player{width:fit-content;max-width:88%;align-self:flex-end}
+body.v23-companion .msg.player .bubble{max-width:min(76vw,520px)!important;width:fit-content;min-width:0;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+body.v23-companion .messages{padding-top:14px!important}
+body.v23-companion .messages .v41-capsule-row{margin:4px 0 10px!important;position:relative;z-index:1;flex:none}

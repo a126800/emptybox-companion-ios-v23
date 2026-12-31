@@ -1,0 +1,180 @@
+/* v56-a: home bond bar (相识条) + date three-act story overlay (约会三幕)
+   Companion JS: js/v56-a.js. Insert after v55-fix.css in index.html. */
+
+/* ---------- 相识条 (inserted after #v23-line) ---------- */
+#v56-bond{
+  margin-top:10px;max-width:100%;min-width:0;box-sizing:border-box;
+  display:flex;flex-direction:column;gap:6px;
+  font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.92);
+  text-shadow:0 2px 10px rgba(0,0,0,.75);
+}
+#v56-bond .v56-bond-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  max-width:100%;min-width:0;
+}
+#v56-bond .v56-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  max-width:100%;min-width:0;box-sizing:border-box;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(20,12,38,.42);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#v56-bond .v56-chip b{font-weight:800;color:#ffb9d2}
+#v56-bond .v56-chip .v56-ellipsis{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#v56-bond .v56-heart{color:#ff7eb0;font-size:13px;line-height:1}
+#v56-bond.v56-pulse .v56-chip-fav{animation:v56Pulse .7s ease}
+@keyframes v56Pulse{0%{transform:scale(1)}35%{transform:scale(1.09)}100%{transform:scale(1)}}
+
+/* ---------- 约会三幕 overlay ---------- */
+#v56-date{
+  position:fixed;inset:0;z-index:9990;box-sizing:border-box;
+  display:flex;flex-direction:column;color:#fff;
+  background:#170614;font-family:inherit;
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+#v56-date.open{opacity:1;pointer-events:auto}
+#v56-date[hidden]{display:none!important}
+#v56-date .v56-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:opacity .5s ease;
+}
+#v56-date .v56-shade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 55% at 50% -8%,rgba(255,126,182,.28),transparent 60%),
+    linear-gradient(180deg,rgba(23,6,20,.55) 0%,rgba(23,6,20,.08) 34%,rgba(23,6,20,.55) 68%,rgba(15,4,14,.94) 100%);
+}
+#v56-date .v56-top{
+  position:relative;z-index:3;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 4px;
+}
+#v56-date .v56-title{min-width:0;flex:1}
+#v56-date .v56-title h3{
+  margin:0;font-size:21px;font-weight:800;letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 3px 16px rgba(0,0,0,.7);
+}
+#v56-date .v56-title p{margin:2px 0 0;font-size:12.5px;color:#f5c6da}
+#v56-date .v56-close{
+  flex:0 0 44px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);
+  color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;
+}
+#v56-date .v56-dots{display:flex;gap:6px;align-items:center;padding:8px 16px 0;position:relative;z-index:3}
+#v56-date .v56-dots i{
+  height:4px;flex:1;border-radius:999px;background:rgba(255,255,255,.22);
+  transition:background .3s ease;
+}
+#v56-date .v56-dots i.on{background:linear-gradient(90deg,#ff7eb0,#ffd9a8)}
+#v56-date .v56-stage{
+  position:relative;z-index:2;flex:1;min-height:0;
+  display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+}
+#v56-date .v56-sprite{
+  height:min(58dvh,560px);max-width:92vw;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));
+  transition:opacity .35s ease,transform .45s ease;
+}
+#v56-date .v56-sprite.v56-swap{opacity:0;transform:translateY(10px) scale(.985)}
+#v56-date .v56-delta{
+  position:absolute;z-index:4;left:50%;top:16%;transform:translateX(-50%);
+  padding:7px 16px;border-radius:999px;font-size:16px;font-weight:800;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.35);background:rgba(30,10,34,.66);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;
+}
+#v56-date .v56-delta.show{animation:v56Float 1.6s ease forwards}
+#v56-date .v56-delta.up{color:#ffb9d2}
+#v56-date .v56-delta.down{color:#b9c6ff}
+@keyframes v56Float{
+  0%{opacity:0;transform:translate(-50%,14px) scale(.92)}
+  18%{opacity:1;transform:translate(-50%,0) scale(1.04)}
+  30%{transform:translate(-50%,-4px) scale(1)}
+  75%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(1)}
+}
+#v56-date .v56-card{
+  position:relative;z-index:3;box-sizing:border-box;
+  margin:0 14px calc(env(safe-area-inset-bottom) + 14px);
+  padding:16px 16px 14px;border-radius:22px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(24,10,32,.72);
+  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);
+  max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+#v56-date .v56-place{
+  margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#f5a9c0;
+}
+#v56-date .v56-scene{margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.92)}
+#v56-date .v56-line{
+  margin:10px 0 0;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  font-size:15px;line-height:1.6;
+}
+#v56-date .v56-line b{color:#ffb9d2;margin-right:6px}
+#v56-date .v56-choices{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+#v56-date .v56-choice{
+  display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;
+  min-height:52px;padding:11px 14px;border-radius:16px;text-align:left;cursor:pointer;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);
+  color:#fff;font-size:15px;line-height:1.45;font-family:inherit;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+#v56-date .v56-choice:active{transform:scale(.98);background:rgba(255,126,182,.22)}
+#v56-date .v56-choice .v56-tag{
+  flex:0 0 auto;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(255,126,182,.24);color:#ffd3e4;white-space:nowrap;
+}
+#v56-date .v56-choice[data-kind=soft] .v56-tag{background:rgba(255,217,168,.22);color:#ffe3ba}
+#v56-date .v56-choice[data-kind=away] .v56-tag{background:rgba(150,170,255,.2);color:#c9d4ff}
+#v56-date .v56-choice.v56-hidden{
+  border:1px dashed rgba(255,217,168,.85);
+  background:linear-gradient(135deg,rgba(255,217,168,.16),rgba(255,126,182,.16));
+}
+#v56-date .v56-choice.v56-hidden .v56-tag{background:rgba(255,217,168,.3);color:#ffe9c4}
+#v56-date .v56-hint{margin:10px 2px 0;font-size:12px;color:rgba(255,255,255,.55)}
+#v56-date .v56-react{margin:0;font-size:15px;line-height:1.7;color:rgba(255,255,255,.95)}
+#v56-date .v56-next{
+  width:100%;min-height:52px;margin-top:14px;border:0;border-radius:16px;cursor:pointer;
+  font-size:16px;font-weight:800;color:#fff;font-family:inherit;
+  background:linear-gradient(135deg,#e54878,#8a5cff);
+  box-shadow:0 10px 26px rgba(229,72,120,.4);
+}
+#v56-date .v56-next:active{transform:scale(.985)}
+#v56-date .v56-end{text-align:center;padding:4px 2px 2px}
+#v56-date .v56-end .v56-end-ico{font-size:38px;line-height:1.2;color:#ff7eb0}
+#v56-date .v56-end h4{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:.06em}
+#v56-date .v56-end .v56-end-sub{margin:4px 0 0;font-size:12.5px;color:#f5c6da;letter-spacing:.12em}
+#v56-date .v56-end p.v56-end-text{
+  margin:12px 0 0;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.92);text-align:left;
+}
+#v56-date .v56-end-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px;
+}
+#v56-date .v56-end-stats span{
+  padding:5px 12px;border-radius:999px;font-size:13px;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);
+}
+#v56-date .v56-end-stats b{color:#ffb9d2}
+#v56-date .v56-end-btns{display:flex;gap:10px;margin-top:16px}
+#v56-date .v56-end-btns .v56-next{margin-top:0;flex:1.25}
+#v56-date .v56-ghost{
+  flex:1;min-height:52px;border-radius:16px;cursor:pointer;font-family:inherit;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);
+  color:#fff;font-size:15px;font-weight:700;
+}
+#v56-date .v56-ghost:active{transform:scale(.985)}
+
+@media (max-height:700px){
+  #v56-date .v56-sprite{height:min(44dvh,420px)}
+  #v56-date .v56-card{max-height:58dvh}
+}
+@media (prefers-reduced-motion:reduce){
+  #v56-date,#v56-date .v56-sprite,  #v56-date .v56-delta.show{animation-duration:.01s}
+  #v56-bond.v56-pulse .v56-chip-fav{animation:none}
+}

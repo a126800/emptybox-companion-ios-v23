@@ -1,0 +1,230 @@
+{
+  "original_web_files": 337,
+  "byte_identical": 328,
+  "changed": [
+    {
+      "path": "EmptyBox/Resources/Web/data/characters.js",
+      "original_sha256": "cd595d3aac4587dc0185a5a7b01124fbae933152a321a981b1e7ed6c4aab4253",
+      "ios_sha256": "06959f2f1c635bafe36181fe6264cd6f5fd52a257dc9a0b1f24509e50e2fa780"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/icons/icon-192.png",
+      "original_sha256": "553af674e77b492e5160d3be27945cd03ac1ddc1c8b7f2639a09ea62559c66fa",
+      "ios_sha256": "d156aac145eae51e596729f010c421b0835dab7bbb1dc55dc5a2833021aa3a76"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/icons/icon-512.png",
+      "original_sha256": "1cfb53e242e125a4e25e8ccc56aa237f9bc3d7331e564592e5f51733511ebaa1",
+      "ios_sha256": "309761743371b5190abe6496b7b4c4019ae911c4f87fa7b686701508159fe998"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/index.html",
+      "original_sha256": "d2e8bd9353e0d7302236b1e7aa4498e332df717f6436eaa335bb140e2d2aea7b",
+      "ios_sha256": "fa80366fc3e48a2e8d12fc62acb3f13ff949503f63fa68296268bd8eb02dce89"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/ai.js",
+      "original_sha256": "98a22c2e45b43b900c7a9f2b1f82f1c98c592032f2417cecdf2ba90157b0a761",
+      "ios_sha256": "3557ce57eb64d3296605c56967d42ad3d7e0cd78600031204e4372cc7f51b5fe"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/app.js",
+      "original_sha256": "c80716873054741ab66392f328a9b824d95f8d8651d547fbaeddcce70c317dd4",
+      "ios_sha256": "7d36a717d0e6bf99de4ca496d4b1dcd3d6bfc141884fdd7887295e8fbb8dd0bc"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/engine.js",
+      "original_sha256": "ebea962727854feac936421c95b6b86b56ab3640e627dbcdbe7b03757bd516a2",
+      "ios_sha256": "04308e69a64cd51c4dbeb825f5b430807dd4bf67529a9989534d266c6ff4ba96"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/store.js",
+      "original_sha256": "063daffa651b6ba24a69219cef430555a6836442ef24a4165683aee25571f73d",
+      "ios_sha256": "e651a48240619bef174c20ee58cc8336d97db6a012699eeb2ed2c51c8b1bfa4e"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/sw.js",
+      "original_sha256": "1ff972f379a8a09e7515f4954025b109ad47adce0062c202f1ef130819311a84",
+      "ios_sha256": "d8412e03ae618f83f17bec2debefe03cb6bbdad97f2ad82df50ef0b94e3bf0cf"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/index.html",
+      "ios_sha256": "14487dac52b392116641bc5203cb81e2dc665b6ef4dbe011fe334d9aaaf321ac"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/listen.html",
+      "ios_sha256": "f3b0088fc108d2b9a660d63633a444004499e4572825f7f949376f64e49c695b"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/sleep.html",
+      "ios_sha256": "6f776f4ae4ca1613f758d353905a15efed114125b1f8161375736242d649399f"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/sleep-lite.html",
+      "ios_sha256": "afa00f49f7d6d0cb82413305b916b3921e6b0065257859d0b3b788da3331ae9e"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/css/v37-calib.css",
+      "ios_sha256": "a74282024b791d67dcb835484b30138f38fb6d83d7fea91113f3fb6cd8b69865"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/app.js",
+      "ios_sha256": "c3499ae938e97a065a95b28be1124541eccba1614ef24fa16330594aee169c12"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/sw.js",
+      "ios_sha256": "e411ac190159030f4e7604a355dae5f6ae90a7a943c9923da5fc5af87d999fae"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/v56-c.js",
+      "ios_sha256": "be6bd7164000573ba06596abf2a4f8e595cb49a9ce66e8bbe6bea3c9d42b1610"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/css/v56-c.css",
+      "ios_sha256": "34d7303d674272b5663e67a2001ab424e31ae75cd89d13e201dfd548650f4518"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/css/v65-fix.css",
+      "ios_sha256": "1b359a35505047550c107bc3669a9ff452dcceb241dbd3d496178ff469b65f1c"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/unified-ui.js",
+      "ios_sha256": "e48961768365555bff649bf439c720e54d65a26071a893f065cf6b73016ef9f2"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/sleep-lite-standalone.html",
+      "ios_sha256": "fd513ad519565d9b6a8c69ed8157554b8776500a7532d163a53fd90be6ae20de"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/v56-a.js",
+      "ios_sha256": "c7e0c040df7daecb5cbce7b487f114b70f3ee7056a3709e12e37b74768ac0cb1"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin/normal.webp",
+      "original_sha256": "21453ad4e0c43fd6035bb152d8023ec42432ed5573e332b17f934c3cccaf5bc9",
+      "ios_sha256": "ce9b785e6c24e93f4899159b2cfbaf9bd099b076ee04b48dabbb75351c8d1fb5"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin/normal_say.webp",
+      "original_sha256": "3dd4f20ab1a2dfe464c7c715971fd8f90e58a01196307217510b813998323939",
+      "ios_sha256": "6410f5211ede46ddffa72b99979a8a5fc8761c7e8a8063df09980faca8bb08d5"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin_home/neutral.webp",
+      "original_sha256": "3039d380336082bd5e77ea08d1ae70f9c01781768b5509c4d7f801e0587c14ff",
+      "ios_sha256": "7cfdc76d437459ed7e69ee1ab4443e96679739efa6e94ba4b85d6cea85fb3bb3"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin_home/neutral_say.webp",
+      "original_sha256": "d85a6cbb63b010f95b31d6900c18ced6b83c5d1d91bf25e2396a0d6c3ec89cba",
+      "ios_sha256": "eb2862ff1baa13cd687ba37c73fe4e58ff6894e599c1bf4dd01960c77397b8a0"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin_side2/neutral.webp",
+      "original_sha256": "43d887e1cc8df4943717a3f43471508ffa639c3dea6946f760f0a5615c1f396f",
+      "ios_sha256": "c0b70513d324bd485f85d21d6f2fc4ba7db9f2cc41d7f6ca6442e1be4935e0f1"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/lin_side2/neutral_say.webp",
+      "original_sha256": "f309a1041d740c3f7bbf40d23948cfe014f0e352f57f7a2281eedf860f77ef5c",
+      "ios_sha256": "2da3b08153f54731ed0811d2778c2211f0e7e1605258130bb20a090852404c2a"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load/normal.webp",
+      "original_sha256": "e53e8c9b28c94194c61134e9f7d8c4f627debb3e016c28fabca4e69cb387af1e",
+      "ios_sha256": "91de875050cb72190541a2ce350e73e81aecf16e0132ccadef7f0577af8014dd"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load/normal_say.webp",
+      "original_sha256": "a9af855e6dd496947cf32f478dbcfa44da76e4c1c46547b0b28ff2a4bbb94fd9",
+      "ios_sha256": "3008a9da65081be4e705647e1397f8766c05c42bc998e22f1d98b4961cc237af"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load_home1/neutral.webp",
+      "original_sha256": "212c503ac2b0950301ca652a00a37841b756705e213ffbea0d4645d6c7334596",
+      "ios_sha256": "ed4684d6a916e1e522825767f91b3fc39f9fd622798d828173306eb3f45d0c2c"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load_home1/neutral_say.webp",
+      "original_sha256": "a613b5293bc3e4f385784e9db35b220e094237a2b7aafbcba1e8ad2731f7662a",
+      "ios_sha256": "a35e4a0f1288d5c1d34d7c315d02dbb889ca395544dfb58ae64db9f0fd653278"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load_home2/neutral.webp",
+      "original_sha256": "05bc5d185a0f65b1a6f8bf824a46a8d7921db9c3659d5b1ebcaeb08e18d101e0",
+      "ios_sha256": "ecff119e2b84f29193fc84ae25d8d2d921c26ffab5cc220e08c3fb9eca4355aa"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/load_home2/neutral_say.webp",
+      "original_sha256": "8da858a642884037e284c5444c5690b685d229285f6ef7017094bf1214c7c62f",
+      "ios_sha256": "19e765ac6c79880129c866bf8f4926faadb38f519e333148a43678edb254aa90"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo/xf_normal.webp",
+      "original_sha256": "d7c661790d61cfa3ae793d37ada41f795746d0130f5b0c12412c472322275319",
+      "ios_sha256": "7fb3e15e63c02cc9bbef6b44c4d5bce08e6e02cb5788314202124d33b8ae29cb"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo/xf_normal_say.webp",
+      "original_sha256": "89350fb50ff352deff78363fb0b9b8f1f1ece34b6ff4540970e1915be9323ae9",
+      "ios_sha256": "dc6417dd35c420b09eb984bc704aff2ef23c056e0a283d7f9611441ce337611b"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo_home/neutral.webp",
+      "original_sha256": "764b2a66bec8f356b93ab1de32418411b335c097c8619fee37ee65e842ef71f4",
+      "ios_sha256": "0e5ac33dae85eaaa69a3f04836114e2688439c2b1f06fb090589c7f71ca191e0"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo_home/neutral_say.webp",
+      "original_sha256": "805a655509c28615ba83b47210d6669631bdbd98912d7107bdf22366933aa09d",
+      "ios_sha256": "2e9f1d4b3f8e201c803e14fa33ecf9311cde0e13df5b8511fa49b7f9f8558a2d"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo_side/neutral.webp",
+      "original_sha256": "6e11cf587651b3348a658026a5f38c5095e6521cbe1e9a840b87ffa1550929c9",
+      "ios_sha256": "4e8aa1e66e4aa2cb552ee83d2ca40382fac75fe4e10b44e14fa4efffb0e2bc50"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/assets/chars/zuo_side/neutral_say.webp",
+      "original_sha256": "965ff814070e036209fb3bfc5395ba5d872ab6fd85c0869af5dcf754e2a21526",
+      "ios_sha256": "d9e9a09ebff2a0b570a27c8d28cd83f278d3babd2cbb0fe0c1380de16bd64878"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/css/v85-fix.css",
+      "ios_sha256": "3de198377b70d372b07a2c641a808efea1e558a7cc5972c9ad5242aca0917189"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/v81-lip.js",
+      "ios_sha256": "51c61fb30a375aa5fc1117381d8ba9d933d210b52d7a3f0bc2787f590a1c68a6"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/css/v86-fix.css",
+      "ios_sha256": "0eb3d41fc6ee02a32f3ff95f00759131cd86251a3e7bd827ad024a22e836b069"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/three-person-actors.js",
+      "ios_sha256": "c23cfad808c22f0984da3709fdf80a541527d9f0a595fcaec706f529a1c32cf7"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/three-person-panels.js",
+      "ios_sha256": "629949262510ffc3f66f378e0e7563b2b01ad1250ea04512118c54998a646bd7"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/three-person-view.js",
+      "ios_sha256": "caf23f25503175fa6ca5d8b2ff137c3de580a248bfe131ae18ba229f4741162c"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/Companion/v41-a.js",
+      "ios_sha256": "a2a160cd920a67a1c4396991dfcfc97a19aac7cacac7b26524ef5f527d2d0f58"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/v41-b.js",
+      "ios_sha256": "245673e14783528319ddf0b32b991b066d7c0e183cc6ba6573a69b8d1dd83bc4"
+    }
+  ],
+  "added": [
+    "EmptyBox/Resources/ios-bridge.js",
+    "EmptyBox/Resources/Web/css/ios.css"
+  ],
+  "missing_original_reference": "data/legacy.js"
+}

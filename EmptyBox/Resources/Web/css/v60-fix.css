@@ -1,0 +1,35 @@
+/* build60 call screen: measured pixel-by-pixel against space preview-call.png
+   (inner screen 680x1444 -> 390x844). Targets: head row y62, name y~102,
+   status y~150, sprite y182 h368, wave y556, subtitle y598 w310,
+   hint y662, buttons bottom-aligned y790, labels y800-819.
+   Breathing light: rings + sprite glow pulse in character colour
+   (Load purple / Zuo pink / Lin blue), faster while speaking. */
+body.v23-companion #callOverlay.v36-call{position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh;overflow:hidden}
+body.v23-companion #callOverlay.v36-call .call-head{padding:calc(var(--call-safe-top,env(safe-area-inset-top)) - 4px) 22px 0!important;width:100%!important;box-sizing:border-box!important;margin:0!important;height:auto!important;min-height:0!important;align-items:center!important}
+body.v23-companion #callOverlay.v36-call .v36-call-kind{font-size:15px!important;letter-spacing:.12em!important;margin:0!important;transform:translateX(-18px);padding:0!important;line-height:1.2}
+body.v23-companion #callOverlay.v36-call #callQuality{margin:0!important;transform:translateX(18px);height:28px!important;min-height:28px!important;padding:0 14px!important;font-size:13.5px!important;line-height:1;box-sizing:border-box}
+body.v23-companion #callOverlay.v36-call .call-main{flex:1 1 auto!important;min-height:0!important;overflow:hidden;padding:20px 18px 150px!important}
+body.v23-companion #callOverlay.v36-call #callName{font-size:44px!important;margin-top:-5px!important;line-height:1.12!important}
+body.v23-companion #callOverlay.v36-call .call-status-row{margin-top:2px!important;gap:12px!important;flex-wrap:nowrap!important}
+body.v23-companion #callOverlay.v36-call #callStatus{font-size:15.5px!important;white-space:nowrap}
+body.v23-companion #callOverlay.v36-call #callTimer{font-size:15px!important;padding:3px 14px!important;line-height:1.35}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(43.6dvh,368px)!important;max-width:76vw!important;margin-top:2px!important;animation:callBreath60 2.8s ease-in-out infinite!important}
+@keyframes callBreath60{0%,100%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--call-accent) 32%,transparent))}50%{filter:drop-shadow(0 0 36px color-mix(in srgb,var(--call-accent) 72%,transparent))}}
+body.v23-companion #callOverlay.v36-call .call-scrim::before{width:min(68vw,266px)!important;height:min(68vw,266px)!important;top:43%!important;animation:callRing60 2.8s ease-in-out infinite}
+body.v23-companion #callOverlay.v36-call .call-scrim::after{width:min(48vw,186px)!important;height:min(48vw,186px)!important;top:43%!important;animation:callRing60 2.8s ease-in-out infinite;animation-delay:.45s}
+@keyframes callRing60{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.985)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.015)}}
+body.v23-companion.v23-speaking #callOverlay.v36-call .call-scrim::before,
+body.v23-companion.v23-speaking #callOverlay.v36-call .call-scrim::after{animation-duration:1.15s}
+body.v23-companion.v23-speaking #callOverlay.v36-call #callAvatar{animation-duration:1.15s!important}
+body.v23-companion #callOverlay.v36-call .v23-wave{height:30px!important;gap:4px!important;margin-top:3px!important}
+body.v23-companion #callOverlay.v36-call .v23-wave i{width:4px!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{width:min(82vw,310px)!important;max-width:310px!important;margin-top:9px!important;padding:12px 16px!important;border-radius:26px!important;font-size:14px!important;letter-spacing:-.02em;line-height:1.45}
+body.v23-companion #callOverlay.v36-call .call-main::after{margin-top:13px!important;font-size:14px!important}
+body.v23-companion #callOverlay.v36-call .call-controls{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;gap:23px!important;padding:0 19px max(18px,calc(env(safe-area-inset-bottom) - 9px))!important;align-items:flex-end!important}
+body.v23-companion #callOverlay.v36-call .call-controls button{height:auto!important;width:auto!important;gap:9px!important;padding:0!important;background:none!important;border:none!important}
+body.v23-companion #callOverlay.v36-call .call-controls button small{position:static!important;transform:none!important;font-size:14px!important;line-height:1.2}
+body.v23-companion #callOverlay.v36-call #callMute .v23-icon,body.v23-companion #callOverlay.v36-call #callSpeaker .v23-icon{width:64px!important;height:64px!important;padding:18px!important}
+body.v23-companion #callOverlay.v36-call #callTalk .v23-icon{width:88px!important;height:88px!important;padding:27px!important}
+body.v23-companion #callOverlay.v36-call #callHangup .v23-icon{width:66px!important;height:66px!important;padding:16px 13px!important;transform:none!important}
+body.v23-companion #callOverlay.v36-call #callTranscript{font-size:13px!important;padding:12px 14px!important}
+body.v23-companion #callOverlay.v36-call .call-line::before{font-size:11px!important;margin-right:4px!important}

@@ -1,0 +1,32 @@
+PASS webkit:entry native orientation and all transparent cast
+PASS webkit:all actors stay present and bottom-anchored across landscape sizes
+PASS webkit:single selected character responds, actual callback starts glow
+PASS webkit:all target ordered replies and history contains public messages
+PASS webkit:backgrounds seven loaded, persist, no repeated chat or voice
+PASS webkit:keyboard keeps cast fixed; multiline and large text remain scrollable
+PASS webkit:voice failure preserves text, retry does not regenerate
+PASS webkit:wrong character output rejected and no fabricated fallback
+PASS webkit:interjection discards late response; background stops automatic run
+PASS webkit:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS webkit:portrait matches immersive layout and switches only to actual speaker
+PASS webkit:portrait keyboard stable, small screens and larger text usable
+PASS webkit:scene reuses existing chat UI typography, frame and controls
+PASS webkit:portrait and landscape share one session and the same speaker stage
+PASS webkit:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
+PASS webkit:no JavaScript errors
+PASS chromium:entry native orientation and all transparent cast
+PASS chromium:all actors stay present and bottom-anchored across landscape sizes
+PASS chromium:single selected character responds, actual callback starts glow
+PASS chromium:all target ordered replies and history contains public messages
+PASS chromium:backgrounds seven loaded, persist, no repeated chat or voice
+PASS chromium:keyboard keeps cast fixed; multiline and large text remain scrollable
+PASS chromium:voice failure preserves text, retry does not regenerate
+PASS chromium:wrong character output rejected and no fabricated fallback
+PASS chromium:interjection discards late response; background stops automatic run
+PASS chromium:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS chromium:portrait matches immersive layout and switches only to actual speaker
+PASS chromium:portrait keyboard stable, small screens and larger text usable
+PASS chromium:scene reuses existing chat UI typography, frame and controls
+PASS chromium:portrait and landscape share one session and the same speaker stage
+PASS chromium:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
+PASS chromium:no JavaScript errors

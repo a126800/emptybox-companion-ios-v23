@@ -1,0 +1,59 @@
+/* build77: 去掉全屏立绘，私聊重新排版（三人通用）
+   结构：立绘舞台(上,约34dvh) → 工具横滑 → 聊天头 → 消息滚动 → 输入栏常驻底部。
+   全屏入口全部隐藏，spriteFull 在 normalizeProfile 强制 false，老存档也不会进全屏。 */
+body.v23-companion #spriteMode,
+body.v23-companion .v36-stage-hint,
+body.v23-companion #artExit,
+body.v23-companion #chatTools [data-tool="fullscreen"]{display:none!important}
+body.v23-companion #screen-chat .chat-layout{
+  display:flex!important;flex-direction:column!important;
+  height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+body.v23-companion #screen-chat .stage{
+  flex:0 0 auto!important;height:34dvh!important;min-height:230px!important;max-height:340px!important;
+  position:relative!important;overflow:hidden!important;border-radius:0 0 26px 26px!important}
+body.v23-companion #screen-chat .stage .sprite{
+  position:absolute!important;left:50%!important;bottom:0!important;top:auto!important;
+  transform:translateX(-50%)!important;height:100%!important;width:auto!important;max-width:92vw!important;
+  object-fit:contain!important;object-position:bottom center!important}
+body.v23-companion #screen-chat .stage-bg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.v23-companion #screen-chat .stage-name{
+  position:absolute!important;left:14px!important;bottom:52px!important;z-index:3!important}
+body.v23-companion #screen-chat #chatTools{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:4!important;
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+  gap:8px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)*0)!important;
+  scrollbar-width:none!important;-webkit-overflow-scrolling:touch}
+body.v23-companion #screen-chat #chatTools::-webkit-scrollbar{display:none!important}
+body.v23-companion #screen-chat #chatTools>*{flex:0 0 auto!important}
+body.v23-companion #screen-chat .conversation{
+  flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  position:relative!important;height:auto!important;max-height:none!important;
+  padding:8px 12px calc(env(safe-area-inset-bottom) + 10px)!important;box-sizing:border-box!important}
+body.v23-companion #screen-chat .chat-head{flex:0 0 auto!important}
+body.v23-companion #screen-chat .messages{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;overscroll-behavior:contain;padding:8px 2px 10px!important}
+body.v23-companion #screen-chat .composer{flex:0 0 auto!important;margin:0!important;position:relative!important}
+/* 键盘弹起：舞台收起让位，消息+输入栏贴键盘上方 */
+body.v23-companion.companion-keyboard #screen-chat .stage{height:16dvh!important;min-height:110px!important}
+body.v23-companion.companion-keyboard #screen-chat .messages{min-height:80px!important}
+body label:has(>#f-spritefull),body label:has(>#profile-spriteFull){display:none!important}
+body.v23-companion #screen-chat .stage{order:1!important}
+body.v23-companion #screen-chat .conversation{order:2!important}
+body.v23-companion #screen-chat .stage-glow{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:240px!important;height:240px!important;border-radius:50%!important;pointer-events:none!important}
+body.v23-companion #screen-chat .stage-name{bottom:56px!important;max-width:70vw!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.v23-companion #screen-chat{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:0!important;margin:0!important}
+body.v23-companion #screen-chat .chat-layout{height:100%!important;max-height:100%!important}
+/* 开始页三人高度对齐：三图同为1500高但宽度不同，contain等宽框会让窄图更高。
+   改等高渲染（height:100%,width:auto），三人头顶脚底同一水平线。 */
+.ob-start-hero figure{flex:1 1 0!important}
+.ob-start-hero figure img{height:100%!important;width:auto!important;max-width:none!important;object-fit:contain!important;object-position:center bottom!important}
+body.v23-companion #screen-chat .stage.v36-stage .stage-glow.v36-halo{
+  left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;
+  width:230px!important;height:230px!important;transform:translate(-50%,-50%)!important;border-radius:50%!important}
+body.v23-companion #screen-chat .stage.v36-stage .stage-name{
+  top:12px!important;bottom:auto!important;left:64px!important;max-width:calc(100vw - 90px)!important}
+/* build78: 唱针停放靠盘——暂停/未播放时针头也落在盘面外圈纹路上，不悬空抬起 */
+body.v23-listen .tonearm{transform:rotate(-31deg)!important}
+body.v23-listen .vinyl-stage.playing .tonearm{transform:rotate(-37deg)!important}

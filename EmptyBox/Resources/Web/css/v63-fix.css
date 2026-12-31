@@ -1,0 +1,67 @@
+/* build63: 私聊顶栏名字/在线文案完整显示（三人通用）
+   根因: v43/v44 给 #chatSub 设 white-space:nowrap + overflow:hidden + ellipsis，
+   在线文案长于顶栏剩余宽度时被裁切（真机三人均看不全）。
+   修复: 在线文案允许换行完整显示；头像/电话钮略收、间距收紧给文字让位；
+   名字不裁切。在线点与首行对齐。 */
+body.v23-companion .chat-head{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  padding:max(calc(env(safe-area-inset-top) + 10px),54px) 14px 10px 68px!important;
+  align-items:center!important;
+  gap:10px!important;
+  box-sizing:border-box!important;
+}
+body.v23-companion .v23-chat-avatar{
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+}
+body.v23-companion .v23-chat-who{
+  flex:1 1 0!important;min-width:0!important;
+}
+body.v23-companion .chat-head h2,
+body.v23-companion #chatName{
+  margin:0!important;
+  font-size:19px!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:break-word!important;
+}
+body.v23-companion .chat-head .muted,
+body.v23-companion #chatSub{
+  margin:3px 0 0!important;
+  font-size:12.5px!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  max-width:none!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:6px!important;
+}
+body.v23-companion #chatSub .v23-online-dot{
+  flex:0 0 auto!important;
+  margin-top:5px!important;
+}
+body.v23-companion #chatSubText{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+body.v23-companion #chatCallBtn{
+  width:50px!important;height:50px!important;
+  min-width:50px!important;min-height:50px!important;
+  flex:0 0 50px!important;
+  margin-left:0!important;
+}
+@media (max-width:360px){
+  body.v23-companion .chat-head{padding-left:64px!important;padding-right:12px!important;gap:8px!important}
+  body.v23-companion .v23-chat-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}
+  body.v23-companion #chatCallBtn{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex-basis:46px!important}
+  body.v23-companion #chatSub{font-size:12px!important}
+}

@@ -1,0 +1,11 @@
+/* build53: hidden must win over back-button display locks (ellipse topbar) + 44px circle backs */
+html body [hidden]{display:none!important}
+html body #ios-return-daily,html body .ios-return-daily,html body #backBtn,html body .group-back,
+html body .v40-back,html body #gateBack,html body .room-head .back,html body #tp-close{
+width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+max-width:44px!important;max-height:44px!important;aspect-ratio:1/1!important;border-radius:50%!important;
+padding:0!important;margin:0!important;flex:0 0 44px!important;place-items:center!important;
+background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;
+font-size:22px!important;line-height:1!important;box-sizing:border-box!important;overflow:hidden!important}
+html body #ios-return-daily{position:fixed!important;top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;left:16px!important;z-index:9999!important}
+body:has(.listen-overlay.show) #ios-return-daily{display:none!important}

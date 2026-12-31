@@ -1,0 +1,36 @@
+/* build66: 三人群聊用户气泡靠右（私聊三人一并加固）
+   根因: .group-msg.user 为 row-reverse，v44/v46 又加 justify-content:flex-end，
+   主轴反向后 flex-end 指向左边，用户气泡被推到左边（与 build61 私聊同一 bug，
+   当时只修了 .msg.player，漏了群聊）。
+   修复: 用户行改回正向 row + justify-content:flex-end，气泡 margin-left:auto 贴右；
+   对方行保持靠左。私聊 .msg.player 同规则再加固一层，防旧层覆盖。 */
+body.v23-companion .v36-group .group-msg.user,
+body.v23-companion .group-msg.user{
+  flex-direction:row!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+body.v23-companion .v36-group .group-msg.user .group-bubble,
+body.v23-companion .group-msg.user .group-bubble{
+  margin-left:auto!important;
+  margin-right:0!important;
+}
+body.v23-companion .v36-group .group-msg:not(.user),
+body.v23-companion .group-msg:not(.user){
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+}
+body.v23-companion .messages .msg.player{
+  flex-direction:row!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+body.v23-companion .messages .msg.player .bubble{
+  margin-left:auto!important;
+  margin-right:0!important;
+}
+body.v23-companion .messages .msg:not(.player){
+  justify-content:flex-start!important;
+}

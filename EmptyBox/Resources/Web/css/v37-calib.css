@@ -1,0 +1,97 @@
+/* build36 像素校准：数值逐项取自预览 kong-he-zi-ban-lu-xin-uiyu-lan CSS */
+/* 私聊：舞台全幅无边距无圆角（.chat-stage height40% min252），立绘164%顶对齐 */
+@media(max-width:900px){body.v23-companion:not(.art-full):not(.sprite-full) #screen-chat .stage.v36-stage{margin-left:0!important;margin-right:0!important;border-radius:0!important;border-left:0;border-right:0;height:clamp(252px,40svh,360px)!important}}
+body.v23-companion .chat-head{gap:11px;padding:6px 16px 12px}
+body.v23-companion .v23-chat-avatar{width:42px!important;height:42px!important;object-fit:cover;object-position:center 18%}
+body.v23-companion .messages{padding:18px 16px 10px;gap:13px}
+body.v23-companion .msg{max-width:76%;padding:11px 15px;font-size:calc(15px * var(--text-scale,1));line-height:1.55;border-radius:20px}
+body.v23-companion .composer{margin:8px 14px calc(14px + env(safe-area-inset-bottom));padding:8px;gap:6px;border-radius:30px}
+body.v23-companion.companion-keyboard #screen-chat .stage.v36-stage{margin-top:65px!important}
+/* 群聊头像 */
+body.v23-companion .v36-group .v23-members{gap:9px;padding:11px 16px 3px}
+body.v23-companion .v36-group .v23-member img{width:34px!important;height:34px!important;object-fit:cover;object-position:center 18%}
+body.v23-companion .v36-group .group-messages{gap:15px;padding:16px 16px 8px}
+body.v23-companion .v36-group .group-msg{gap:9px}
+body.v23-companion .v36-group .group-msg>img{width:38px!important;height:38px!important;object-fit:cover;object-position:center 18%}
+body.v23-companion .v36-group .group-targets{gap:7px;padding:9px 14px 0}
+body.v23-companion .v36-group .group-targets button img{width:20px;height:20px;object-fit:cover;object-position:center 18%}
+/* 电话立绘：预览 .call-sprite height100% contain bottom，不压暗 */
+body.v23-companion #callOverlay.v36-call .call-bg{opacity:1!important;filter:none!important;inset:auto 0 148px 0!important;height:60%!important;width:100%;object-fit:contain!important;object-position:center bottom!important}
+body.v23-companion #callOverlay.v36-call .call-scrim{background:linear-gradient(to top,rgba(8,6,20,.92),transparent 42%)!important}
+body.v23-companion .v36-call .call-controls{gap:20px;bottom:calc(env(safe-area-inset-bottom) + 48px)}
+/* 主页头像排复核：41px gap18 mt14 padding24 */
+#screen-home .v23-avatars{gap:18px;margin-top:14px}
+#screen-home .v23-avatar img{width:41px;height:41px;object-position:center 18%}
+/* 听歌：scroll 8/18，舞台252 mt6，黑胶204，立绘248 */
+body.v23-listen .music-scroll{padding:8px 18px calc(18px + env(safe-area-inset-bottom))}
+body.v23-listen .vinyl-stage{height:252px;margin-top:6px}
+body.v23-listen .vinyl{width:204px;height:204px;left:8px}
+body.v23-listen .together i{width:30px;height:30px;margin-left:-9px}
+/* 设置行：padding15/16 min56 gap13 图标36 r12；大字号跟随 */
+body.v23-main #screen-settings .v36-row{gap:13px;padding:15px 16px;min-height:56px}
+#unified-settings-body input,#unified-settings-body select,#unified-settings-body textarea{font-size:calc(14px * var(--text-scale,1))!important}
+#screen-date{padding-bottom:170px!important}
+#screen-date .date-input{margin-bottom:170px!important}
+
+body.v23-main #screen-settings .v36-row input,body.v23-main #screen-settings .v36-row select,body.v23-main #screen-settings .v36-row textarea{font-size:calc(14px * var(--text-scale,1))!important}
+body.v23-main #screen-settings .v36-row input:not([type=checkbox]):not([type=file]):not([type=range]){font-size:calc(14px * var(--text-scale,1))!important}
+body.v23-companion.companion-keyboard .composer{margin-bottom:8px!important}
+body.v23-companion.companion-keyboard .messages{min-height:0!important;flex:1 1 auto!important}
+#screen-date{scroll-padding-bottom:170px}
+#screen-date .date-room{padding-bottom:170px!important}
+body.v23-companion.companion-keyboard .chat-layout{min-height:0!important}
+body.v23-companion.companion-keyboard .messages{height:0!important;overflow:hidden!important;padding-top:0!important;padding-bottom:0!important}
+body.v23-companion.companion-keyboard .composer{margin-top:-102px!important;position:relative;z-index:5}
+body.v23-companion.companion-keyboard.sprite-full #screen-chat .stage.v36-stage,body.v23-companion.companion-keyboard.art-full #screen-chat .stage.v36-stage{margin-top:0!important}
+body.v23-companion.companion-keyboard[data-char="zj"] #screen-chat .stage.v36-stage{margin-top:71px!important}
+body.v23-companion.companion-keyboard[data-char="zj"].sprite-full #screen-chat .stage.v36-stage{margin-top:0!important}
+body.v23-companion.companion-keyboard[data-char="zj"].art-full #screen-chat .stage.v36-stage{margin-top:0!important}
+body.v23-companion.companion-keyboard[data-char="lc"] #screen-chat .stage.v36-stage{margin-top:71px!important}
+body.v23-companion.companion-keyboard[data-char="lc"].sprite-full #screen-chat .stage.v36-stage,body.v23-companion.companion-keyboard[data-char="lc"].art-full #screen-chat .stage.v36-stage{margin-top:0!important}
+@media(max-width:340px){body.v23-companion.companion-keyboard #screen-chat .stage.v36-stage{margin-top:113px!important}body.v23-companion.companion-keyboard[data-char="zj"] #screen-chat .stage.v36-stage,body.v23-companion.companion-keyboard[data-char="lc"] #screen-chat .stage.v36-stage{margin-top:113px!important}body.v23-companion.companion-keyboard.sprite-full #screen-chat .stage.v36-stage,body.v23-companion.companion-keyboard.art-full #screen-chat .stage.v36-stage{margin-top:0!important}}
+#dateSend{scroll-margin-bottom:180px}
+#screen-date .date-input{position:sticky;bottom:96px;z-index:6}
+
+/* ===== build37 真机穿模/间距修复 ===== */
+/* 原生返回浮钮缩小，不压标题 */
+.ios-return-daily{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;aspect-ratio:1!important;padding:0!important;font-size:22px!important;left:16px!important;top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;border-radius:50%!important;z-index:9999!important}
+/* 主页：立绘上移填顶栏下方空档，底部收紧 */
+#screen-home .v23-sprite{height:min(76dvh,560px);margin-bottom:92px;transform:translateY(-42px)}
+#screen-home .v23-glow{top:7%}
+#screen-home .v23-watermark{top:116px}
+#screen-home .v23-home-bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+#screen-home .v23-who h2{font-size:40px;margin-top:5px}
+#screen-home .v23-rule{margin-top:9px}
+#screen-home .v23-who p#v23-line{margin-top:8px}
+#screen-home .v23-story-link{margin-top:2px}
+#screen-home .v23-main-actions{margin-top:13px}
+#screen-home .v23-main-actions button{height:48px;min-height:48px}
+#screen-home .v23-capsules{margin-top:8px}
+#screen-home .v23-capsules button{height:36px;min-height:36px}
+#screen-home .v23-avatars{margin-top:10px}
+#screen-home .v23-dock{bottom:calc(env(safe-area-inset-bottom) + 10px)}
+@media(max-height:740px){#screen-home .v23-sprite{height:min(70dvh,480px);transform:translateY(-30px);margin-bottom:84px}}
+/* 听歌：标题给浮钮留位，黑胶/立绘/唱针收紧不挤 */
+body.v23-listen:has(>#ios-return-daily) .room-head{padding-left:104px!important}
+body.v23-listen .room-head{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;gap:9px}
+body.v23-listen .room-head .mt2{min-width:0;flex:1}
+body.v23-listen .music-scroll{padding-top:6px}
+body.v23-listen .vinyl-stage{height:238px;margin-top:10px}
+body.v23-listen .vinyl{width:190px;height:190px;left:2px}
+body.v23-listen .vinyl img{width:86px;height:86px}
+body.v23-listen .music-sprite{height:226px;max-width:43%;right:0;bottom:-2px}
+body.v23-listen .tonearm{left:158px;top:0;width:50px}
+body.v23-listen .vinyl-stage .bubble{max-width:54%;font-size:11px;padding:5px 10px}
+body.v23-listen .who-chip-float{top:2px;right:0}
+body.v23-listen .song-meta{margin-top:8px}
+/* 设置：头改网格，返回/标题/副题不穿模；吸底保存留底部空间 */
+body.v23-main .settings-head{display:grid!important;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 20px 8px}
+body.v23-main .settings-head #btn-settings-back{grid-row:1/3;width:44px;height:44px;min-width:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;position:relative;z-index:2}
+body.v23-main .settings-head h2{grid-column:2;margin:0;line-height:1.15}
+body.v23-main .settings-head>span{display:none}
+body.v23-main .settings-head::after{grid-column:2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v23-main #screen-settings .settings-body{padding-bottom:calc(env(safe-area-inset-bottom) + 132px)!important;scroll-padding-bottom:140px}
+body.v23-main #screen-settings .settings-save.v36-save-bar{bottom:0;z-index:20}
+/* 通用穿模：固定浮层不压内容 */
+body.v23-companion:has(>#ios-return-daily) .chat-head,body.v23-companion:has(>#ios-return-daily) .group-head{padding-left:104px}
+.v23-drawer,.v23-bgm-panel{z-index:70}

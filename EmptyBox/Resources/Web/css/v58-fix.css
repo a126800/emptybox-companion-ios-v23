@@ -1,0 +1,60 @@
+/* build58 call screen = space preview */
+body.v23-companion #callOverlay.v36-call{--call-accent:#8b6cff;--call-accent2:#6d4dff;background:radial-gradient(120% 70% at 50% 18%,#3b2a7a 0%,#241a52 42%,#120e2e 78%,#0b0920 100%)!important;display:flex;flex-direction:column}
+body.v23-companion[data-char="zj"] #callOverlay.v36-call{--call-accent:#ff7eb6;--call-accent2:#e14b7a;background:radial-gradient(120% 70% at 50% 18%,#6e2440 0%,#451a34 42%,#24101f 78%,#160a14 100%)!important}
+body.v23-companion[data-char="lc"] #callOverlay.v36-call{--call-accent:#7cc7ff;--call-accent2:#3d8bff;background:radial-gradient(120% 70% at 50% 18%,#1d3f6e 0%,#162c50 42%,#0d1830 78%,#081020 100%)!important}
+body.v23-companion #callOverlay.v36-call[hidden]{display:none!important}
+body.v23-companion #callOverlay.v36-call .call-bg{display:none!important}
+body.v23-companion #callOverlay.v36-call .call-scrim{background:none!important}
+body.v23-companion #callOverlay.v36-call .call-scrim::before{width:min(82vw,340px)!important;height:min(82vw,340px)!important;top:47%!important;border-color:color-mix(in srgb,var(--call-accent) 55%,transparent)!important}
+body.v23-companion #callOverlay.v36-call .call-scrim::after{width:min(65vw,268px)!important;height:min(65vw,268px)!important;top:47%!important;border-color:color-mix(in srgb,var(--call-accent) 38%,transparent)!important}
+body.v23-companion #callOverlay.v36-call .call-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 22px 0!important}
+body.v23-companion #callOverlay.v36-call .v36-call-kind{font-size:15px!important;letter-spacing:.14em;color:#e8e4ff;display:flex;align-items:center;gap:7px}
+body.v23-companion #callOverlay.v36-call .v36-call-kind::before{content:"";width:17px;height:17px;background:var(--call-accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.v23-companion #callOverlay.v36-call #callQuality{display:flex;align-items:center;gap:7px;font-size:14px!important;font-weight:600;color:#c9f5dc;background:rgba(20,80,55,.35);border:1.5px solid rgba(61,220,132,.65);border-radius:999px;padding:7px 16px!important}
+body.v23-companion #callOverlay.v36-call .call-main{position:relative!important;z-index:2;top:auto!important;bottom:auto!important;flex:1;display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:10px 22px 0!important;min-height:0}
+body.v23-companion #callOverlay.v36-call #callName{order:1;font-size:44px!important;font-weight:800;letter-spacing:.05em;color:#fff;line-height:1.15;margin-top:6px}
+body.v23-companion #callOverlay.v36-call .call-status-row{order:2;display:flex;align-items:center;gap:12px;margin-top:8px}
+body.v23-companion #callOverlay.v36-call #callStatus{font-size:16px;color:#e8e4ff}
+body.v23-companion #callOverlay.v36-call #callTimer{font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 16px}
+body.v23-companion #callOverlay.v36-call #callAvatar{display:block!important;order:3;flex:none;height:min(42dvh,380px);width:auto;max-width:78vw;object-fit:contain;object-position:bottom;margin-top:2px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--call-accent) 45%,transparent));animation:callBreath 3.2s ease-in-out infinite}
+@keyframes callBreath{0%,100%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--call-accent) 30%,transparent))}50%{filter:drop-shadow(0 0 34px color-mix(in srgb,var(--call-accent) 65%,transparent))}}
+body.v23-companion #callOverlay.v36-call .v23-wave{order:4;display:flex;align-items:center;gap:4px;height:34px;margin-top:6px}
+body.v23-companion #callOverlay.v36-call .v23-wave i{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--call-accent),var(--call-accent2));animation:callWave 1.1s ease-in-out infinite}
+body.v23-companion #callOverlay.v36-call .v23-wave i:nth-child(3n){height:26px}body.v23-companion #callOverlay.v36-call .v23-wave i:nth-child(3n+1){height:16px;animation-delay:.15s}body.v23-companion #callOverlay.v36-call .v23-wave i:nth-child(3n+2){height:32px;animation-delay:.3s}
+@keyframes callWave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+body.v23-companion #callOverlay.v36-call #callTranscript{order:5;width:min(92vw,420px);max-height:64px;overflow:hidden;margin-top:12px;background:rgba(10,8,28,.55);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:14px 22px;font-size:16px;color:#fff;text-align:left}
+body.v23-companion #callOverlay.v36-call #callTranscript:empty{display:none}
+body.v23-companion #callOverlay.v36-call .call-line{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v23-companion #callOverlay.v36-call .call-line:last-child{display:block}
+body.v23-companion #callOverlay.v36-call .call-line::before{content:"● 字幕：";color:var(--call-accent);font-size:13px;margin-right:6px}
+body.v23-companion #callOverlay.v36-call .call-line.user::before{content:"● 你："}
+body.v23-companion #callOverlay.v36-call .call-hint{order:6;margin-top:14px;font-size:14.5px;color:rgba(232,228,255,.75)}
+body.v23-companion #callOverlay.v36-call .call-controls{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:18px 16px calc(env(safe-area-inset-bottom) + 26px)!important;background:none!important}
+body.v23-companion #callOverlay.v36-call .call-controls button{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:none;color:#e8e4ff;font-size:14px;cursor:pointer}
+body.v23-companion #callOverlay.v36-call .call-controls button .v23-icon{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
+body.v23-companion #callOverlay.v36-call #callMute,body.v23-companion #callOverlay.v36-call #callSpeaker{width:64px}
+body.v23-companion #callOverlay.v36-call #callMute .v23-icon,body.v23-companion #callOverlay.v36-call #callSpeaker .v23-icon{box-sizing:border-box;width:64px;height:64px;padding:18px;border-radius:50%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.22)}
+body.v23-companion #callOverlay.v36-call #callTalk{width:88px}
+body.v23-companion #callOverlay.v36-call #callTalk .v23-icon{box-sizing:border-box;width:88px;height:88px;padding:27px;border-radius:50%;background:linear-gradient(145deg,var(--call-accent),var(--call-accent2));box-shadow:0 10px 34px color-mix(in srgb,var(--call-accent) 60%,transparent)}
+body.v23-companion #callOverlay.v36-call #callTalk.speaking .v23-icon{animation:callBreath 1s ease-in-out infinite}
+body.v23-companion #callOverlay.v36-call #callHangup{width:72px}
+body.v23-companion #callOverlay.v36-call #callHangup .v23-icon{box-sizing:border-box;width:72px;height:72px;padding:22px;border-radius:50%;background:linear-gradient(145deg,#ff5a5a,#e02e3c);box-shadow:0 10px 30px rgba(224,46,60,.55);transform:rotate(135deg)}
+body.v23-companion #callOverlay.v36-call .call-controls small{font-size:14px;color:#e8e4ff}
+
+body:has(#callOverlay:not([hidden])) #backBtn,body:has(#callOverlay:not([hidden])) .ios-return-daily,body:has(#callOverlay:not([hidden])) .v40-back{display:none!important}
+body.v23-companion #callOverlay.v36-call .v36-call-kind,body.v23-companion #callOverlay.v36-call #callQuality{white-space:nowrap;flex:none}
+body.v23-companion #callOverlay.v36-call .call-status-row{flex-wrap:wrap;justify-content:center;max-width:92vw}
+body.v23-companion #callOverlay.v36-call #callStatus{text-align:center}
+body.v23-companion #callOverlay.v36-call .call-line{background:none!important;border:none!important;padding:0!important;box-shadow:none!important}
+body.v23-companion #callOverlay.v36-call .call-controls::before{bottom:calc(100% + 14px)!important;font-size:14.5px!important;color:rgba(232,228,255,.75)!important}
+body.v23-companion #callOverlay.v36-call #callAvatar{border-radius:0!important;border:none!important;background:none!important;box-shadow:none!important;height:min(38dvh,350px)}
+body.v23-companion #callOverlay.v36-call .v36-call-kind::before{display:none}
+body.v23-companion #callOverlay.v36-call .v36-call-kind svg{width:17px;height:17px;stroke:var(--call-accent);fill:none;stroke-width:1.8}
+body.v23-companion #callOverlay.v36-call #callTranscript{flex:none}
+body.v23-companion #callOverlay.v36-call .call-controls::before{display:none!important}
+body.v23-companion #callOverlay.v36-call .call-main::after{content:"点中间的「说话」，说完再点一次";order:6;margin-top:12px;font-size:14.5px;color:rgba(232,228,255,.75)}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(35dvh,330px)}
+body.v23-companion #callOverlay.v36-call .call-controls{padding-top:12px!important}
+body.v23-companion #callOverlay.v36-call #callAvatar{height:min(30dvh,300px)}
+body.v23-companion #callOverlay.v36-call #callTranscript{margin-top:9px;padding:11px 20px}
+body.v23-companion #callOverlay.v36-call .call-main::after{margin-top:10px}

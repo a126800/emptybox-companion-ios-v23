@@ -1,0 +1,10 @@
+/* build87 群聊图片完整显示：styles.css 的 .group-msg img 是头像规则
+   (30x30 圆形 cover)，把气泡里的图片压成一条。图片消息单独放开，
+   按原比例完整显示，不裁切。 */
+body.v23-companion .v36-group .group-bubble .v41-group-img{
+  display:block;width:auto;height:auto;
+  max-width:min(220px,62vw);max-height:380px;
+  object-fit:contain;object-position:center;
+  border-radius:16px;margin:2px 0 4px;background:rgba(0,0,0,.25)}
+body.v23-companion .v36-group .group-msg.user .group-bubble:has(>.v41-group-img){
+  width:fit-content;max-width:82%}

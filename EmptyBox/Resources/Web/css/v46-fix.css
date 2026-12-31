@@ -1,0 +1,38 @@
+/* build46 group + shura preview alignment */
+.group-head{padding-top:max(env(safe-area-inset-top),44px)!important;align-items:center!important}
+.group-back{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;flex:0 0 44px!important}
+.group-head-copy{min-width:0;flex:1}
+.group-head-copy p{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.v23-member-ava img,.group-msg>img{object-fit:cover!important;object-position:center 18%!important;border-radius:50%!important}
+.v23-member-ava{width:46px!important;height:46px!important;flex:0 0 46px!important;position:relative}
+.v23-member[data-char=load] .v23-member-ava img{box-shadow:0 0 0 2px #7b5cff,0 0 14px rgba(123,92,255,.65)}
+.v23-member[data-char=zj] .v23-member-ava img{box-shadow:0 0 0 2px #e5484d,0 0 14px rgba(229,72,77,.65)}
+.v23-member[data-char=lc] .v23-member-ava img{box-shadow:0 0 0 2px #5aa9e6,0 0 14px rgba(90,169,230,.65)}
+.v23-member .v23-online-dot{position:absolute;right:0;bottom:2px;width:11px;height:11px;border:2px solid #14101f}
+.group-msg>img{width:46px!important;height:46px!important;flex:0 0 46px!important}
+.group-msg[data-author=load]>img{box-shadow:0 0 0 2px #7b5cff,0 0 14px rgba(123,92,255,.6)}
+.group-msg[data-author=zj]>img{box-shadow:0 0 0 2px #e5484d,0 0 14px rgba(229,72,77,.6)}
+.group-msg[data-author=lc]>img{box-shadow:0 0 0 2px #5aa9e6,0 0 14px rgba(90,169,230,.6)}
+.group-msg.user{justify-content:flex-end}
+body.v23-companion .v36-group .group-msg.user .group-bubble{width:max-content!important;max-width:76%!important;word-break:normal!important;overflow-wrap:break-word;white-space:normal!important}
+.group-targets button img{width:24px!important;height:24px!important;border-radius:50%!important;object-fit:cover!important;object-position:center 18%!important;flex:0 0 24px}
+/* shura preview: magenta stage, no scene photo */
+#three-person-scene{background:radial-gradient(120% 70% at 50% 0%,#5a1230 0%,#2a0a1e 55%,#160812 100%)!important}
+#tp-background{display:none!important}
+#three-person-scene .tp-top .who-name::before{content:"⚡ "}
+#three-person-scene .tp-top .who{align-items:flex-start!important;text-align:left!important}
+#three-person-scene .tp-subtitle{background:rgba(18,8,24,.92)!important;border:1px solid rgba(229,72,77,.45)!important;border-radius:24px!important;align-items:flex-start!important;text-align:left!important}
+#three-person-scene .tp-character[data-stage-position=back-left]{opacity:.55!important;filter:saturate(.7) brightness(.75)}
+#three-person-scene .tp-character[data-stage-position=back-right]{opacity:.9!important}
+.v46-chips{display:flex;gap:8px;justify-content:space-between;margin:0 2px 8px}
+.v46-chips span{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);font-size:12.5px;white-space:nowrap}
+.v46-chips .hot{background:linear-gradient(135deg,#e5484d,#c22e4a);border-color:transparent;font-weight:700}
+.v46-live{padding:7px 12px;border-radius:999px;background:#e5484d;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}
+body.v23-companion .v36-group .group-msg{width:100%!important;box-sizing:border-box}
+/* return buttons: preview 44px glass circle everywhere */
+body #ios-return-daily,body .ios-return-daily,body #backBtn,body .group-back,body .v40-back,body #gateBack,body .room-head .back,body #tp-close{
+width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;
+aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;margin:0!important;flex:0 0 44px!important;
+display:grid!important;place-items:center!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;
+color:#fff!important;font-size:22px!important;line-height:1!important;box-sizing:border-box!important;overflow:hidden!important}
+body #ios-return-daily{position:fixed!important;top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;left:16px!important;z-index:9999!important}

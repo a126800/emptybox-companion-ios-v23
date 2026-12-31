@@ -1,0 +1,17 @@
+/* build91: 表情包小气泡 72x72 全场景。
+   根因: 私聊内卡 .msg-sticker 已是72,但外层通用 .bubble padding 13/17px
+   把气泡撑到约108x100。:only-child 只命中纯表情,表情+图片组合不命中,
+   普通图片 .msg-image/.v41-group-img(build87完整显示)不受影响。 */
+body.v23-companion #screen-chat .messages .msg.player .bubble:has(>.msg-sticker:only-child){
+  width:72px!important;height:72px!important;max-width:72px!important;padding:0!important}
+body.v23-companion #screen-chat .msg-sticker{width:100%;height:100%;min-width:0;padding:0;gap:1px}
+body.v23-companion #screen-chat .msg-sticker-face{font-size:36px;line-height:1.1}
+body.v23-companion #screen-chat .msg-sticker small{font-size:11px;line-height:1.2}
+/* 群聊/约会/听歌/修罗场: 纯表情消息(JS加 eb91-sticker-only)同为72小卡 */
+.eb91-sticker-only{width:72px!important;height:72px!important;max-width:72px!important;
+  padding:0!important;flex:0 0 72px!important;display:flex!important;align-items:center;justify-content:center;
+  font-size:36px!important;line-height:1.1!important;text-align:center;box-sizing:border-box}
+.eb91-sticker-only .group-who{display:none}
+/* 群聊表情面板六列改四列,与私聊定版一致 */
+body.v23-companion .v41-group-panel .v41-emoji-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.v23-companion #stickerPanel .sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}

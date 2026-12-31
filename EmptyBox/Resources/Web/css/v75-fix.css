@@ -1,0 +1,55 @@
+/* build75: 全屏立绘能聊天（三人通用）
+   根因：unified art-full 给 conversation 定高 40%，v62 又 height:auto，
+   flex 里 messages 被压到约 16px，只剩输入条、看不到对话。
+   这里给全屏对话区真实高度：消息区可滚动、输入栏常驻底部，
+   键盘弹起时整块贴键盘上方，杀掉 v37 的 messages height:0 / composer -102px。 */
+body.v23-companion.art-full #screen-chat .stage .sprite,
+body.v23-companion.sprite-full #screen-chat .stage .sprite,
+body.v23-companion.art-full #screen-chat .stage-bg,
+body.v23-companion.sprite-full #screen-chat .stage-bg,
+body.v23-companion.art-full #screen-chat .stage-glow,
+body.v23-companion.sprite-full #screen-chat .stage-glow{pointer-events:none!important}
+body.v23-companion.art-full #screen-chat .conversation,
+body.v23-companion.sprite-full #screen-chat .conversation{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:30!important;pointer-events:auto!important;
+  height:min(48dvh,430px)!important;max-height:min(48dvh,430px)!important;min-height:300px!important;
+  padding:38px 12px calc(env(safe-area-inset-bottom) + 10px)!important;
+  display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+  background:linear-gradient(transparent,rgba(5,4,14,.72) 30%,rgba(5,4,14,.94))!important}
+body.v23-companion.art-full #screen-chat .messages,
+body.v23-companion.sprite-full #screen-chat .messages{
+  flex:1 1 auto!important;min-height:120px!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;overscroll-behavior:contain;padding:6px 4px 10px!important}
+body.v23-companion.art-full #screen-chat .composer,
+body.v23-companion.sprite-full #screen-chat .composer{
+  flex:none!important;margin:0!important;position:relative!important;z-index:2!important}
+body.v23-companion.art-full #screen-chat .conversation>.tiny,
+body.v23-companion.sprite-full #screen-chat .conversation>.tiny{display:none!important}
+body.v23-companion.art-full #screen-chat .sticker-panel,
+body.v23-companion.sprite-full #screen-chat .sticker-panel{
+  flex:none!important;max-height:34dvh!important;overflow-y:auto!important}
+/* 键盘弹起：对话区贴键盘上方，消息仍可见，输入栏不被顶走 */
+body.v23-companion.companion-keyboard.art-full #screen-chat .conversation,
+body.v23-companion.companion-keyboard.sprite-full #screen-chat .conversation{
+  bottom:calc(var(--companion-height,100dvh) - var(--companion-visible,100dvh))!important;
+  height:clamp(250px,calc(var(--companion-visible,100dvh) * .62),390px)!important;
+  max-height:clamp(250px,calc(var(--companion-visible,100dvh) * .62),390px)!important;
+  min-height:250px!important;padding-top:26px!important;
+  padding-bottom:10px!important}
+body.v23-companion.companion-keyboard.art-full #screen-chat .messages,
+body.v23-companion.companion-keyboard.sprite-full #screen-chat .messages{
+  height:auto!important;min-height:90px!important;padding-top:4px!important;padding-bottom:8px!important}
+body.v23-companion.companion-keyboard.art-full #screen-chat .composer,
+body.v23-companion.companion-keyboard.sprite-full #screen-chat .composer{
+  margin-top:0!important;margin-bottom:0!important}
+
+/* build75: 换装去掉立绘模式栏，排版收紧（模式栏已从 HTML 删除） */
+body.v23-companion #lookPanel .v36-seg{display:none!important}
+body.v23-companion #lookPanel .v40-subhead{padding:16px 2px 10px!important}
+body.v23-companion #lookPanel .v40-who{padding-top:2px!important}
+body.v23-companion #lookPanel .v40-who button{min-height:96px!important}
+body.v23-companion #lookBody{padding-top:2px!important}
+body.v23-companion #lookBody .v56c-entry{margin:14px 0 4px!important;width:100%!important;box-sizing:border-box!important}
+body.v23-companion #lookBody .look-sec{margin:16px 2px 9px!important}
+body.v23-companion #lookBody .chips{gap:8px!important}

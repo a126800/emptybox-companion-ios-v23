@@ -1,0 +1,207 @@
+{
+  "executedAt": "2026-12-29T12:51:26.738Z",
+  "platform": "linux",
+  "fixture": "native bridge and network fixtures; not actual provider or native orientation",
+  "cases": [
+    {
+      "name": "webkit:entry native orientation and all transparent cast",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all actors stay present and bottom-anchored across landscape sizes",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:single selected character responds, actual callback starts glow",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all target ordered replies and history contains public messages",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:backgrounds seven loaded, persist, no repeated chat or voice",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:keyboard keeps cast fixed; multiline and large text remain scrollable",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:voice failure preserves text, retry does not regenerate",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:wrong character output rejected and no fabricated fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:interjection discards late response; background stops automatic run",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reduced motion disables animated image effect; leave restores portrait without changing old data",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:portrait matches immersive layout and switches only to actual speaker",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:portrait keyboard stable, small screens and larger text usable",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:scene reuses existing chat UI typography, frame and controls",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:portrait and landscape share one session and the same speaker stage",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:speaker exchanges animate compositor transforms with all actors grounded and no asset reload",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reference landscape panel shows actual public history and preserves sharp cast",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:plain model reply succeeds in portrait and landscape without losing stable speaker",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:mouth moves only during actual speech and cancels on pause in both modes",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:wardrobe expressions and public memory persist separately with real summary request shape",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:manual sentence controls read saved real text and cancellation closes mouth",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:iOS16 strict modal reuse opens every submenu in portrait and landscape",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:mouth paints different actual pixels without intrinsic aspect ratio in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reduced motion keeps low-frequency speaking mouth while removing actor movement",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:lavender outline pulses once per actual speaking turn in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no JavaScript errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:entry native orientation and all transparent cast",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all actors stay present and bottom-anchored across landscape sizes",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:single selected character responds, actual callback starts glow",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all target ordered replies and history contains public messages",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:backgrounds seven loaded, persist, no repeated chat or voice",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:keyboard keeps cast fixed; multiline and large text remain scrollable",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:voice failure preserves text, retry does not regenerate",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:wrong character output rejected and no fabricated fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:interjection discards late response; background stops automatic run",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reduced motion disables animated image effect; leave restores portrait without changing old data",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:portrait matches immersive layout and switches only to actual speaker",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:portrait keyboard stable, small screens and larger text usable",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:scene reuses existing chat UI typography, frame and controls",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:portrait and landscape share one session and the same speaker stage",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:speaker exchanges animate compositor transforms with all actors grounded and no asset reload",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reference landscape panel shows actual public history and preserves sharp cast",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:plain model reply succeeds in portrait and landscape without losing stable speaker",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:mouth moves only during actual speech and cancels on pause in both modes",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:wardrobe expressions and public memory persist separately with real summary request shape",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:manual sentence controls read saved real text and cancellation closes mouth",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:iOS16 strict modal reuse opens every submenu in portrait and landscape",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:mouth paints different actual pixels without intrinsic aspect ratio in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reduced motion keeps low-frequency speaking mouth while removing actor movement",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:lavender outline pulses once per actual speaking turn in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no JavaScript errors",
+      "status": "PASS"
+    }
+  ]
+}

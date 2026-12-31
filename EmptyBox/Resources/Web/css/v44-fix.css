@@ -1,0 +1,40 @@
+/* build44: 三人物私聊顶栏安全区/返回正圆/气泡横排/表情面板/底栏 (预览数值) */
+body.v23-companion .chat-head{padding:max(calc(env(safe-area-inset-top) + 10px),54px) 16px 12px 72px!important;align-items:center!important;gap:12px!important}
+body.v23-companion .group-head{padding:max(calc(env(safe-area-inset-top) + 10px),54px) 16px 8px!important;align-items:center!important}
+body.v23-companion #backBtn,body.v23-companion .ios-return-daily{top:max(calc(env(safe-area-inset-top) + 10px),54px)!important;left:16px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px;aspect-ratio:1;padding:0!important;border-radius:50%!important;display:grid;place-items:center;line-height:1;flex:none}
+body.v23-companion #backBtn[hidden]{display:none!important}
+body.v23-companion .v23-chat-avatar{width:48px!important;height:48px!important;flex:0 0 48px;border-radius:50%;object-fit:cover}
+body.v23-companion #chatCallBtn{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px;flex:0 0 54px;aspect-ratio:1;border-radius:50%!important;padding:0!important;display:grid;place-items:center;margin-left:auto}
+body.v23-companion .v23-chat-who{min-width:0;flex:1}
+body.v23-companion #chatSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 气泡:预览无 who 头像,用户气泡横排 fit-content */
+body.v23-companion .messages .msg{width:100%;max-width:100%}
+body.v23-companion .messages .msg .who{display:none!important}
+body.v23-companion .messages .msg.player{justify-content:flex-end}
+body.v23-companion .messages .bubble{max-width:76%;width:fit-content;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word}
+body.v23-companion .v36-group .group-bubble{max-width:78%;width:fit-content;word-break:normal;overflow-wrap:break-word}
+body.v23-companion .v36-group .group-msg.user{justify-content:flex-end}
+/* 底栏:图/电话/麦/输入/表情/发送等圆不挤 */
+body.v23-companion .composer{margin:10px 12px calc(12px + env(safe-area-inset-bottom))!important;padding:6px!important;gap:5px!important;border-radius:32px;align-items:center!important}
+body.v23-companion .composer .attach{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px;flex:0 0 40px;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+body.v23-companion .composer .send{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px;flex:0 0 44px;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+body.v23-companion .composer textarea{flex:1 1 auto;min-width:0;width:auto;padding:10px 2px!important;font-size:15px}
+body.v23-companion .composer .v23-icon{width:21px;height:21px}
+/* 表情面板:底栏上方四列12表情 */
+body.v23-companion .sticker-panel{flex:none;margin:0 14px calc(10px + env(safe-area-inset-bottom))!important;padding:12px;border-radius:22px;position:relative;z-index:20}
+body.v23-companion .sticker-panel[hidden]{display:none!important}
+body.v23-companion .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+body.v23-companion .sticker-grid button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px}
+body.v23-companion .sticker-grid button span{font-size:28px;line-height:1.15}
+body.v23-companion .sticker-grid button small{font-size:11px}
+/* 群聊/约会同类底栏与返回 */
+body.v23-companion .group-back{width:44px!important;height:44px!important;min-width:44px;flex:0 0 44px;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+body.v23-companion .group-input{margin:8px 12px calc(12px + env(safe-area-inset-bottom));padding:6px;gap:5px;border-radius:32px;align-items:center}
+body.v23-companion .group-input input{flex:1 1 auto;min-width:0}
+body.v23-companion .group-input button,body.v23-companion .v41-group-attach{width:40px!important;height:40px!important;min-width:40px;flex:0 0 40px;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+body.v23-companion #groupSend{width:44px!important;height:44px!important;min-width:44px;flex-basis:44px}
+body.v23-companion .date-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
+body.v23-companion .v36-date .date-input{padding:6px;gap:5px;align-items:center}
+body.v23-companion .v36-date .date-input input{flex:1 1 auto;min-width:0}
+body.v23-companion:has(#ios-return-daily) .chat-head{padding-left:64px!important}
+body.v23-companion .sticker-panel{width:calc(100% - 28px);align-self:stretch;box-sizing:border-box}

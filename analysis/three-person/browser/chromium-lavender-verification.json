@@ -1,0 +1,94 @@
+[
+  {
+    "orientation": "portrait",
+    "cid": "load",
+    "metrics": {
+      "opacity": 0.583674,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 160.812,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/load/normal.webp\")",
+      "baseFilter": "none",
+      "pixels": {
+        "changed": 11051,
+        "max": 138
+      }
+    }
+  },
+  {
+    "orientation": "portrait",
+    "cid": "zuo",
+    "metrics": {
+      "opacity": 0.598251,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 195.891,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/zuo/xf_normal.webp\")",
+      "baseFilter": "none"
+    }
+  },
+  {
+    "orientation": "portrait",
+    "cid": "lin",
+    "metrics": {
+      "opacity": 0.598258,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 248.094,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/lin_side/neutral.webp\")",
+      "baseFilter": "none"
+    }
+  },
+  {
+    "orientation": "landscape",
+    "cid": "load",
+    "metrics": {
+      "opacity": 0.59827,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 144.391,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/load/normal.webp\")",
+      "baseFilter": "none",
+      "pixels": {
+        "changed": 9996,
+        "max": 157
+      }
+    }
+  },
+  {
+    "orientation": "landscape",
+    "cid": "zuo",
+    "metrics": {
+      "opacity": 0.6118,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 175.891,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/zuo/xf_normal.webp\")",
+      "baseFilter": "none"
+    }
+  },
+  {
+    "orientation": "landscape",
+    "cid": "lin",
+    "metrics": {
+      "opacity": 0.598258,
+      "duration": "2.4s",
+      "iterations": "1",
+      "animation": "tp-speaking-arrival",
+      "filter": "drop-shadow(rgb(182, 166, 255) 0px 0px 5px) drop-shadow(rgb(182, 166, 255) 0px 0px 2px)",
+      "width": 222.766,
+      "image": "url(\"http://127.0.0.1:46139/assets/chars/lin_side/neutral.webp\")",
+      "baseFilter": "none"
+    }
+  }
+]

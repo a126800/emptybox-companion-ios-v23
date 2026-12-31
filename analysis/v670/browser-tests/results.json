@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "webkit:boot-shared-state",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:three-enhanced-chats-offline",
+      "status": "PASS",
+      "detail": "Native local-engine routing fixture; old engine separately regression-tested"
+    },
+    {
+      "name": "webkit:voice-prepares-during-chat-reveal-and-prefetches-next-line",
+      "status": "PASS",
+      "detail": {
+        "early": {
+          "events": [
+            {
+              "event": "reply",
+              "at": 6987
+            },
+            {
+              "event": "translation",
+              "at": 6990
+            },
+            {
+              "event": "translation",
+              "at": 6990
+            },
+            {
+              "event": "tts",
+              "at": 6996
+            },
+            {
+              "event": "tts",
+              "at": 6996
+            }
+          ],
+          "busy": true,
+          "lines": 1
+        },
+        "scope": "Delayed protocol fixtures, not live MiniMax network timing"
+      }
+    },
+    {
+      "name": "webkit:canonical-round-trip-preserves-legacy",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:outfits-background-and-memory",
+      "status": "FAIL",
+      "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#lookBtn')\n    - locator resolved to <button id=\"lookBtn\" title=\"场景与服装\" class=\"iconbtn\" aria-label=\"换装\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    47 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n\n    at /home/hatch/workspace/emptybox-companion-ios/tools/companion-tests.cjs:75:138\n    at async test (/home/hatch/workspace/emptybox-companion-ios/tools/companion-tests.cjs:12:73)\n    at async run (/home/hatch/workspace/emptybox-companion-ios/tools/companion-tests.cjs:75:2)\n    at async /home/hatch/workspace/emptybox-companion-ios/tools/companion-tests.cjs:216:162"
+    }
+  ],
+  "executedAt": "2026-12-31T05:03:55.756Z",
+  "native_responses": "FIXTURES ONLY",
+  "android_device": "NOT EXECUTED",
+  "iphone11_ios16_6": "NOT EXECUTED",
+  "real_ai_tts_asr": "NOT EXECUTED"
+}
