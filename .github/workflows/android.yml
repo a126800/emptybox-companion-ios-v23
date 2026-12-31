@@ -9,12 +9,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Download android v2.1.0 source package
+      - name: Download android v2.2.0 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-android-v2.1.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-android-v2.2.0 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           ls /tmp/srcpkg/app
       - uses: actions/setup-java@v4
@@ -60,30 +60,28 @@ jobs:
           JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
           CARGO_PROFILE_RUNNER_LTO: "false"
           CARGO_PROFILE_RUNNER_CODEGEN_UNITS: "16"
-          CARGO_PROFILE_RUNNER_OPT_LEVEL: "2"
         run: |
-          export PATH="$JAVA_HOME/bin:$PATH"
-          "$NSH" package App.tsx --target android -o /tmp/out
-          find /tmp/out -type f -ls
-          APK=$(find /tmp/out -name '*.apk' | head -1)
-          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.1.0.apk
-          ls -l /tmp/EmptyBox-Android-NSH-v2.1.0.apk
-      - name: Zipalign re-sign verify icon
-        run: |
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          echo "build-tools: $BT"
-          "$BT/zipalign" -f -p 4 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/aligned.apk
-          if [ -f "$HOME/.android/debug.keystore" ]; then
-            "$BT/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/aligned.apk
-          else
-            cp /tmp/aligned.apk /tmp/EmptyBox-Android-NSH-v2.1.0.apk
-          fi
-          "$BT/apksigner" verify --verbose /tmp/EmptyBox-Android-NSH-v2.1.0.apk | head -8
-          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.1.0.apk | grep -E 'package:|targetSdkVersion|application:' || true
-          ls -l /tmp/EmptyBox-Android-NSH-v2.1.0.apk
-          sha256sum /tmp/EmptyBox-Android-NSH-v2.1.0.apk | tee /tmp/SHA256SUMS.txt
-      - name: Publish release
+          set -o pipefail
+          "$NSH" package --platform android 2>&1 | tee /tmp/package.log
+          echo "=== dist ==="
+          find /tmp/srcpkg/app -name '*.apk' -exec ls -lh {} \;
+      - name: Upload APK log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-package-log
+          path: /tmp/package.log
+      - name: Zipalign, sign and publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v2.1.0 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.1.0" --notes "GitHub Actions build of EmptyBox Android NSH v2.1.0. Debug signed, min Android 8. Physical Android device verification pending." || gh release upload android-v2.1.0 /tmp/EmptyBox-Android-NSH-v2.1.0.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          APK=$(find /tmp/srcpkg/app -name '*.apk' | head -1)
+          echo "APK=$APK"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          ls "$BT"
+          "$BT/zipalign" -f -P 16 -p 4 "$APK" /tmp/aligned.apk
+          keytool -genkeypair -v -keystore /tmp/emptybox-release.keystore -alias emptybox -keyalg RSA -keysize 2048 -validity 10000 -storepass emptybox123 -keypass emptybox123 -dname "CN=EmptyBox"
+          "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-key-alias emptybox --ks-pass pass:emptybox123 --key-pass pass:emptybox123 --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out "/tmp/emptybox-android-v2.2.0.apk" /tmp/aligned.apk
+          "$BT/apksigner" verify --min-sdk-version 21 --verbose "/tmp/emptybox-android-v2.2.0.apk"
+          "$BT/aapt2" dump badging "/tmp/emptybox-android-v2.2.0.apk" | head -5
+          gh release create android-v2.2.0 "/tmp/emptybox-android-v2.2.0.apk" --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.2.0" --notes "EmptyBox Android v2.2.0 (arm64 + armv7, minSdk 21). Zipaligned (16K page), signed CN=EmptyBox with v1+v2+v3." --latest=false || gh release upload android-v2.2.0 "/tmp/emptybox-android-v2.2.0.apk" --repo "$GITHUB_REPOSITORY" --clobber
