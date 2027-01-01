@@ -9,6 +9,22 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Verify signing secrets (fail fast)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD ANDROID_KEY_ALIAS; do
+            if [ -z "${!v:-}" ]; then echo "::error::Missing required secret: $v"; exit 1; fi
+          done
+          echo "keystore base64 length: ${#ANDROID_KEYSTORE_BASE64}"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | sha256sum
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/emptybox.keystore
+          ls -l /tmp/emptybox.keystore
+          keytool -list -keystore /tmp/emptybox.keystore -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS"
       - name: Download android v2.5.0 source package
         env:
           GH_TOKEN: ${{ github.token }}
