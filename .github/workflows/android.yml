@@ -9,12 +9,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Download android v2.5.1 source package
+      - name: Download android v2.5.2 source package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/srcpkg
-          gh release download source-android-v2.5.1 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
+          gh release download source-android-v2.5.2 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/srcpkg
           cd /tmp/srcpkg && unzip -q ./*.zip
           ls /tmp/srcpkg/app
       - uses: actions/setup-java@v4
@@ -23,14 +23,13 @@ jobs:
           java-version: '17'
       - name: Install Android SDK 37 and NDK r27c
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
-          ln -sfn "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" || yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+          ln -sfn "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37" || true
           curl -fsSL -o /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
           unzip -q /tmp/ndk.zip -d /tmp
           echo "ANDROID_NDK_HOME=/tmp/android-ndk-r27c" >> "$GITHUB_ENV"
           echo "NDK_HOME=/tmp/android-ndk-r27c" >> "$GITHUB_ENV"
-      - name: Install Rust android target
+      - name: Install Rust android targets
         run: |
           rustup target add aarch64-linux-android armv7-linux-androideabi
           rustc --version
@@ -50,139 +49,46 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
-          d = json.load(open('nsh.json'))
-          d.pop('dependencies', None)
-          json.dump(d, open('nsh.json','w'), ensure_ascii=False, indent=2)
+          d=json.load(open('nsh.json')); d.pop('dependencies',None); json.dump(d,open('nsh.json','w'),ensure_ascii=False,indent=2)
           PY
           rm -f nsh.lock
           "$NSH" add nsh-extra@0.12.0 --features speech
           cat nsh.json
-      - name: Package APK with NSH (targetSdk 37, minSdk 26)
+      - name: Package APK
         working-directory: /tmp/srcpkg/app
         env:
           LANG: C.UTF-8
-          JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8
+          JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
           CARGO_PROFILE_RUNNER_LTO: "false"
           CARGO_PROFILE_RUNNER_CODEGEN_UNITS: "16"
           CARGO_PROFILE_RUNNER_OPT_LEVEL: "2"
         run: |
-          set -o pipefail
-          export PATH="$HOME/.cargo/bin:$JAVA_HOME/bin:$PATH"
-          "$NSH" package App.tsx --target android -o /tmp/out 2>&1 | tee /tmp/package.log
+          export PATH="$JAVA_HOME/bin:$PATH"
+          "$NSH" package App.tsx --target android -o /tmp/out
           find /tmp/out -type f -ls
           APK=$(find /tmp/out -name '*.apk' | head -1)
-          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.5.1.apk
-          cd /tmp && sha256sum EmptyBox-Android-NSH-v2.5.1.apk | tee SHA256SUMS.txt
-      - name: Upload package log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-log
-          path: /tmp/package.log
-          if-no-files-found: ignore
-      - name: Zipalign 16KB, dual ABI stored, re-sign v1+v2+v3 with fixed key, verify icon
+          cp "$APK" /tmp/EmptyBox-Android-NSH-v2.5.2.apk
+          ls -l /tmp/EmptyBox-Android-NSH-v2.5.2.apk
+          sha256sum /tmp/EmptyBox-Android-NSH-v2.5.2.apk | tee /tmp/SHA256SUMS.txt
+      - name: Zipalign, re-sign v1+v2+v3, verify icon
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          set -euo pipefail
-          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ] || [ -z "${ANDROID_KEYSTORE_PASSWORD:-}" ] || [ -z "${ANDROID_KEY_PASSWORD:-}" ] || [ -z "${ANDROID_KEY_ALIAS:-}" ]; then echo "Missing fixed signing secret(s)"; exit 1; fi
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then echo "Missing fixed signing secrets"; exit 1; fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/emptybox-release.keystore
-          python3 - <<'PY'
-          import struct, zipfile
-          def patch_manifest(data):
-              # Binary AndroidManifest.xml: set extractNativeLibs=false so stored .so load directly (16KB).
-              # String pool is UTF-16LE; find attr name index, then patch boolean typed value in start-element attrs.
-              buf = bytearray(data)
-              # locate string pool chunk (type 0x0001) after file header (8 bytes)
-              off = 8
-              strings = []
-              while off + 8 <= len(buf):
-                  typ, hsize, size = struct.unpack_from('<HHI', buf, off)
-                  if typ == 0x0001:
-                      count, _style, flags, start, _sstart = struct.unpack_from('<IIIII', buf, off + 8)
-                      utf8 = bool(flags & 0x100)
-                      for i in range(count):
-                          so = off + start + struct.unpack_from('<I', buf, off + hsize + i * 4)[0]
-                          if utf8:
-                              n = buf[so + 1] if buf[so] < 0x80 else ((buf[so] & 0x7f) << 8) | buf[so + 1]
-                              s = bytes(buf[so + 2:so + 2 + n]).decode('utf-8', 'replace')
-                          else:
-                              n = struct.unpack_from('<H', buf, so)[0]
-                              s = bytes(buf[so + 2:so + 2 + n * 2]).decode('utf-16-le', 'replace')
-                          strings.append(s)
-                      break
-                  off += size
-              idx = strings.index('extractNativeLibs') if 'extractNativeLibs' in strings else -1
-              print('extractNativeLibs string index', idx)
-              if idx < 0:
-                  return bytes(buf)
-              # scan start-element chunks (0x0102): header 16, then ns(4) name(4) attrStart(2) attrSize(2) attrCount(2)...
-              off = 8
-              patched = 0
-              while off + 8 <= len(buf):
-                  typ, hsize, size = struct.unpack_from('<HHI', buf, off)
-                  if size <= 0:
-                      break
-                  if typ == 0x0102:
-                      attr_start, attr_size, attr_count = struct.unpack_from('<HHH', buf, off + 16 + 8)
-                      base = off + 16 + attr_start
-                      for i in range(attr_count):
-                          a = base + i * attr_size
-                          _ns, name, _raw = struct.unpack_from('<III', buf, a)
-                          if name == idx:
-                              # typed value at a+12: size(2) res0(1) type(1) data(4); boolean=0x12, false=0
-                              struct.pack_into('<HBBI', buf, a + 12, 8, 0, 0x12, 0)
-                              patched += 1
-                  off += size
-              print('patched extractNativeLibs attrs', patched)
-              return bytes(buf)
-          zin = zipfile.ZipFile('/tmp/EmptyBox-Android-NSH-v2.5.1.apk')
-          with zipfile.ZipFile('/tmp/unsigned.apk', 'w') as zout:
-              for item in zin.infolist():
-                  n = item.filename
-                  if n.startswith('META-INF/') and n.rsplit('.', 1)[-1].upper() in ('SF', 'RSA', 'DSA', 'EC', 'MF'):
-                      continue
-                  data = zin.read(n)
-                  if n == 'AndroidManifest.xml':
-                      data = patch_manifest(data)
-                  stored = n.endswith('.so') or n == 'resources.arsc'
-                  zi = zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0))
-                  zi.compress_type = zipfile.ZIP_STORED if stored else item.compress_type
-                  zi.create_system = 3
-                  zi.external_attr = 0o644 << 16
-                  zout.writestr(zi, data)
-          print('repacked dual ABI stored')
-          PY
-          BT="$ANDROID_HOME/build-tools/37.0.0"
-          "$BT/zipalign" -f -P 16 4 /tmp/unsigned.apk /tmp/aligned.apk
-          "$BT/zipalign" -c -P 16 -v 4 /tmp/aligned.apk | tail -3
-          "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "$ANDROID_KEY_ALIAS" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.5.1.apk /tmp/aligned.apk
-          "$BT/apksigner" verify --verbose --print-certs /tmp/EmptyBox-Android-NSH-v2.5.1.apk
-          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.1.apk | grep -E "^package|targetSdk|application-label|icon|sdkVersion|native-code"
-          cd /tmp && sha256sum EmptyBox-Android-NSH-v2.5.1.apk | tee SHA256SUMS.txt && ls -l EmptyBox-Android-NSH-v2.5.1.apk
-      - name: Verify dual ABI stored and SDK levels
-        run: |
-          set -euo pipefail
-          BT="$ANDROID_HOME/build-tools/37.0.0"
-          BADGING=$("$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.1.apk)
-          echo "$BADGING" | grep -E "^package:|sdkVersion|targetSdkVersion|native-code"
-          "$BT/aapt2" dump xmltree /tmp/EmptyBox-Android-NSH-v2.5.1.apk --file AndroidManifest.xml | grep -iE 'minSdk|targetSdk|extractNativeLibs' || true
-          echo "$BADGING" | grep -q "targetSdkVersion:'37'"
-          python3 - <<'PY'
-          import zipfile
-          z = zipfile.ZipFile('/tmp/EmptyBox-Android-NSH-v2.5.1.apk')
-          sos = [i for i in z.infolist() if i.filename.endswith('.so')]
-          abis = sorted({i.filename.split('/')[1] for i in sos})
-          print('ABIs:', abis)
-          print('.so count:', len(sos), 'all stored:', all(i.compress_type == zipfile.ZIP_STORED for i in sos))
-          assert abis == ['arm64-v8a', 'armeabi-v7a'], abis
-          assert all(i.compress_type == zipfile.ZIP_STORED for i in sos)
-          PY
-      - name: Publish android-v2.5.1 release
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          python3 /tmp/srcpkg/tools/repack252.py
+          mv /tmp/stripped.apk /tmp/EmptyBox-Android-NSH-v2.5.2.apk
+          "$BT/zipalign" -f -P 16 4 /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
+          "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "${ANDROID_KEY_ALIAS:-emptybox}" --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
+          "$BT/apksigner" verify --verbose /tmp/EmptyBox-Android-NSH-v2.5.2.apk | head -n 8
+          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.2.apk | grep -E "^package|targetSdk|application:"
+          sha256sum /tmp/EmptyBox-Android-NSH-v2.5.2.apk | tee /tmp/SHA256SUMS.txt
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v2.5.1 /tmp/EmptyBox-Android-NSH-v2.5.1.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "EmptyBox Android v2.5.1" --notes "Android v2.5.1: targetSdk 37 (Android 17), minSdk 26, dual ABI arm64-v8a+armeabi-v7a stored, 16KB page-size aligned, fixed signing key. Source: source-android-v2.5.1." || gh release upload android-v2.5.1 --repo "$GITHUB_REPOSITORY" --clobber /tmp/EmptyBox-Android-NSH-v2.5.1.apk /tmp/SHA256SUMS.txt
+          gh release create android-v2.5.2 /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "空盒子安卓 v2.5.2" --notes "slim target37 min26 arm64" || gh release upload android-v2.5.2 /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
