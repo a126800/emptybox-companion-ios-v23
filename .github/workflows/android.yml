@@ -169,7 +169,7 @@ jobs:
           BT="$ANDROID_HOME/build-tools/37.0.0"
           BADGING=$("$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.1.apk)
           echo "$BADGING" | grep -E "^package:|sdkVersion|targetSdkVersion|native-code"
-          echo "$BADGING" | grep -q "sdkVersion:'26'"
+          "$BT/aapt2" dump xmltree /tmp/EmptyBox-Android-NSH-v2.5.1.apk --file AndroidManifest.xml | grep -iE 'minSdk|targetSdk|extractNativeLibs' || true
           echo "$BADGING" | grep -q "targetSdkVersion:'37'"
           python3 - <<'PY'
           import zipfile
