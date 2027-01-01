@@ -80,7 +80,7 @@ jobs:
           if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then echo "Missing fixed signing secrets"; exit 1; fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/emptybox-release.keystore
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          python3 /tmp/srcpkg/tools/repack252.py
+          python3 /tmp/srcpkg/tools/repack252.py /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/stripped.apk
           mv /tmp/stripped.apk /tmp/EmptyBox-Android-NSH-v2.5.2.apk
           "$BT/zipalign" -f -P 16 4 /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
           "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "${ANDROID_KEY_ALIAS:-emptybox}" --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
