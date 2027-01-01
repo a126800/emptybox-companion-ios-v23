@@ -80,12 +80,52 @@ jobs:
           if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then echo "Missing fixed signing secrets"; exit 1; fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/emptybox-release.keystore
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          python3 /tmp/srcpkg/tools/repack252.py /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/stripped.apk
+          python3 - <<'PYEOF'
+          import struct, zipfile
+          src='/tmp/EmptyBox-Android-NSH-v2.5.2.apk'; dst='/tmp/stripped.apk'
+          def patch_manifest(data):
+              data=bytearray(bytes(data).replace(b'2.5.1',b'2.5.2').replace('2.5.1'.encode('utf-16-le'),'2.5.2'.encode('utf-16-le')))
+              resid={}; off=8; patches=0; vc=None
+              while off+8<=len(data):
+                  typ,hdr,size=struct.unpack_from('<HHI',data,off)
+                  if size<8: break
+                  if typ==0x0180:
+                      for i in range((size-8)//4): resid[i]=struct.unpack_from('<I',data,off+8+4*i)[0]
+                  if typ==0x0102:
+                      astart,asize,acount=struct.unpack_from('<HHH',data,off+24)
+                      for i in range(acount):
+                          a=off+16+astart+i*asize
+                          name=struct.unpack_from('<I',data,a+4)[0]; r=resid.get(name)
+                          if r==0x010104ea:
+                              struct.pack_into('<I',data,a+8,0xffffffff); data[a+15]=0x12; struct.pack_into('<I',data,a+16,0); patches+=1
+                          if r==0x0101021b:
+                              vc=struct.unpack_from('<I',data,a+16)[0]; struct.pack_into('<I',data,a+8,0xffffffff); data[a+15]=0x10; struct.pack_into('<I',data,a+16,19)
+                  off+=size
+              print('extractNativeLibs patches',patches,'versionCode was',vc)
+              assert patches>=1
+              return bytes(data)
+          zin=zipfile.ZipFile(src); zout=zipfile.ZipFile(dst,'w')
+          removed=[]; abis=set()
+          for item in zin.infolist():
+              n=item.filename
+              if n.startswith('lib/armeabi-v7a/') or (n.startswith('res/raw/') and n.lower().endswith('.mp3')) or (n.startswith('META-INF/') and (n=='META-INF/MANIFEST.MF' or n.upper().endswith(('.SF','.RSA','.DSA','.EC')))):
+                  removed.append(n); continue
+              if n.startswith('lib/') and n.count('/')>=2: abis.add(n.split('/')[1])
+              data=zin.read(n)
+              if n=='AndroidManifest.xml': data=patch_manifest(data)
+              zi=zipfile.ZipInfo(n,item.date_time); zi.external_attr=item.external_attr; zi.create_system=item.create_system
+              zi.compress_type=zipfile.ZIP_STORED if n.endswith('.so') or n=='resources.arsc' else zipfile.ZIP_DEFLATED
+              zout.writestr(zi,data)
+          zout.close(); zin.close()
+          print('removed',len(removed),'abis',sorted(abis))
+          assert abis=={'arm64-v8a'}, abis
+          PYEOF
           mv /tmp/stripped.apk /tmp/EmptyBox-Android-NSH-v2.5.2.apk
           "$BT/zipalign" -f -P 16 4 /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
           "$BT/apksigner" sign --ks /tmp/emptybox-release.keystore --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "${ANDROID_KEY_ALIAS:-emptybox}" --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out /tmp/EmptyBox-Android-NSH-v2.5.2.apk /tmp/aligned.apk
           "$BT/apksigner" verify --verbose /tmp/EmptyBox-Android-NSH-v2.5.2.apk | head -n 8
-          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.2.apk | grep -E "^package|targetSdk|application:"
+          "$BT/aapt2" dump badging /tmp/EmptyBox-Android-NSH-v2.5.2.apk | grep -E "^package|targetSdk|application:|native-code"
+          ls -l /tmp/EmptyBox-Android-NSH-v2.5.2.apk
           sha256sum /tmp/EmptyBox-Android-NSH-v2.5.2.apk | tee /tmp/SHA256SUMS.txt
       - name: Publish release
         env:
